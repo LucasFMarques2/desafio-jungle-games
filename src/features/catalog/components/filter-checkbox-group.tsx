@@ -34,7 +34,7 @@ export function FilterCheckboxGroup<T extends string>({
 
   return (
     <fieldset className="flex min-w-0 flex-col">
-      <legend className="mb-3 text-lg leading-6 font-bold text-foreground">{legend}</legend>
+      <legend className="mb-2 text-lg leading-6 font-bold text-foreground">{legend}</legend>
       <ul className="flex flex-col">
         {options.map((option) => {
           const checked = selectedSet.has(option.value)
@@ -43,7 +43,7 @@ export function FilterCheckboxGroup<T extends string>({
             <li key={option.value}>
               <label
                 className={cn(
-                  'flex cursor-pointer items-center gap-3 rounded-md px-3 text-[15px] leading-10 transition-colors hover:bg-surface-dark',
+                  'flex cursor-pointer items-center gap-3 rounded-md px-3 text-[15px] leading-8 transition-colors hover:bg-surface-dark',
                   checked
                     ? 'text-text-accent'
                     : empty

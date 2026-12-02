@@ -26,7 +26,7 @@ export function CatalogFilters({ className, showTitle = true }: CatalogFiltersPr
   const activeCount = countActiveFilters(search)
 
   return (
-    <div className={cn('flex flex-col gap-10', className)}>
+    <div className={cn('flex flex-col gap-8', className)}>
       {(showTitle || activeCount > 0) && (
         <div className="flex min-h-6 items-center justify-between gap-4">
           {showTitle && <h2 className="text-lg font-bold text-foreground">Filtros</h2>}

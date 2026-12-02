@@ -57,7 +57,7 @@ export function CatalogResults() {
       : `${total} ${total === 1 ? 'NFT encontrado' : 'NFTs encontrados'}, página ${page} de ${totalPages}.`
 
   return (
-    <div className="flex flex-col gap-10 md:gap-12">
+    <div className="flex flex-1 flex-col gap-10 md:gap-12">
       <p role="status" className="sr-only">
         {status}
       </p>
@@ -81,6 +81,7 @@ export function CatalogResults() {
             </span>
           )}
           <ul
+            aria-label="NFTs à venda"
             aria-busy={updating}
             className={`${gridClass} transition-opacity ${updating ? 'opacity-60' : ''}`}
           >
@@ -99,7 +100,12 @@ export function CatalogResults() {
         </p>
       )}
 
-      {items.length > 0 && <CatalogPagination page={page} totalPages={totalPages} />}
+      {/* mt-auto: a paginação fica rente ao fim da lateral quando o grid é mais baixo que ela */}
+      {items.length > 0 && (
+        <div className="mt-auto">
+          <CatalogPagination page={page} totalPages={totalPages} />
+        </div>
+      )}
     </div>
   )
 }

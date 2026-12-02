@@ -17,8 +17,8 @@ export function CatalogPagination({ page, totalPages }: CatalogPaginationProps) 
   if (totalPages <= 1) return null
 
   return (
-    <nav aria-label="Paginação do catálogo" className="flex justify-center">
-      <ul className="flex flex-wrap items-center justify-center gap-2">
+    <nav aria-label="Paginação do catálogo" className="flex justify-center md:justify-end">
+      <ul className="flex flex-wrap items-center justify-center gap-2 md:justify-end">
         {/* "Anterior" aparece sempre; desabilitado na primeira página (comentário #7) */}
         <li>
           <PageLink page={page - 1} disabled={page <= 1} label="Página anterior">

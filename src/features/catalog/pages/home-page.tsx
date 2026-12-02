@@ -25,7 +25,7 @@ export function HomePage() {
           Catálogo de NFTs
         </h2>
 
-        <aside aria-label="Filtros e destaque" className="hidden lg:flex lg:flex-col lg:gap-12">
+        <aside aria-label="Filtros e destaque" className="hidden lg:flex lg:flex-col lg:gap-8">
           <CatalogFilters className="rounded-lg bg-surface-card p-5" />
           <SpotlightCard />
         </aside>
