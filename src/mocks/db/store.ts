@@ -1,19 +1,25 @@
+import { createNftFixtures, type MockNft } from '../fixtures/nfts'
+
 /**
  * Banco de dados simulado, compartilhado por todos os handlers REST e pelos eventos de tempo real.
  * Fica no localStorage para sobreviver a refresh; o reset recria o cenário inicial por completo.
  *
- * As coleções (NFTs, usuários, carrinhos, pedidos...) entram aqui conforme cada etapa é construída.
+ * As coleções entram aqui conforme cada etapa é construída.
  * Ao mudar o formato, aumente SCHEMA_VERSION: dados antigos são descartados e o seed é recriado.
  */
 export const MOCK_DB_STORAGE_KEY = 'kurio:mock-db'
-const SCHEMA_VERSION = 1
+const SCHEMA_VERSION = 2
 
 export interface MockDb {
   schemaVersion: number
+  nfts: MockNft[]
 }
 
 function createSeedDb(): MockDb {
-  return { schemaVersion: SCHEMA_VERSION }
+  return {
+    schemaVersion: SCHEMA_VERSION,
+    nfts: createNftFixtures(),
+  }
 }
 
 let current: MockDb | null = null

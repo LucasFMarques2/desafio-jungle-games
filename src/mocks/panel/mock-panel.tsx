@@ -13,11 +13,13 @@ import {
   failureModes,
   getMockConfig,
   latencyModes,
+  mockScenarios,
   resetMockConfig,
   setMockConfig,
   subscribeMockConfig,
   type FailureMode,
   type LatencyMode,
+  type MockScenario,
 } from '../config'
 import { resetDb } from '../db/store'
 import { realtimeServer } from '../realtime/server'
@@ -38,6 +40,11 @@ const failureLabels: Record<FailureMode, string> = {
   'service-unavailable': 'Indisponível (503)',
 }
 
+const scenarioLabels: Record<MockScenario, string> = {
+  default: 'Padrão (dados completos)',
+  'catalog-empty': 'Catálogo vazio',
+}
+
 const selectClass =
   'h-10 w-full rounded-md border border-input bg-surface-dark px-3 text-sm text-foreground'
 
@@ -48,6 +55,7 @@ export function MockPanel() {
   const latencyId = useId()
   const failureId = useId()
   const pathId = useId()
+  const scenarioId = useId()
 
   if (!config.showPanel) return null
 
@@ -78,6 +86,26 @@ export function MockPanel() {
         </SheetHeader>
 
         <div className="flex flex-col gap-5 px-4 pb-6">
+          <div className="flex flex-col gap-2">
+            <label htmlFor={scenarioId} className="text-sm font-medium">
+              Cenário
+            </label>
+            <select
+              id={scenarioId}
+              value={config.scenario}
+              onChange={(event: ChangeEvent<HTMLSelectElement>) =>
+                setMockConfig({ scenario: event.target.value as MockScenario })
+              }
+              className={selectClass}
+            >
+              {mockScenarios.map((scenario) => (
+                <option key={scenario} value={scenario}>
+                  {scenarioLabels[scenario]}
+                </option>
+              ))}
+            </select>
+          </div>
+
           <div className="flex flex-col gap-2">
             <label htmlFor={latencyId} className="text-sm font-medium">
               Latência

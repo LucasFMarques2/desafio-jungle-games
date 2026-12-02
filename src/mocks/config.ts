@@ -15,7 +15,11 @@ export const failureModes = [
   'service-unavailable',
 ] as const
 
+/** Cenários de negócio: cada etapa acrescenta os seus (cupom expirado, pagamento recusado...). */
+export const mockScenarios = ['default', 'catalog-empty'] as const
+
 export type LatencyMode = (typeof latencyModes)[number]
+export type MockScenario = (typeof mockScenarios)[number]
 export type FailureMode = (typeof failureModes)[number]
 
 export const mockConfigSchema = z.object({
@@ -25,8 +29,7 @@ export const mockConfigSchema = z.object({
   failurePath: z.string().catch('/api'),
   /** Semente da latência variável: mesma semente, mesma sequência de atrasos */
   seed: z.number().int().catch(1),
-  /** Cenários de negócio (cupom expirado, pagamento recusado...) entram nas próximas etapas */
-  scenario: z.string().catch('default'),
+  scenario: z.enum(mockScenarios).catch('default'),
   showPanel: z.boolean().catch(true),
 })
 

@@ -1,4 +1,5 @@
 import { http, HttpResponse } from 'msw'
+import { catalogHandlers } from './http/catalog-handlers'
 import { networkHandler } from './http/network'
 import { realtimeHandlers } from './realtime/server'
 
@@ -9,5 +10,6 @@ import { realtimeHandlers } from './realtime/server'
 export const handlers = [
   networkHandler,
   http.get('/api/health', () => HttpResponse.json({ status: 'ok' })),
+  ...catalogHandlers,
   ...realtimeHandlers,
 ]
