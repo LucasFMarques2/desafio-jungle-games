@@ -4,6 +4,7 @@ import { Devtools } from './devtools'
 import { MobileTabBar } from './layout/mobile-tab-bar'
 import { SiteFooter } from './layout/site-footer'
 import { SiteHeader } from './layout/site-header'
+import { RealtimeConnection } from './realtime-connection'
 
 export function RootLayout() {
   return (
@@ -25,6 +26,7 @@ export function RootLayout() {
       </div>
 
       <MobileTabBar />
+      <RealtimeConnection />
       <Devtools />
     </TooltipProvider>
   )

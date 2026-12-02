@@ -1,11 +1,12 @@
 import { QueryClient } from '@tanstack/react-query'
-import { isAxiosError } from 'axios'
+import { isApiError } from '@/shared/api/errors'
+
+const MAX_QUERY_RETRIES = 2
 
 /**
  * Política padrão de cache (detalhada no ARCHITECTURE.md):
- * - staleTime curto: os dados de catálogo mudam (preço/estoque) e o tempo real complementa
- * - sem retry para erros 4xx (validação, sessão, permissão, não encontrado): repetir não resolve
- * - até 2 retries para falhas transitórias (rede, timeout, 5xx)
+ * - staleTime curto: preço e estoque mudam, e o tempo real complementa
+ * - retry só para falhas transitórias (rede, timeout, 5xx); erros 4xx do contrato não se resolvem repetindo
  * - mutations nunca repetem sozinhas: evita operações duplicadas
  */
 export function createQueryClient() {
@@ -16,11 +17,8 @@ export function createQueryClient() {
         gcTime: 5 * 60_000,
         refetchOnWindowFocus: false,
         retry: (failureCount, error) => {
-          if (isAxiosError(error)) {
-            const status = error.response?.status
-            if (status !== undefined && status >= 400 && status < 500) return false
-          }
-          return failureCount < 2
+          if (isApiError(error) && !error.isRetryable) return false
+          return failureCount < MAX_QUERY_RETRIES
         },
       },
       mutations: {

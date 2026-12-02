@@ -14,7 +14,8 @@ export default defineConfig([
     'test-results',
   ]),
   {
-    files: ['**/*.{ts,tsx}'],
+    // Código da aplicação (React)
+    files: ['src/**/*.{ts,tsx}'],
     extends: [
       js.configs.recommended,
       tseslint.configs.recommended,
@@ -38,6 +39,15 @@ export default defineConfig([
     files: ['src/shared/ui/**/*.tsx'],
     rules: {
       'react-refresh/only-export-components': 'off',
+    },
+  },
+  {
+    // Testes E2E e configs em Node: sem regras de React.
+    // As fixtures do Playwright recebem uma função chamada `use`, que não é o hook do React.
+    files: ['e2e/**/*.ts', '*.config.ts', '*.config.js'],
+    extends: [js.configs.recommended, tseslint.configs.recommended],
+    languageOptions: {
+      globals: { ...globals.node, ...globals.browser },
     },
   },
 ])

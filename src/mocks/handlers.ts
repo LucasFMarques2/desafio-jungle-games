@@ -1,6 +1,13 @@
 import { http, HttpResponse } from 'msw'
+import { networkHandler } from './http/network'
+import { realtimeHandlers } from './realtime/server'
 
 /**
+ * Ordem importa: o handler de rede vem primeiro (latência e falhas) e depois as rotas.
  * Handlers REST por feature são registrados aqui conforme cada etapa é construída.
  */
-export const handlers = [http.get('/api/health', () => HttpResponse.json({ status: 'ok' }))]
+export const handlers = [
+  networkHandler,
+  http.get('/api/health', () => HttpResponse.json({ status: 'ok' })),
+  ...realtimeHandlers,
+]
