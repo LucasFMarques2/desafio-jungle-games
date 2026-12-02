@@ -161,7 +161,7 @@ export function SiteFooter() {
             </div>
             <div className="flex flex-col gap-3">
               <h2 className="text-lg leading-5 font-bold text-foreground">Carteiras compatíveis</h2>
-              <p className="flex h-[26px] items-center justify-center rounded-[6px] border border-border-soft bg-surface-dark px-2 text-3xs font-bold tracking-[0.1px] whitespace-pre text-text-accent">
+              <p className="flex h-[26px] items-center justify-center rounded-[6px] border border-border-soft bg-surface-dark px-3 text-3xs font-bold tracking-[0.1px] whitespace-pre text-text-accent">
                 {'METAMASK  •  WALLETCONNECT  •  COINBASE'}
               </p>
             </div>

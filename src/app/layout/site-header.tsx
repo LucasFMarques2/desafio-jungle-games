@@ -1,6 +1,7 @@
 import { Link, useRouterState } from '@tanstack/react-router'
 import { ComingSoon } from '@/shared/components/coming-soon'
-import { LoginIcon, SearchIcon } from '@/shared/icons/icons'
+import { HeaderSearch } from '@/features/catalog/components/header-search'
+import { LoginIcon } from '@/shared/icons/icons'
 import { cn } from '@/shared/lib/utils'
 import { CartLink } from './cart-link'
 import { MobileNavDrawer } from './mobile-nav-drawer'
@@ -78,18 +79,11 @@ export function SiteHeader() {
           </nav>
 
           <div className="flex items-center gap-7">
-            <Link
-              to="/"
-              hash="busca"
-              aria-label="Buscar NFTs"
-              className="rounded-sm p-0.5 text-foreground"
-            >
-              <SearchIcon />
-            </Link>
+            <HeaderSearch />
             <CartLink count={cartCount} />
             <Link
               to="/entrar"
-              className="inline-flex h-[35px] w-[100px] items-center justify-center gap-1 rounded-[6px] bg-primary text-base font-medium text-ink transition-colors hover:bg-primary/85"
+              className="inline-flex h-[35px] w-[100px] items-center justify-center gap-1.5 rounded-[6px] bg-primary text-base font-medium text-ink transition-colors hover:bg-primary/85"
             >
               <LoginIcon />
               Entrar

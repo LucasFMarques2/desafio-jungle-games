@@ -48,7 +48,7 @@ export function FooterNewsletter() {
           />
           <button
             type="submit"
-            className="w-[85px] shrink-0 bg-primary text-lg font-bold text-ink transition-colors hover:bg-primary/85"
+            className="grid w-[85px] shrink-0 place-items-center bg-primary text-lg leading-none font-bold text-ink transition-colors hover:bg-primary/85"
           >
             Enviar
           </button>
