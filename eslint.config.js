@@ -32,4 +32,12 @@ export default defineConfig([
       ],
     },
   },
+  {
+    // Componentes gerados pelo shadcn/ui exportam as variantes (ex.: buttonVariants)
+    // junto com o componente. Mantemos o padrão do gerador para facilitar atualizações.
+    files: ['src/shared/ui/**/*.tsx'],
+    rules: {
+      'react-refresh/only-export-components': 'off',
+    },
+  },
 ])
