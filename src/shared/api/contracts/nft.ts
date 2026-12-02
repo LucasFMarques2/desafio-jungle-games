@@ -46,9 +46,7 @@ export type Rarity = (typeof rarityLevels)[number]
 /** A interface escolhe a variante pelo srcset; a API só informa as larguras disponíveis. */
 export const nftImageSchema = z.object({
   alt: z.string(),
-  variants: z
-    .array(z.object({ url: z.string(), width: z.number().int().positive() }))
-    .min(1),
+  variants: z.array(z.object({ url: z.string(), width: z.number().int().positive() })).min(1),
 })
 export type NftImage = z.infer<typeof nftImageSchema>
 
@@ -78,7 +76,13 @@ export type NftSummary = z.infer<typeof nftSummarySchema>
 export const catalogTabs = ['todos', 'novos', 'em-alta'] as const
 export type CatalogTab = (typeof catalogTabs)[number]
 
-export const catalogSorts = ['recentes', 'preco-asc', 'preco-desc', 'nome-asc', 'nome-desc'] as const
+export const catalogSorts = [
+  'recentes',
+  'preco-asc',
+  'preco-desc',
+  'nome-asc',
+  'nome-desc',
+] as const
 export type CatalogSort = (typeof catalogSorts)[number]
 
 export const CATALOG_PAGE_SIZE = 9
@@ -149,3 +153,48 @@ export const featuredResponseSchema = z.object({
   spotlight: nftSummarySchema,
 })
 export type FeaturedResponse = z.infer<typeof featuredResponseSchema>
+
+/* ---------------- Detalhe: GET /api/nfts/:id ---------------- */
+
+export const nftEditionSchema = z.object({
+  id: z.string(),
+  /** Rótulo exibido: "1/10", "1/50", "Aberta" */
+  label: z.string(),
+  /** Tiragem total; null = edição aberta (sem limite de tiragem) */
+  supply: z.number().int().positive().nullable(),
+  priceEth: ethAmountSchema,
+  /** Unidades à venda agora: é o limite da quantidade no carrinho */
+  available: z.number().int().nonnegative(),
+})
+export type NftEdition = z.infer<typeof nftEditionSchema>
+
+export const nftReviewSchema = z.object({
+  id: z.string(),
+  author: z.string(),
+  rating: z.number().int().min(1).max(5),
+  comment: z.string(),
+  createdAt: z.iso.datetime(),
+})
+export type NftReview = z.infer<typeof nftReviewSchema>
+
+export const nftDetailSchema = nftSummarySchema.extend({
+  /** Resumo curto ("Sobre este NFT") */
+  description: z.string(),
+  /** Texto longo da aba "Detalhes do NFT", em parágrafos */
+  story: z.array(z.string()).min(1),
+  attributes: z.array(z.string()),
+  creator: z.object({ name: z.string() }),
+  /** Direitos autorais do criador nas vendas secundárias, em % */
+  royaltyPercent: z.number().nonnegative(),
+  contract: z.object({ address: z.string(), standard: z.enum(['ERC-721', 'ERC-1155']) }),
+  /** Galeria: a primeira imagem é a arte principal */
+  gallery: z.array(nftImageSchema).min(1),
+  editions: z.array(nftEditionSchema).min(1),
+  rating: z.object({
+    average: z.number().min(0).max(5),
+    count: z.number().int().nonnegative(),
+  }),
+  /** Avaliações mais recentes (a contagem total fica em rating.count) */
+  reviews: z.array(nftReviewSchema),
+})
+export type NftDetail = z.infer<typeof nftDetailSchema>

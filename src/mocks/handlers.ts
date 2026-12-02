@@ -1,6 +1,7 @@
 import { http, HttpResponse } from 'msw'
 import { catalogHandlers } from './http/catalog-handlers'
 import { networkHandler } from './http/network'
+import { nftDetailHandlers } from './http/nft-detail-handlers'
 import { realtimeHandlers } from './realtime/server'
 
 /**
@@ -11,5 +12,7 @@ export const handlers = [
   networkHandler,
   http.get('/api/health', () => HttpResponse.json({ status: 'ok' })),
   ...catalogHandlers,
+  // Depois do catálogo: /api/nfts/featured precisa casar antes de /api/nfts/:id
+  ...nftDetailHandlers,
   ...realtimeHandlers,
 ]
