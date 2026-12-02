@@ -13,6 +13,9 @@ dist-ssr
 *.local
 .env
 
+# Downloads brutos do Figma (temporários)
+.figma-assets/
+
 # Playwright
 playwright-report/
 test-results/

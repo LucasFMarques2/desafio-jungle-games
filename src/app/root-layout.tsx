@@ -1,11 +1,31 @@
 import { Outlet } from '@tanstack/react-router'
+import { TooltipProvider } from '@/shared/ui/tooltip'
 import { Devtools } from './devtools'
+import { MobileTabBar } from './layout/mobile-tab-bar'
+import { SiteFooter } from './layout/site-footer'
+import { SiteHeader } from './layout/site-header'
 
 export function RootLayout() {
   return (
-    <>
-      <Outlet />
+    <TooltipProvider>
+      <a
+        href="#conteudo"
+        className="sr-only rounded-md bg-primary px-4 py-2 font-medium text-ink focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50"
+      >
+        Pular para o conteúdo
+      </a>
+
+      {/* pb no mobile: espaço para a barra inferior fixa não cobrir o fim da página */}
+      <div className="flex min-h-dvh flex-col pb-[calc(136px+env(safe-area-inset-bottom))] md:pb-0">
+        <SiteHeader />
+        <main id="conteudo" tabIndex={-1} className="flex-1 focus:outline-none">
+          <Outlet />
+        </main>
+        <SiteFooter />
+      </div>
+
+      <MobileTabBar />
       <Devtools />
-    </>
+    </TooltipProvider>
   )
 }
