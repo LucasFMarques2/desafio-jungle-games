@@ -1,5 +1,7 @@
 import { createNftFixtures, type MockNft } from '../fixtures/nfts'
+import type { Order, Quote } from '@/shared/api/contracts/checkout'
 import { createUserFixtures, type MockUser } from '../fixtures/users'
+import { createWalletFixtures, type MockWallet } from '../fixtures/wallets'
 
 /**
  * Banco de dados simulado, compartilhado por todos os handlers REST e pelos eventos de tempo real.
@@ -9,7 +11,7 @@ import { createUserFixtures, type MockUser } from '../fixtures/users'
  * Ao mudar o formato, aumente SCHEMA_VERSION: dados antigos são descartados e o seed é recriado.
  */
 export const MOCK_DB_STORAGE_KEY = 'kurio:mock-db'
-const SCHEMA_VERSION = 6
+const SCHEMA_VERSION = 7
 
 /** Linha do carrinho: só as referências; nome, preço e estoque vêm sempre do catálogo atual. */
 export interface MockCartLine {
@@ -28,6 +30,35 @@ export interface MockSession {
   expiresAt: number
 }
 
+/** Carteira "conectada" (simulação da extensão/app aprovando a conexão) */
+export interface MockWalletSession {
+  id: string
+  walletId: string
+  userId: string
+  connectedAt: string
+}
+
+/** Cotação congelada por alguns minutos: o pedido só é criado se nada mudou desde então */
+export interface MockQuote {
+  userId: string
+  /** Epoch em ms */
+  expiresAt: number
+  /** Itens, cupom e totais no formato do carrinho: comparado com o carrinho atual ao confirmar */
+  signature: string
+  quote: Quote
+}
+
+export interface MockOrder {
+  userId: string
+  idempotencyKey: string
+  /** Corpo da criação: mesma chave com outro corpo = 409 */
+  requestSignature: string
+  /** O pagamento "liquida" depois deste instante (epoch em ms) */
+  settleAt: number
+  outcome: 'confirmed' | 'refused'
+  order: Order
+}
+
 export interface MockDb {
   schemaVersion: number
   nfts: MockNft[]
@@ -39,6 +70,10 @@ export interface MockDb {
   cartCoupons: Record<string, string>
   /** Favoritos por id de usuário */
   favorites: Record<string, string[]>
+  wallets: MockWallet[]
+  walletSessions: MockWalletSession[]
+  quotes: MockQuote[]
+  orders: MockOrder[]
 }
 
 function createSeedDb(): MockDb {
@@ -50,6 +85,10 @@ function createSeedDb(): MockDb {
     carts: {},
     cartCoupons: {},
     favorites: {},
+    wallets: createWalletFixtures(),
+    walletSessions: [],
+    quotes: [],
+    orders: [],
   }
 }
 

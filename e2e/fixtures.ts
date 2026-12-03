@@ -6,7 +6,7 @@ export interface MockConfig {
   failure: 'none' | 'offline' | 'timeout' | 'server-error' | 'service-unavailable'
   failurePath: string
   seed: number
-  scenario: 'default' | 'catalog-empty'
+  scenario: 'default' | 'catalog-empty' | 'payment-refused' | 'wallet-rejected' | 'order-timeout'
   showPanel: boolean
 }
 

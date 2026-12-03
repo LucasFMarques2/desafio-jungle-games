@@ -44,6 +44,9 @@ const failureLabels: Record<FailureMode, string> = {
 const scenarioLabels: Record<MockScenario, string> = {
   default: 'Padrão (dados completos)',
   'catalog-empty': 'Catálogo vazio',
+  'payment-refused': 'Pagamento recusado',
+  'wallet-rejected': 'Conexão da carteira recusada',
+  'order-timeout': 'Pedido criado, resposta perdida',
 }
 
 const selectClass =

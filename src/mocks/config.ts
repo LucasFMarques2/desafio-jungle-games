@@ -16,7 +16,16 @@ export const failureModes = [
 ] as const
 
 /** Cenários de negócio: cada etapa acrescenta os seus (cupom expirado, pagamento recusado...). */
-export const mockScenarios = ['default', 'catalog-empty'] as const
+export const mockScenarios = [
+  'default',
+  'catalog-empty',
+  /** A carteira recusa o pagamento: o pedido termina "recusado" */
+  'payment-refused',
+  /** O usuário recusa a conexão na carteira */
+  'wallet-rejected',
+  /** O pedido é criado, mas a resposta se perde (503): o app repete com a mesma Idempotency-Key */
+  'order-timeout',
+] as const
 
 export type LatencyMode = (typeof latencyModes)[number]
 export type MockScenario = (typeof mockScenarios)[number]
