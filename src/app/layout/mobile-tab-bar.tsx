@@ -1,7 +1,8 @@
 import { Link, useRouterState } from '@tanstack/react-router'
 import type { ComponentType, SVGProps } from 'react'
+import { QrScannerButton } from '@/features/qr-scanner/components/qr-scanner-button'
 import { ComingSoon } from '@/shared/components/coming-soon'
-import { HeartIcon, HomeIcon, ScanIcon, ShopIcon, UserIcon } from '@/shared/icons/icons'
+import { HeartIcon, HomeIcon, ShopIcon, UserIcon } from '@/shared/icons/icons'
 import { cn } from '@/shared/lib/utils'
 import { isAccountPath } from './navigation'
 
@@ -85,13 +86,8 @@ export function MobileTabBar() {
           </ul>
         </div>
 
-        {/* Leitor de QR code: entra na etapa 2, junto com a página de detalhe do NFT */}
-        <ComingSoon
-          label="Ler QR code de um NFT"
-          className="pointer-events-auto absolute top-0 left-1/2 grid size-[65px] -translate-x-1/2 place-items-center rounded-full bg-[linear-gradient(180deg,rgb(210_138_76/0.4)_-17%,rgb(210_138_76)_109%)] text-foreground"
-        >
-          <ScanIcon />
-        </ComingSoon>
+        {/* Leitor de QR code: abre a câmera e leva ao detalhe do NFT lido */}
+        <QrScannerButton className="pointer-events-auto absolute top-0 left-1/2 grid size-[65px] -translate-x-1/2 place-items-center rounded-full bg-[linear-gradient(180deg,rgb(210_138_76/0.4)_-17%,rgb(210_138_76)_109%)] text-foreground" />
       </div>
     </nav>
   )

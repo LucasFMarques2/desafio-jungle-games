@@ -2,6 +2,8 @@ import { useQueryClient } from '@tanstack/react-query'
 import { getRouteApi, Link, useNavigate } from '@tanstack/react-router'
 import { useState } from 'react'
 import { useAddToCart, useQuantityInCart } from '@/features/cart/hooks/use-cart'
+import { NftQrCode } from '@/features/qr-scanner/components/nft-qr-code'
+import { buildNftQrValue } from '@/features/qr-scanner/model/nft-qr'
 import { collectionLabels, type NftDetail } from '@/shared/api/contracts/nft'
 import { isApiError } from '@/shared/api/errors'
 import { ComingSoon } from '@/shared/components/coming-soon'
@@ -203,24 +205,38 @@ export function NftPurchasePanel({ nft, onShowReviews }: NftPurchasePanelProps) 
         {feedback}
       </div>
 
-      <div className="flex flex-col gap-3">
-        <dl className="flex flex-col gap-3 text-[15px] text-brand-secondary">
-          <div className="flex gap-1">
-            <dt>ID do token:</dt>
-            <dd>{nft.tokenId}</dd>
+      <div className="flex items-start justify-between gap-6">
+        <div className="flex flex-col gap-3">
+          <dl className="flex flex-col gap-3 text-[15px] text-brand-secondary">
+            <div className="flex gap-1">
+              <dt>ID do token:</dt>
+              <dd>{nft.tokenId}</dd>
+            </div>
+            <div className="flex gap-1">
+              <dt>Coleção:</dt>
+              <dd>{collectionLabels[nft.collection]}</dd>
+            </div>
+            <div className="flex flex-wrap gap-1">
+              <dt>Atributos:</dt>
+              <dd>{nft.attributes.join(', ')}</dd>
+            </div>
+          </dl>
+          <div className="hidden md:block">
+            <ShareLinks name={nft.name} />
           </div>
-          <div className="flex gap-1">
-            <dt>Coleção:</dt>
-            <dd>{collectionLabels[nft.collection]}</dd>
-          </div>
-          <div className="flex flex-wrap gap-1">
-            <dt>Atributos:</dt>
-            <dd>{nft.attributes.join(', ')}</dd>
-          </div>
-        </dl>
-        <div className="hidden md:block">
-          <ShareLinks name={nft.name} />
         </div>
+        {/* QR do NFT: lido pelo botão central do app no celular (ou pela câmera nativa) */}
+        <figure className="hidden shrink-0 flex-col items-center gap-2 md:flex">
+          <NftQrCode
+            value={buildNftQrValue(nft.id)}
+            label={`QR code do ${nft.name}`}
+            size={104}
+            className="rounded-[8px]"
+          />
+          <figcaption className="max-w-[120px] text-center text-2xs leading-4 text-text-secondary">
+            Leia no app pelo celular
+          </figcaption>
+        </figure>
       </div>
 
       {/* Barra de compra fixa do mobile */}
