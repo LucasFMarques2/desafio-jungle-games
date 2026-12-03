@@ -1,6 +1,13 @@
-import { createFileRoute } from '@tanstack/react-router'
-import { LoginPage } from '@/features/auth/pages/login-page'
+import { createFileRoute, redirect } from '@tanstack/react-router'
+import { catalogSearchDefaults } from '@/features/catalog/model/catalog-search'
 
+/** Endereço direto /entrar: abre o diálogo de conta por cima da Início. */
 export const Route = createFileRoute('/entrar')({
-  component: LoginPage,
+  beforeLoad: ({ search }) => {
+    throw redirect({
+      to: '/',
+      search: { ...catalogSearchDefaults, conta: 'entrar', voltar: search.voltar },
+      replace: true,
+    })
+  },
 })

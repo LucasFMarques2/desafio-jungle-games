@@ -1,8 +1,8 @@
 import { Link, useRouterState } from '@tanstack/react-router'
 import { ComingSoon } from '@/shared/components/coming-soon'
+import { HeaderAuthAction } from '@/features/auth/components/header-auth-action'
 import { useCartCount } from '@/features/cart/hooks/use-cart'
 import { HeaderSearch } from '@/features/catalog/components/header-search'
-import { LoginIcon } from '@/shared/icons/icons'
 import { cn } from '@/shared/lib/utils'
 import { CartLink } from './cart-link'
 import { MobileNavDrawer } from './mobile-nav-drawer'
@@ -81,13 +81,7 @@ export function SiteHeader() {
           <div className="flex items-center gap-7">
             <HeaderSearch />
             <CartLink count={cartCount} />
-            <Link
-              to="/entrar"
-              className="inline-flex h-[35px] w-[100px] items-center justify-center gap-1.5 rounded-[6px] bg-primary text-base font-medium text-ink transition-colors hover:bg-primary/85"
-            >
-              <LoginIcon />
-              Entrar
-            </Link>
+            <HeaderAuthAction />
             <MobileNavDrawer section={section} />
           </div>
         </div>
