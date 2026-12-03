@@ -22,7 +22,6 @@ const reviewDate = new Intl.DateTimeFormat('pt-BR', {
 const tabClass =
   'relative rounded-sm pb-3 text-[15px] leading-4 whitespace-nowrap md:text-[17px] after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:rounded-full'
 
-/** Abas "Detalhes do NFT" e "Avaliações de colecionadores" (setas do teclado trocam a aba). */
 export function NftDetailTabs({ nft, tab, onTabChange }: NftDetailTabsProps) {
   return (
     <section id={DETAIL_TABS_ID} aria-label="Informações do NFT" className="scroll-mt-6">
@@ -58,7 +57,6 @@ export function NftDetailTabs({ nft, tab, onTabChange }: NftDetailTabsProps) {
               {paragraph}
             </p>
           ))}
-          {/* No Figma os valores de "Contrato" e "Direitos autorais" estão trocados: aqui cada um no seu lugar */}
           <dl className="mt-3 flex flex-col gap-3">
             <div>
               <dt className="font-bold text-foreground">Rede:</dt>

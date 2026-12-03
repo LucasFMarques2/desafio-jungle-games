@@ -7,7 +7,6 @@ import { useLogout } from '../hooks/use-auth'
 const itemClass =
   'flex cursor-pointer items-center gap-2.5 rounded-[6px] px-3 py-2 text-sm text-foreground outline-none select-none data-highlighted:bg-surface-dark data-highlighted:text-text-accent'
 
-/** Menu da conta no header (substitui o botão Entrar depois do login). */
 export function UserMenu({ user }: { user: User }) {
   const navigate = useNavigate()
   const logout = useLogout()

@@ -5,7 +5,6 @@ interface ShareLinksProps {
   name: string
 }
 
-/** Compartilhamento por links reais (abrem em nova aba / no app de e-mail). */
 export function ShareLinks({ name }: ShareLinksProps) {
   const url = typeof window === 'undefined' ? '' : window.location.href.split('?')[0]
   const text = `${name} na Kurio`

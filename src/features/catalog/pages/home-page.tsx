@@ -7,7 +7,6 @@ import { MobileCatalogBar } from '../components/mobile-catalog-bar'
 import { PromoBanners } from '../components/promo-banners'
 import { SpotlightCard } from '../components/spotlight-card'
 
-/** Início: destaques, catálogo com filtros na URL, promoções e blog. */
 export function HomePage() {
   return (
     <div className="mx-auto flex w-full max-w-[1248px] flex-col gap-6 px-3 pt-4 md:gap-20 md:px-6 md:pt-10 lg:gap-24">

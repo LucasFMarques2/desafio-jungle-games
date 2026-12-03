@@ -7,11 +7,6 @@ import { formatEth } from '@/shared/lib/money/eth'
 import { Skeleton } from '@/shared/ui/skeleton'
 import { CouponForm } from './coupon-form'
 
-/**
- * Resumo com os valores exatamente como a API cotou (a tela não recalcula).
- * "Conectar e finalizar" pede login antes (e volta direto para o pagamento) e fica bloqueado
- * enquanto houver item com preço ou estoque alterado.
- */
 export function CartSummary({ cart }: { cart: Cart }) {
   const { isAuthenticated } = useSession()
   const { open } = useAuthDialog()

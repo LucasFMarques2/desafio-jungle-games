@@ -6,7 +6,6 @@ import { showToast } from '@/shared/lib/toast'
 import { favoritesKeys, favoritesQueryOptions } from '../api/favorites-queries'
 import { addFavorite, removeFavorite } from '../api/favorites-service'
 
-/** Ids favoritados do usuário logado (vazio para visitante, sem chamar a API). */
 export function useFavoriteIds() {
   const { user } = useSession()
   const query = useQuery({
@@ -17,10 +16,6 @@ export function useFavoriteIds() {
   return query.data ?? new Set<string>()
 }
 
-/**
- * Favoritar/desfavoritar com atualização otimista: o coração muda na hora.
- * Se a API falhar, volta ao estado anterior e o erro fica disponível para a interface avisar.
- */
 export function useToggleFavorite() {
   const queryClient = useQueryClient()
   const { user } = useSession()
@@ -41,7 +36,6 @@ export function useToggleFavorite() {
       if (user && context?.previous) {
         queryClient.setQueryData(favoritesKeys.forUser(user.id), context.previous)
       }
-      // Sessão expirada já abre o login com aviso; os outros erros avisam aqui
       if (!(isApiError(error) && error.kind === 'session_invalid')) {
         showToast('Não foi possível atualizar seus favoritos. Tente de novo.', 'error')
       }

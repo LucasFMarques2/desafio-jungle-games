@@ -4,7 +4,6 @@ import { Skeleton } from '@/shared/ui/skeleton'
 import { WalletSection } from '../components/wallet-section'
 import { useWallets } from '../hooks/use-wallets'
 
-/** Carteiras: principal e secundária (as que aparecem no pagamento). */
 export function WalletsPage() {
   const wallets = useWallets()
   const primary = wallets.data?.find((wallet) => wallet.role === 'primary') ?? null

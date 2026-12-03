@@ -8,7 +8,6 @@ function subscribe(onChange: () => void) {
   return () => media.removeEventListener('change', onChange)
 }
 
-/** Preferência do sistema por menos movimento (atualiza se o usuário mudar com a página aberta). */
 export function usePrefersReducedMotion() {
   return useSyncExternalStore(
     subscribe,

@@ -1,21 +1,10 @@
 import { z } from 'zod'
 import { emailSchema, passwordSchema, userSchema, usernameSchema } from './auth'
 
-/**
- * Perfil do colecionador (documentado no ARCHITECTURE.md).
- *   GET    /api/profile                dados da conta
- *   PATCH  /api/profile                atualiza (409 se usuário ou e-mail já existem)
- *   PUT    /api/profile/avatar         troca o avatar (imagem já reduzida no app, em data URL)
- *   DELETE /api/profile/avatar         remove o avatar
- *   POST   /api/profile/password       troca a senha (422 se a atual estiver errada)
- */
-
 export const ENS_SUFFIX = '.eth'
 
 export const profileSchema = userSchema.extend({
-  /** Nome ENS completo ("colecionador.eth") ou null */
   ensName: z.string().nullable(),
-  /** Como a carteira principal aparece para o colecionador */
   walletNickname: z.string().nullable(),
 })
 export type Profile = z.infer<typeof profileSchema>
@@ -26,7 +15,6 @@ export const displayNameSchema = z
   .min(2, 'Use pelo menos 2 caracteres.')
   .max(40, 'Use no máximo 40 caracteres.')
 
-/** Só a parte antes do ".eth" (o sufixo é fixo no campo) */
 export const ensLabelSchema = z
   .string()
   .trim()

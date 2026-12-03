@@ -1,6 +1,5 @@
 import { isApiError } from './errors'
 
-/** Mensagem para o usuário a partir do erro normalizado da API. */
 export function describeQueryError(error: unknown): string {
   if (isApiError(error)) {
     if (error.kind === 'network_error') {

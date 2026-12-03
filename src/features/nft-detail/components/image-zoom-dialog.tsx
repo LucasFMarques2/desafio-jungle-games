@@ -10,7 +10,6 @@ interface ImageZoomDialogProps {
   title: string
 }
 
-/** Imagem ampliada em tela cheia. Esc, clique fora e o botão fecham; o foco volta para a lupa. */
 export function ImageZoomDialog({ open, onOpenChange, image, title }: ImageZoomDialogProps) {
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>

@@ -6,9 +6,7 @@ interface QuantityStepperProps {
   max: number
   onChange: (value: number) => void
   min?: number
-  /** Nome do grupo para leitores de tela */
   label?: string
-  /** lg: botões altos do detalhe (desktop) · sm: barra de compra do mobile · xs: linhas do carrinho */
   size?: 'lg' | 'sm' | 'xs'
   disabled?: boolean
   className?: string
@@ -20,10 +18,6 @@ const buttonSize = {
   xs: 'size-5 [&_svg]:size-3',
 }
 
-/**
- * Seletor de quantidade. Os botões desabilitam nos limites (sugestão #10 do Figma),
- * e o valor muda com anúncio para leitores de tela.
- */
 export function QuantityStepper({
   value,
   max,

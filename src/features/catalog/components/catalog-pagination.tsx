@@ -12,14 +12,12 @@ interface CatalogPaginationProps {
 const itemClass =
   'grid size-[35px] place-items-center rounded-[4px] border text-base tabular-nums transition-colors'
 
-/** Paginação por links (?pagina=N): funciona com voltar/avançar e abre em nova aba. */
 export function CatalogPagination({ page, totalPages }: CatalogPaginationProps) {
   if (totalPages <= 1) return null
 
   return (
     <nav aria-label="Paginação do catálogo" className="flex justify-center md:justify-end">
       <ul className="flex flex-wrap items-center justify-center gap-2 md:justify-end">
-        {/* "Anterior" aparece sempre; desabilitado na primeira página (comentário #7) */}
         <li>
           <PageLink page={page - 1} disabled={page <= 1} label="Página anterior">
             <ChevronLeftIcon aria-hidden="true" className="size-4" />

@@ -1,7 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import { catalogSearchDefaults } from '@/features/catalog/model/catalog-search'
 
-/** NFT inexistente (404 da API), inclusive em acesso direto pela URL. */
 export function NftNotFound() {
   return (
     <section className="mx-auto flex min-h-[60vh] w-full max-w-[1200px] flex-col items-start justify-center gap-4 px-6 py-16">

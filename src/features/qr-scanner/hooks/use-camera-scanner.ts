@@ -3,25 +3,18 @@ import { createQrDetector } from '../lib/qr-detector'
 
 export type CameraStatus = 'starting' | 'scanning' | 'denied' | 'no-camera' | 'insecure' | 'error'
 
-/** Intervalo entre leituras: rápido para parecer instantâneo, sem esquentar o celular */
 const SCAN_INTERVAL_MS = 250
 
 function initialStatus(): CameraStatus {
-  // A câmera só existe em contexto seguro (https ou localhost)
   if (!window.isSecureContext) return 'insecure'
   if (!navigator.mediaDevices?.getUserMedia) return 'no-camera'
   return 'starting'
 }
 
 interface UseCameraScannerOptions {
-  /** Recebe cada texto lido. Retorne true para parar de ler (QR aceito). */
   onResult: (text: string) => boolean
 }
 
-/**
- * Abre a câmera traseira e lê QR codes do vídeo até um ser aceito.
- * A câmera é desligada ao sair (desmontar o componente), inclusive no meio da abertura.
- */
 export function useCameraScanner({ onResult }: UseCameraScannerOptions) {
   const videoRef = useRef<HTMLVideoElement>(null)
   const [status, setStatus] = useState<CameraStatus>(initialStatus)

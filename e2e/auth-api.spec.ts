@@ -1,14 +1,11 @@
 import type { Page } from '@playwright/test'
 import { expect, openApp, test } from './fixtures'
 
-/** Contrato de conta, sessão, favoritos e carrinho por dono (MSW). */
-
 interface Result {
   status: number
   body: unknown
 }
 
-/** fetch dentro da página (passa pelo MSW), com token e id de visitante opcionais. */
 async function call(
   page: Page,
   path: string,
@@ -48,7 +45,6 @@ test.describe('API de conta e sessão (MSW)', () => {
     expect(login.status).toBe(200)
     const { token, user } = login.body as { token: string; user: Record<string, unknown> }
     expect(user.email).toBe(demo.email)
-    // A senha (nem o hash) nunca sai da API
     expect(user).not.toHaveProperty('passwordHash')
 
     expect((await call(page, '/api/auth/session', { token })).status).toBe(200)
@@ -92,7 +88,6 @@ test.describe('API de conta e sessão (MSW)', () => {
     })
     expect(created.status).toBe(201)
 
-    // A conta criada entra com a mesma senha depois (persistida com hash)
     const login = await call(page, '/api/auth/login', {
       method: 'POST',
       body: { email: 'novo@kurio.dev', password: 'Senha1234' },
@@ -111,7 +106,6 @@ test.describe('API de conta e sessão (MSW)', () => {
 
     const session = await call(page, '/api/auth/session', { token })
     expect(session.status).toBe(401)
-    // Rotas privadas também, e o carrinho não cai no de visitante por engano
     expect((await call(page, '/api/favorites', { token })).status).toBe(401)
     expect((await call(page, '/api/cart', { token })).status).toBe(401)
   })
@@ -158,7 +152,6 @@ test.describe('API de conta e sessão (MSW)', () => {
 
     const userCart = await call(page, '/api/cart', { token, guestId })
     expect(userCart.body).toMatchObject({ itemCount: 1, items: [{ nftId: detail.id }] })
-    // O carrinho do visitante foi consumido na mescla
     const guestCart = await call(page, '/api/cart', { guestId })
     expect(guestCart.body).toMatchObject({ itemCount: 0 })
   })

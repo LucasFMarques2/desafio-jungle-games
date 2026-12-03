@@ -8,19 +8,12 @@ import { rarityBadgeLabels } from '../model/catalog-labels'
 
 interface NftCardProps {
   nft: NftSummary
-  /** Primeira linha do grid: imagem sem lazy loading */
   priority?: boolean
 }
 
 const frameClass =
   'relative rounded-[20px] bg-[linear-gradient(180deg,#241612,#2f1d15)] p-1.5 md:rounded-[15px] md:bg-none md:bg-surface-card md:p-1'
 
-/**
- * Card do grid. O link do nome cobre o card inteiro (after:inset-0), então o card todo é clicável
- * sem aninhar o botão de favoritar dentro do link.
- * Moldura com o mesmo respiro nos quatro lados e imagem quadrada: todos os cards ficam alinhados
- * (comentários #29, #30, #31, #45, #50 e #56).
- */
 export function NftCard({ nft, priority = false }: NftCardProps) {
   const soldOut = nft.available === 0
   const badge = soldOut ? 'Esgotado' : rarityBadgeLabels[nft.rarity]
@@ -67,7 +60,6 @@ export function NftCard({ nft, priority = false }: NftCardProps) {
         </p>
       </div>
 
-      {/* Coração do mobile (o card do desktop no Figma não tem) */}
       <div className="absolute top-3 right-3 z-10 md:hidden">
         <FavoriteButton
           nftId={nft.id}

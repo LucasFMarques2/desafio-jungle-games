@@ -20,10 +20,6 @@ interface QrScannerPanelProps {
   onClose: () => void
 }
 
-/**
- * Conteúdo do leitor. Montado só com o painel aberto: abrir liga a câmera, fechar desliga.
- * A foto do QR é a alternativa para quem não tem câmera ou negou a permissão.
- */
 export function QrScannerPanel({ onClose }: QrScannerPanelProps) {
   const navigate = useNavigate()
   const fileInputId = useId()
@@ -82,7 +78,6 @@ export function QrScannerPanel({ onClose }: QrScannerPanelProps) {
             className="size-full object-cover"
           />
         )}
-        {/* Moldura de mira */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-8 rounded-[18px] border-2 border-dashed border-primary/80"

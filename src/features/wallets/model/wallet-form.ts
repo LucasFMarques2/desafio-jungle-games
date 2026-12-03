@@ -21,7 +21,6 @@ export function initialWalletValues(wallet: Wallet | null): WalletValues {
   }
 }
 
-/** Erros da API usam os nomes do contrato; o campo ENS do formulário guarda só o nome. */
 export function toWalletField(key: string): WalletField | null {
   if (key === 'ensName') return 'ensLabel'
   return ['nickname', 'network', 'provider', 'address'].includes(key) ? (key as WalletField) : null

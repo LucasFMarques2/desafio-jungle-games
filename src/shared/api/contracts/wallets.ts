@@ -1,14 +1,6 @@
 import { z } from 'zod'
 import { networkSlugs } from './nft'
 
-/**
- * Carteiras cadastradas (principal e secundária). Usadas no pagamento e editadas na tela Carteiras.
- *   GET   /api/wallets
- *   POST  /api/wallets              cadastra (uma por papel: principal ou secundária)
- *   PATCH /api/wallets/:id          atualiza
- *   POST  /api/wallet-sessions      "conecta" a carteira (simulação; pode ser recusada)
- *   DELETE /api/wallet-sessions/:id desconecta
- */
 export const walletProviders = ['metamask', 'walletconnect', 'coinbase'] as const
 export type WalletProvider = (typeof walletProviders)[number]
 
@@ -37,7 +29,6 @@ export const walletSchema = z.object({
   network: z.enum(networkSlugs),
   address: z.string(),
   ensName: z.string().nullable(),
-  /** Apelido opcional ("Cofre principal") */
   nickname: z.string().nullable(),
   createdAt: z.iso.datetime(),
 })
@@ -45,7 +36,6 @@ export type Wallet = z.infer<typeof walletSchema>
 
 export const walletListSchema = z.object({ wallets: z.array(walletSchema) })
 
-/** Corpo de cadastro/edição. O formato do endereço depende da rede. */
 export const walletBodySchema = z
   .object({
     role: z.enum(walletRoles),
@@ -105,7 +95,6 @@ export const walletSessionSchema = z.object({
 })
 export type WalletSession = z.infer<typeof walletSessionSchema>
 
-/** Endereço curto para exibição: 0xA91F…E82C */
 export function shortWalletAddress(address: string) {
   return address.length > 12 ? `${address.slice(0, 6)}…${address.slice(-4)}` : address
 }

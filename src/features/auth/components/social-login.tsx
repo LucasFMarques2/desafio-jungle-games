@@ -5,7 +5,6 @@ const providers = [
   { id: 'facebook', name: 'Facebook', initial: 'f' },
 ]
 
-/** Login social do Figma: fora do escopo do desafio, então avisa "em breve" em vez de fingir. */
 export function SocialLogin() {
   return (
     <div className="flex flex-col gap-3">

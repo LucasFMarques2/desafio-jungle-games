@@ -1,7 +1,3 @@
-/**
- * Seções do menu principal. O Figma marca "Mercado" como ativo no fluxo de compra
- * (detalhe, carrinho, pagamento e confirmação) e "Início" nas demais telas.
- */
 export type NavSection = 'home' | 'market'
 
 const MARKET_PATHS = ['/nft', '/carrinho', '/pagamento', '/pedido']
@@ -14,7 +10,6 @@ export function getNavSection(pathname: string): NavSection {
   return MARKET_PATHS.some((base) => matchesPath(pathname, base)) ? 'market' : 'home'
 }
 
-/** No Figma, as telas do fluxo de compra usam o header sem a linha divisória. */
 export function headerHasDivider(pathname: string) {
   return getNavSection(pathname) === 'home'
 }

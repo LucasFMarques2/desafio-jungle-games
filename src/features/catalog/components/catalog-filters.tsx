@@ -14,11 +14,9 @@ import { PriceRangeFilter } from './price-range-filter'
 
 interface CatalogFiltersProps {
   className?: string
-  /** O título "Filtros" some quando o painel já tem o seu (sheet do mobile) */
   showTitle?: boolean
 }
 
-/** Filtros do catálogo. Usado na lateral (desktop) e no painel de filtros (mobile/tablet). */
 export function CatalogFilters({ className, showTitle = true }: CatalogFiltersProps) {
   const search = useCatalogSearch()
   const updateSearch = useUpdateCatalogSearch()

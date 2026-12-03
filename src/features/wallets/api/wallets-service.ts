@@ -24,7 +24,6 @@ export async function updateWallet(walletId: string, body: WalletBody): Promise<
   return parseResponse(walletSchema, data)
 }
 
-/** Conexão simulada: a "carteira" aprova ou recusa (403 forbidden). */
 export async function connectWallet(walletId: string): Promise<WalletSession> {
   const { data } = await apiClient.post('/wallet-sessions', { walletId })
   return parseResponse(walletSessionSchema, data)

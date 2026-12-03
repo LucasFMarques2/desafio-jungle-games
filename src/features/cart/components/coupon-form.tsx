@@ -5,7 +5,6 @@ import { isApiError } from '@/shared/api/errors'
 import { cn } from '@/shared/lib/utils'
 import { useApplyCoupon, useRemoveCoupon } from '../hooks/use-cart'
 
-/** Código promocional: aplica, mostra o aplicado (com remover) e os erros da API no campo. */
 export function CouponForm({ coupon }: { coupon: CartCoupon | null }) {
   const inputId = useId()
   const errorId = `${inputId}-erro`

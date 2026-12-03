@@ -9,13 +9,8 @@ import { OrderCard } from './order-card'
 import { OrderLines } from './order-lines'
 import { ThankYouIcon } from './thank-you-icon'
 
-/** Divisórias da faixa de dados: 2 colunas no mobile, 4 no desktop (como no Figma). */
 const factBorders = ['', 'border-l pl-3', 'md:border-l md:pl-3', 'border-l pl-3']
 
-/**
- * Recibo de um pedido confirmado. Tudo vem do snapshot do pedido (preços e itens do momento
- * da compra): mudanças posteriores no catálogo não alteram o recibo.
- */
 export function OrderReceipt({
   order,
 }: {

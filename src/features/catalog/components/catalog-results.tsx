@@ -12,7 +12,6 @@ import { NftCard, NftCardSkeleton } from './nft-card'
 const gridClass =
   'grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-3 md:gap-x-6 md:gap-y-12 lg:gap-x-[34px]'
 
-/** Grid do catálogo com todos os estados: carregando, erro, vazio, página inexistente e resultados. */
 export function CatalogResults() {
   const search = useCatalogSearch()
   const list = useCatalogList()
@@ -32,7 +31,6 @@ export function CatalogResults() {
     )
   }
 
-  // Sem dados e sem carregamento = a primeira consulta falhou
   if (!list.data) {
     return (
       <QueryErrorState
@@ -45,7 +43,6 @@ export function CatalogResults() {
   }
 
   const { items, total, page, totalPages } = list.data
-  // Lista anterior na tela enquanto a nova consulta carrega (keepPreviousData)
   const updating = list.isPlaceholderData
   const hasSearchOrFilters =
     Boolean(search.busca) || countActiveFilters(search) > 0 || search.aba !== 'todos'
@@ -100,7 +97,6 @@ export function CatalogResults() {
         </p>
       )}
 
-      {/* mt-auto: a paginação fica rente ao fim da lateral quando o grid é mais baixo que ela */}
       {items.length > 0 && (
         <div className="mt-auto">
           <CatalogPagination page={page} totalPages={totalPages} />

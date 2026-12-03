@@ -15,7 +15,6 @@ interface Detail {
   editions: Edition[]
 }
 
-/** Procura no catálogo simulado um NFT que atenda à condição (os dados são determinísticos). */
 async function findNft(page: Page, condition: 'multi-edition' | 'sold-out'): Promise<Detail> {
   const found = await page.evaluate(async (wanted) => {
     const list = await (await fetch('/api/nfts?perPage=48')).json()
@@ -89,7 +88,6 @@ test.describe('Detalhe do NFT', () => {
     const edition = nft.editions.find((item) => item.available > 1) as Edition
 
     await openApp(page, `/nft/${nft.id}?edicao=${edition.id}`)
-    // getByRole ignora o que está escondido: pega só o seletor visível (painel ou barra do mobile)
     const stepper = page.getByRole('group', { name: 'Quantidade' })
     const plus = stepper.getByRole('button', { name: 'Aumentar quantidade' })
     const minus = stepper.getByRole('button', { name: 'Diminuir quantidade' })
@@ -123,13 +121,11 @@ test.describe('Detalhe do NFT', () => {
     await openApp(page, '/nft/emerald-ape-042')
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
 
-    // Em outra aba, o mesmo visitante já colocou todo o estoque da edição no carrinho
     await page.evaluate(async () => {
       const detail = await (await fetch('/api/nfts/emerald-ape-042')).json()
       const edition = detail.editions.find((item: { available: number }) => item.available > 0)
       await fetch('/api/cart/items', {
         method: 'POST',
-        // Mesmo visitante: o carrinho é identificado pelo id que o app salvou
         headers: {
           'Content-Type': 'application/json',
           'X-Guest-Id': window.localStorage.getItem('kurio:guest-id') ?? '',
@@ -196,7 +192,6 @@ test.describe('Detalhe do NFT', () => {
     await openApp(page, '/nft/emerald-ape-042')
 
     const section = page.getByRole('region', { name: /Mais desta coleção|Você também pode gostar/ })
-    // Sempre completa 5 sugestões (coleção primeiro, depois os mais recentes)
     await expect(section.getByRole('link')).toHaveCount(5)
     const first = section.getByRole('link').first()
     const name = (await first.textContent()) ?? ''

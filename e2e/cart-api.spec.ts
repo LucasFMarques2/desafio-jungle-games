@@ -1,6 +1,5 @@
 import { expect, openApp, test } from './fixtures'
 
-/** Contrato de /api/cart (etapa 2: consultar e adicionar). */
 test.describe('API do carrinho (MSW)', () => {
   test('adiciona, soma na mesma edição e respeita o estoque', async ({ page }) => {
     await openApp(page)
@@ -45,7 +44,6 @@ test.describe('API do carrinho (MSW)', () => {
     expect(result.overLimitCode).toBe('availability_conflict')
     expect(result.invalidStatus).toBe(422)
     expect(result.unknownStatus).toBe(404)
-    // Falhas não alteram o carrinho
     expect(result.after.itemCount).toBe(1)
   })
 
@@ -69,7 +67,6 @@ test.describe('API do carrinho (MSW)', () => {
   })
 })
 
-/** Cotação, alteração, remoção, cupom e mudanças de preço/estoque. */
 test.describe('API do carrinho: cotação e cupom (MSW)', () => {
   async function api(
     page: import('@playwright/test').Page,
@@ -139,7 +136,6 @@ test.describe('API do carrinho: cotação e cupom (MSW)', () => {
     const applied = await api(page, '/api/cart/coupon', 'PUT', { code: 'kurio10' })
     expect(applied.status).toBe(200)
     expect(applied.body.coupon).toMatchObject({ code: 'KURIO10', applicable: true })
-    // 10% de 1.19 = 0.119; total = 1.19 - 0.119 + 0.016
     expect(applied.body.discountEth).toBe('0.119')
     expect(applied.body.totalEth).toBe('1.087')
 
@@ -180,7 +176,6 @@ test.describe('API do carrinho: cotação e cupom (MSW)', () => {
     )
     const soldOut = (await api(page, '/api/cart')).body
     expect(soldOut.items[0].issue).toEqual({ kind: 'sold_out' })
-    // Item esgotado não entra no valor do pedido
     expect(soldOut.totalEth).toBe('0')
   })
 })

@@ -1,14 +1,9 @@
-/** Tipos aceitos e limite do arquivo original (a versão enviada é reduzida antes). */
 export const AVATAR_TYPES = ['image/png', 'image/jpeg', 'image/webp']
 export const AVATAR_MAX_FILE_BYTES = 5 * 1024 * 1024
 const AVATAR_SIZE = 256
 
 export class AvatarFileError extends Error {}
 
-/**
- * Recorta a imagem em quadrado (centro) e reduz para 256 px em WebP.
- * Fica leve para o banco simulado (localStorage) e para o header.
- */
 export async function resizeAvatar(file: File): Promise<string> {
   if (!AVATAR_TYPES.includes(file.type)) {
     throw new AvatarFileError('Envie uma imagem PNG, JPG ou WebP.')
@@ -44,6 +39,5 @@ export async function resizeAvatar(file: File): Promise<string> {
   bitmap.close()
 
   const webp = canvas.toDataURL('image/webp', 0.85)
-  // Navegadores sem WebP no canvas devolvem PNG: aí usa JPEG, que é menor
   return webp.startsWith('data:image/webp') ? webp : canvas.toDataURL('image/jpeg', 0.85)
 }

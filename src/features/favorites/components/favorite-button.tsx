@@ -7,15 +7,10 @@ import { useFavoriteIds, useToggleFavorite } from '../hooks/use-favorites'
 interface FavoriteButtonProps {
   nftId: string
   nftName: string
-  /** icon: só o coração (cards e topo do detalhe no mobile) · labeled: botão "Favoritar" do detalhe */
   variant?: 'icon' | 'labeled'
   className?: string
 }
 
-/**
- * Favoritar. Visitante: abre o login (e volta para a mesma página).
- * Logado: muda na hora (otimista); se a API falhar, volta ao estado anterior e avisa.
- */
 export function FavoriteButton({
   nftId,
   nftName,

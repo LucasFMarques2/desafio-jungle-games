@@ -8,10 +8,6 @@ const RELATED_COUNT = 5
 const listClass =
   'grid auto-cols-[minmax(150px,44%)] grid-flow-col gap-4 overflow-x-auto pb-2 [scrollbar-width:thin] sm:auto-cols-[minmax(180px,30%)] lg:grid-flow-row lg:grid-cols-5 lg:gap-[26px] lg:overflow-visible lg:pb-0'
 
-/**
- * Mais NFTs abaixo do detalhe: primeiro os da mesma coleção; se ela tiver poucos,
- * completa com os mais recentes do catálogo (e o título passa a dizer isso).
- */
 export function RelatedNfts({ nft }: { nft: NftDetail }) {
   const sameCollection = useQuery(
     catalogListQueryOptions({
@@ -40,7 +36,6 @@ export function RelatedNfts({ nft }: { nft: NftDetail }) {
   const items: NftSummary[] = [...fromCollection, ...others].slice(0, RELATED_COUNT)
 
   const isPending = sameCollection.isPending || trending.isPending
-  // Se as duas listas falharem, a seção simplesmente não aparece
   if (!isPending && items.length === 0) return null
 
   const onlyCollection = items.every((item) => item.collection === nft.collection)

@@ -10,17 +10,11 @@ import { useRemoveCartItem, useUpdateCartItem } from '../hooks/use-cart'
 import { cartColumnsClass } from '../model/cart-layout'
 import { CartItemIssue } from './cart-item-issue'
 
-/**
- * Item do carrinho. Desktop: linha da tabela (NFT, preço, edições, total, remover).
- * Mobile: card com imagem, edição, total da linha, quantidade e remover (sugestão #16).
- * Fundo único para a linha inteira (comentário #32); lixeira e stepper centralizados (#47, #49).
- */
 export function CartItemRow({ item }: { item: CartItem }) {
   const update = useUpdateCartItem()
   const remove = useRemoveCartItem()
   const busy = update.isPending || remove.isPending
   const soldOut = item.issue?.kind === 'sold_out'
-  // Pode sempre diminuir; aumentar até o estoque atual
   const max = Math.max(item.available, 1)
 
   function changeQuantity(quantity: number) {
@@ -48,7 +42,6 @@ export function CartItemRow({ item }: { item: CartItem }) {
       )}
     >
       <div className={cn('flex items-stretch gap-3', cartColumnsClass)}>
-        {/* NFT */}
         <div className="flex min-w-0 flex-1 items-stretch gap-3 md:items-center">
           <Link
             to="/nft/$nftId"
@@ -80,7 +73,6 @@ export function CartItemRow({ item }: { item: CartItem }) {
                 ID do token: {item.tokenId} · {item.editionLabel}
               </span>
             </p>
-            {/* Mobile: total da linha logo abaixo do nome */}
             <p className="mt-1 text-lg font-bold text-text-accent md:hidden">
               <span className="sr-only">Total do item: </span>
               {formatEth(item.lineTotalEth)}
@@ -88,13 +80,11 @@ export function CartItemRow({ item }: { item: CartItem }) {
           </div>
         </div>
 
-        {/* Preço unitário (desktop) */}
         <p className="hidden text-sm font-bold text-text-accent md:block">
           <span className="sr-only">Preço unitário: </span>
           {formatEth(item.unitPriceEth)}
         </p>
 
-        {/* Quantidade + remover (no mobile ficam juntos, à direita) */}
         <div className="flex shrink-0 flex-col items-center justify-center gap-2 pr-3 md:contents">
           <QuantityStepper
             size="xs"

@@ -5,12 +5,10 @@ import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from 
 import { catalogSearchDefaults } from '../model/catalog-search'
 import { CatalogSearchForm } from './catalog-search-form'
 
-/** Lupa do header (tablet/desktop): abre a busca e leva para o catálogo com o resultado. */
 export function HeaderSearch() {
   const [open, setOpen] = useState(false)
   const inputRef = useRef<HTMLInputElement>(null)
   const navigate = useNavigate()
-  // Em qualquer rota: na Início traz o termo atual, nas outras vem vazio
   const currentTerm = useSearch({ strict: false, select: (search) => search.busca })
 
   return (

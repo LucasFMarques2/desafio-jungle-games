@@ -7,10 +7,6 @@ import { toNftDetail } from '../fixtures/nft-details'
 
 type Body<T> = T | ApiErrorBody
 
-/**
- * GET /api/nfts/:id — registrado depois de /api/nfts/featured (o MSW usa o primeiro que casar).
- * Id inexistente responde 404 not_found no formato padrão de erro.
- */
 export const nftDetailHandlers = [
   http.get<{ id: string }, DefaultBodyType, Body<NftDetail>>('/api/nfts/:id', ({ params }) => {
     const nft = getDb().nfts.find((item) => item.id === params.id)

@@ -3,7 +3,6 @@ import type { z } from 'zod'
 
 export type FieldErrors<K extends string> = Partial<Record<K, string>>
 
-/** Primeira mensagem de cada campo (um erro por vez é mais fácil de ler). */
 export function zodFieldErrors<K extends string>(error: z.ZodError): FieldErrors<K> {
   const errors: Record<string, string> = {}
   for (const issue of error.issues) {
@@ -13,10 +12,6 @@ export function zodFieldErrors<K extends string>(error: z.ZodError): FieldErrors
   return errors as FieldErrors<K>
 }
 
-/**
- * Leva o foco ao primeiro campo com erro depois que o React aplicou aria-invalid.
- * Cada chamada de `request()` agenda um novo foco (efeito roda após o commit da renderização).
- */
 export function useFocusFirstInvalid(formRef: RefObject<HTMLFormElement | null>) {
   const [tick, setTick] = useState(0)
   useEffect(() => {

@@ -12,10 +12,6 @@ interface NftGalleryProps {
   nft: NftDetail
 }
 
-/**
- * Galeria do detalhe. Desktop/tablet: miniaturas à esquerda + imagem principal com lupa.
- * Mobile: imagem no topo (com voltar e favoritar), troca por arraste ou pelos indicadores.
- */
 export function NftGallery({ nft }: NftGalleryProps) {
   const router = useRouter()
   const images = nft.gallery
@@ -24,14 +20,12 @@ export function NftGallery({ nft }: NftGalleryProps) {
   const current = images[gallery.index] ?? nft.image
 
   function goBack() {
-    // Acesso direto (sem histórico no app) volta para o catálogo
     if (window.history.length > 1) router.history.back()
     else void router.navigate({ to: '/' })
   }
 
   return (
     <div className="bg-surface-card px-7 pt-6 pb-14 md:bg-transparent md:p-0">
-      {/* Topo do mobile (no desktop a navegação fica no header e na trilha) */}
       <div className="mb-2 flex items-center justify-between md:hidden">
         <button
           type="button"
@@ -122,7 +116,6 @@ export function NftGallery({ nft }: NftGalleryProps) {
             </button>
           </div>
 
-          {/* Indicadores do mobile, um pouco abaixo da imagem (comentário #24) */}
           {images.length > 1 && (
             <div
               role="group"

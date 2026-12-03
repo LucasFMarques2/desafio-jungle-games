@@ -15,7 +15,6 @@ async function fillLogin(page: Page, email: string, password: string) {
   await dialog.getByRole('button', { name: 'Entrar', exact: true }).click()
 }
 
-/** Desktop: botão do header. Mobile: o ícone de perfil da barra leva ao login. */
 async function openLogin(page: Page, projectName: string) {
   if (isDesktop(projectName)) {
     await page.getByRole('link', { name: 'Entrar' }).click()
@@ -45,7 +44,6 @@ test.describe('Login e cadastro', () => {
     await page.getByRole('link', { name: 'Entrar' }).click()
     await expect(page).toHaveURL(/\/nft\/emerald-ape-042\?conta=entrar$/)
     await expect(authDialog(page)).toBeVisible()
-    // A página de trás continua lá (fundo desfocado)
     await expect(
       page.getByRole('heading', { level: 1, name: 'Emerald Ape #042', includeHidden: true }),
     ).toBeAttached()
@@ -82,7 +80,6 @@ test.describe('Login e cadastro', () => {
     if (isDesktop(testInfo.project.name)) {
       await expect(page.getByRole('button', { name: `Conta de ${demo.name}` })).toBeVisible()
     } else {
-      // Logado, o perfil abre direto (sem pedir login)
       await page
         .getByRole('navigation', { name: 'Navegação principal' })
         .getByRole('link', { name: 'Minha conta' })
@@ -132,8 +129,6 @@ test.describe('Login e cadastro', () => {
     await fillLogin(page, demo.email, demo.password)
     await expect(authDialog(page)).toBeHidden()
 
-    // Espera a página terminar de carregar os dados da conta antes de vencer a sessão:
-    // senão a própria busca dos favoritos já descobre a expiração (antes do clique em comprar)
     const favoritesLoaded = page.waitForResponse((response) =>
       response.url().endsWith('/api/favorites'),
     )

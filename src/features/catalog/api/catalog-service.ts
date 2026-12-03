@@ -8,7 +8,6 @@ import {
 import { parseResponse } from '@/shared/api/parse-response'
 import { apiClient } from '@/shared/lib/http/api-client'
 
-/** Monta a querystring de GET /api/nfts sem parâmetros vazios. */
 function toApiParams(query: CatalogQuery): Record<string, string | number> {
   const params: Record<string, string | number> = {
     tab: query.tab,
@@ -24,7 +23,10 @@ function toApiParams(query: CatalogQuery): Record<string, string | number> {
   return params
 }
 
-export async function fetchCatalog(query: CatalogQuery, signal?: AbortSignal): Promise<CatalogResponse> {
+export async function fetchCatalog(
+  query: CatalogQuery,
+  signal?: AbortSignal,
+): Promise<CatalogResponse> {
   const { data } = await apiClient.get('/nfts', { params: toApiParams(query), signal })
   return parseResponse(catalogResponseSchema, data)
 }

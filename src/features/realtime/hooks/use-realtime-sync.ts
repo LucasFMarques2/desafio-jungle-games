@@ -18,14 +18,6 @@ import { showToast } from '@/shared/lib/toast'
 import { applyToCatalog, applyToDetail, applyToFeatured } from '../model/apply-nft-event'
 import { createSeenEvents } from '../model/seen-events'
 
-/**
- * Liga o Socket.IO ao cache:
- * - nft.updated: atualiza detalhe, catálogo e destaques na hora (só versão mais nova);
- *   se o NFT está no carrinho, o carrinho é recotado (aviso + checkout bloqueado até revisar);
- * - order.updated: só da conta atual; o pedido é buscado de novo (a API é a fonte da verdade);
- * - reconexão: busca de novo tudo o que está na tela (eventos perdidos enquanto estava fora);
- * - troca de conta: informa a sessão nova ao servidor e descarta o histórico de eventos.
- */
 export function useRealtimeSync() {
   const queryClient = useQueryClient()
   const { user } = useSession()
@@ -33,7 +25,6 @@ export function useRealtimeSync() {
   const userRef = useRef(userId)
   const seen = useRef(createSeenEvents())
 
-  // Conexão e ouvintes: montados uma vez e liberados ao desmontar
   useEffect(() => {
     const socket = getSocket()
     let connectedBefore = false
@@ -45,7 +36,6 @@ export function useRealtimeSync() {
     function onConnect() {
       sendSession()
       if (connectedBefore) {
-        // Reconciliação: o que mudou enquanto a conexão estava fora chega pela API
         void queryClient.invalidateQueries({ queryKey: catalogKeys.all })
         void queryClient.invalidateQueries({ queryKey: nftDetailKeys.all })
         void queryClient.invalidateQueries({ queryKey: cartKeys.all })
@@ -73,7 +63,6 @@ export function useRealtimeSync() {
       const inCart = cart?.items.find((item) => item.nftId === event.nftId)
       if (inCart) {
         void queryClient.invalidateQueries({ queryKey: cartKeys.all })
-        // Na tela do pedido, a mudança de estoque costuma ser a própria compra: sem aviso
         if (window.location.pathname.startsWith('/pedido/')) return
         const edition = event.editions.find((item) => item.id === inCart.editionId)
         if (edition && edition.priceEth !== inCart.unitPriceEth) {
@@ -88,7 +77,6 @@ export function useRealtimeSync() {
       const parsed = orderUpdatedEventSchema.safeParse(payload)
       if (!parsed.success || !seen.current.first(parsed.data.eventId)) return
       const event = parsed.data
-      // Defesa extra: o servidor já filtra, mas evento de outra conta nunca é aplicado
       if (event.userId !== userRef.current) return
       void queryClient.invalidateQueries({
         queryKey: ordersKeys.detail(event.userId, event.orderId),
@@ -110,7 +98,6 @@ export function useRealtimeSync() {
     }
   }, [queryClient])
 
-  // Troca de conta (entrar, sair, expirar): o servidor passa a mandar só os eventos da conta nova
   useEffect(() => {
     if (userRef.current === userId) return
     userRef.current = userId

@@ -3,11 +3,6 @@
 @import 'shadcn/tailwind.css';
 @import '@fontsource-variable/roboto-mono';
 
-/*
- * Fonte de reserva com as mesmas medidas da Roboto Mono (largura 0,6 em, ascendente e
- * descendente iguais). Enquanto a fonte baixa, o texto já ocupa o mesmo espaço:
- * a troca não empurra o layout (CLS).
- */
 @font-face {
   font-family: 'Roboto Mono Fallback';
   src: local('Courier New'), local('Liberation Mono'), local('DejaVu Sans Mono'), local('Menlo');
@@ -17,13 +12,8 @@
   size-adjust: 100%;
 }
 
-/* App só tem tema escuro: a classe .dark fica fixa no <html> (index.html) */
 @custom-variant dark (&:is(.dark *));
 
-/*
- * Tokens do Figma (variáveis do arquivo "Frontend Challenge").
- * Os nomes seguem o Figma para facilitar a conferência com o layout.
- */
 :root {
   --figma-ink: #140d0a;
   --figma-surface-card: #241612;
@@ -38,7 +28,6 @@
   --figma-foreground: #f5f1eb;
   --figma-background-elevated: #fbfbfb;
 
-  /* Papéis semânticos usados pelos componentes shadcn/ui */
   --background: var(--figma-ink);
   --foreground: var(--figma-text-primary);
   --card: var(--figma-surface-card);
@@ -53,7 +42,6 @@
   --muted-foreground: var(--figma-text-secondary);
   --accent: var(--figma-surface-dark);
   --accent-foreground: var(--figma-text-primary);
-  /* Não existe no Figma: vermelho com contraste AA sobre o fundo (documentado no ARCHITECTURE.md) */
   --destructive: #f2665c;
   --border: var(--figma-border);
   --input: var(--figma-border-soft);
@@ -62,19 +50,16 @@
 }
 
 @theme inline {
-  /* Tipografia: Roboto Mono em todo o layout */
   --font-sans:
     'Roboto Mono Variable', 'Roboto Mono Fallback', ui-monospace, 'SFMono-Regular', Menlo, monospace;
   --font-heading: var(--font-sans);
   --font-mono: var(--font-sans);
 
-  /* Tamanhos do Figma que não existem na escala padrão do Tailwind */
-  --text-3xs: 0.5625rem; /* 9px  · Tiny/9 */
-  --text-2xs: 0.625rem; /* 10px · Tiny/10 */
-  --text-display: 2.6875rem; /* 43px · Display/43 */
+  --text-3xs: 0.5625rem;
+  --text-2xs: 0.625rem;
+  --text-display: 2.6875rem;
   --text-display--line-height: 1.2;
 
-  /* Cores do Figma acessíveis direto como utilitários (bg-ink, text-text-accent...) */
   --color-ink: var(--figma-ink);
   --color-surface-card: var(--figma-surface-card);
   --color-surface-dark: var(--figma-surface-dark);
@@ -85,7 +70,6 @@
   --color-text-accent: var(--figma-text-accent);
   --color-background-elevated: var(--figma-background-elevated);
 
-  /* Papéis semânticos (shadcn/ui) */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -113,7 +97,6 @@
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
 
-  /* Shimmer dos skeletons */
   --animate-shimmer: shimmer 1.6s ease-in-out infinite;
 
   @keyframes shimmer {
@@ -140,7 +123,6 @@
     @apply border-border outline-ring/50;
   }
 
-  /* Foco visível em todo elemento navegável por teclado */
   :focus-visible {
     outline: 2px solid var(--ring);
     outline-offset: 2px;
@@ -148,7 +130,6 @@
 }
 
 @layer utilities {
-  /* Fundo do skeleton: faixa clara que percorre a superfície do card */
   .bg-shimmer {
     background-image: linear-gradient(
       90deg,
@@ -160,7 +141,6 @@
   }
 }
 
-/* Respeita quem pediu menos movimento no sistema: desliga animações e transições */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

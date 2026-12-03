@@ -31,15 +31,9 @@ function TabLink({
   )
 }
 
-/**
- * Barra inferior do mobile (<768px), com o recorte curvo do Figma em volta do botão central.
- * As laterais esticam conforme a largura; o recorte tem largura fixa para não deformar.
- */
 export function MobileTabBar() {
   const pathname = useRouterState({ select: (state) => state.location.pathname })
 
-  // No detalhe do NFT o Figma troca a barra pela barra de compra (fixa no rodapé da tela);
-  // no pagamento a tela é um fluxo focado (voltar no topo), sem a barra cobrindo "Confirmar compra"
   if (pathname.startsWith('/nft/') || pathname === '/pagamento') return null
 
   return (
@@ -87,7 +81,6 @@ export function MobileTabBar() {
           </ul>
         </div>
 
-        {/* Leitor de QR code: abre a câmera e leva ao detalhe do NFT lido */}
         <QrScannerButton className="pointer-events-auto absolute top-0 left-1/2 grid size-[65px] -translate-x-1/2 place-items-center rounded-full bg-[linear-gradient(180deg,rgb(210_138_76/0.4)_-17%,rgb(210_138_76)_109%)] text-foreground" />
       </div>
     </nav>

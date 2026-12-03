@@ -12,10 +12,6 @@ const navItemClass = 'relative block pb-6 text-base leading-[21px] whitespace-no
 const activeNavItemClass =
   'font-bold text-text-accent after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:rounded-full after:bg-text-accent'
 
-/**
- * Header do desktop (≥1024px) e versão compacta do tablet (768–1023px), que leva o menu para um drawer.
- * No mobile (<768px) o Figma não tem header: a navegação fica na barra inferior.
- */
 export function SiteHeader() {
   const pathname = useRouterState({ select: (state) => state.location.pathname })
   const section = getNavSection(pathname)

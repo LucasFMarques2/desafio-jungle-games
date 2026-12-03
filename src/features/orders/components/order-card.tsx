@@ -3,7 +3,6 @@ import { XIcon } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { catalogSearchDefaults } from '@/features/catalog/model/catalog-search'
 
-/** Moldura do recibo (Figma: card central com faixa laranja no rodapé). Fechar volta à Início. */
 export function OrderCard({ children, label }: { children: ReactNode; label: string }) {
   return (
     <article

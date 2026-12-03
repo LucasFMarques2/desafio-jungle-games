@@ -6,7 +6,6 @@ export type CollectorValues = Record<CollectorField, string>
 
 export const NOTE_MAX_LENGTH = 280
 
-/** O formulário já vem com os dados da conta (o usuário só confere). */
 export function initialCollectorValues(user: User | null): CollectorValues {
   return {
     displayName: user?.displayName ?? '',
@@ -17,7 +16,6 @@ export function initialCollectorValues(user: User | null): CollectorValues {
   }
 }
 
-/** Campos opcionais vazios não vão no corpo. */
 export function parseCollector(values: CollectorValues) {
   return collectorSchema.safeParse({
     ...values,

@@ -1,7 +1,6 @@
 import type { Page } from '@playwright/test'
 import { expect, openApp, test } from './fixtures'
 
-/** Credenciais fictícias do seed (README) */
 const DEMO = { email: 'demo@kurio.dev', password: 'Kurio2026' }
 const ANA = { email: 'ana@kurio.dev', password: 'Kurio2026' }
 const ANA_PRIMARY = '0xB37d4E9a1C6f2B8e5D0a3F7c9E1b4A6d8C2f50D9'

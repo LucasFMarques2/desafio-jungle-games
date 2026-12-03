@@ -57,7 +57,6 @@ const listItemClass = 'text-sm leading-[30px] text-foreground'
 export function SiteFooter() {
   return (
     <footer className="mx-auto mt-24 w-full max-w-[1200px]">
-      {/* Destaques + newsletter */}
       <div className="bg-surface-card p-6 md:p-8">
         <div className="grid gap-8 md:grid-cols-2 lg:flex lg:items-stretch lg:justify-between lg:gap-0 lg:divide-x lg:divide-primary">
           {highlights.map((item) => (
@@ -80,7 +79,6 @@ export function SiteFooter() {
         </div>
       </div>
 
-      {/* Faixa da marca e contato */}
       <div className="grid gap-4 bg-surface-dark px-6 py-6 text-sm leading-[22px] text-foreground md:grid-cols-2 md:px-8 lg:flex lg:items-center lg:gap-[92px] lg:py-[33px]">
         <p className="font-bold tracking-[1.4px] lg:flex-1">KURIO</p>
         <p className="lg:flex-1 lg:whitespace-nowrap">
@@ -102,7 +100,6 @@ export function SiteFooter() {
         </a>
       </div>
 
-      {/* Colunas de links */}
       <div className="bg-surface-card p-6 md:p-8">
         <div className="grid gap-8 sm:grid-cols-2 lg:flex lg:gap-[124px]">
           <nav aria-labelledby="footer-perfil" className="flex flex-col gap-2 lg:flex-1">

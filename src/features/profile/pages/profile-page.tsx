@@ -26,7 +26,6 @@ export function ProfilePage() {
           isRetrying={profile.isFetching}
         />
       ) : (
-        // Remonta o formulário se a conta mudar (troca de usuário em outra aba)
         <ProfileForm key={profile.data.id} profile={profile.data} />
       )}
     </AccountLayout>

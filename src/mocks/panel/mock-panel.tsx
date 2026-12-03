@@ -52,7 +52,6 @@ const scenarioLabels: Record<MockScenario, string> = {
 const selectClass =
   'h-10 w-full rounded-md border border-input bg-surface-dark px-3 text-sm text-foreground'
 
-/** Painel da demonstração: escolhe condições de rede, derruba o tempo real e restaura os dados. */
 export function MockPanel() {
   const config = useSyncExternalStore(subscribeMockConfig, getMockConfig)
   const socketStatus = useSocketStatus()

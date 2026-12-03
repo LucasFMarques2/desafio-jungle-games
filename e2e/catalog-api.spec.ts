@@ -1,9 +1,5 @@
 import { expect, openApp, test } from './fixtures'
 
-/**
- * Contrato de GET /api/nfts respondido pelo MSW.
- * Os testes de interface do catálogo (etapa 1.2) cobrem o mesmo fluxo pela tela.
- */
 test.describe('API do catálogo (MSW)', () => {
   test('pagina, filtra, ordena e valida parâmetros', async ({ page }) => {
     await openApp(page)
@@ -13,7 +9,9 @@ test.describe('API do catálogo (MSW)', () => {
       return {
         first: await get(''),
         second: await get('page=2'),
-        filtered: await get('collections=arte-digital,musica,jogos&networks=ethereum&sort=preco-asc&perPage=48'),
+        filtered: await get(
+          'collections=arte-digital,musica,jogos&networks=ethereum&sort=preco-asc&perPage=48',
+        ),
         featured: await (await fetch('/api/nfts/featured')).json(),
         invalidStatus: (await fetch('/api/nfts?minPrice=5&maxPrice=1')).status,
       }
@@ -25,7 +23,11 @@ test.describe('API do catálogo (MSW)', () => {
     expect(result.first.items[0].name).toBe('Emerald Ape #042')
     expect(result.second.items[0].id).not.toBe(result.first.items[0].id)
 
-    const filtered = result.filtered.items as Array<{ collection: string; network: string; priceEth: string }>
+    const filtered = result.filtered.items as Array<{
+      collection: string
+      network: string
+      priceEth: string
+    }>
     expect(filtered.length).toBeGreaterThan(0)
     for (const item of filtered) {
       expect(['arte-digital', 'musica', 'jogos']).toContain(item.collection)

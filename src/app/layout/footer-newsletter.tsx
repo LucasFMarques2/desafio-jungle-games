@@ -5,10 +5,6 @@ const emailSchema = z.email('Informe um e-mail válido.')
 
 type Feedback = { kind: 'error' | 'info'; message: string } | null
 
-/**
- * A newsletter não faz parte desta versão: o formulário valida o e-mail,
- * mas avisa que as inscrições ainda não estão abertas em vez de simular sucesso.
- */
 export function FooterNewsletter() {
   const inputId = useId()
   const messageId = useId()

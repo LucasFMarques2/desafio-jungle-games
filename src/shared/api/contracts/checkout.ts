@@ -5,13 +5,6 @@ import { cartCouponSchema } from './cart'
 import { networkSlugs, nftImageSchema } from './nft'
 import { walletProviders, walletRoles } from './wallets'
 
-/**
- * Cotação e pedidos (documentados no ARCHITECTURE.md).
- *   POST /api/checkout/quote   revalida carrinho, cupom e taxas e "congela" os valores por 10 min
- *   POST /api/orders           cria o pedido (header Idempotency-Key obrigatório)
- *   GET  /api/orders/:id       estado e recibo
- */
-
 export const orderLineSchema = z.object({
   nftId: z.string(),
   editionId: z.string(),
@@ -37,7 +30,6 @@ export const quoteSchema = z.object({
 })
 export type Quote = z.infer<typeof quoteSchema>
 
-/** Dados do colecionador no pagamento (os da carteira vêm da carteira escolhida). */
 export const collectorSchema = z.object({
   displayName: z.string().trim().min(2, 'Digite seu nome de exibição.').max(40),
   username: usernameSchema,
@@ -69,7 +61,6 @@ export const orderSchema = z.object({
   status: z.enum(orderStatuses),
   createdAt: z.iso.datetime(),
   updatedAt: z.iso.datetime(),
-  /** Snapshot: preços e itens do momento da compra (o catálogo pode mudar depois) */
   items: z.array(orderLineSchema),
   couponCode: z.string().nullable(),
   subtotalEth: ethAmountSchema,
@@ -84,7 +75,6 @@ export const orderSchema = z.object({
     ensName: z.string().nullable(),
   }),
   collector: collectorSchema,
-  /** Só existe quando confirmado (referência e link simulados) */
   transaction: z.object({ hash: z.string(), explorerUrl: z.string() }).nullable(),
   failureReason: z.string().nullable(),
 })

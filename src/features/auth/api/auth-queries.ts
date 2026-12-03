@@ -8,10 +8,6 @@ export const sessionKeys = {
   all: ['session'] as const,
 }
 
-/**
- * Sessão atual (null = visitante). Recuperada no refresh a partir do token salvo.
- * Sem token, nem chama a API. Token recusado vira visitante (o interceptor já limpou).
- */
 export function sessionQueryOptions() {
   return queryOptions({
     queryKey: sessionKeys.all,

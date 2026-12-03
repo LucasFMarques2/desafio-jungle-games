@@ -9,7 +9,6 @@ interface QueryErrorStateProps {
   className?: string
 }
 
-/** Erro de carregamento com ação para tentar de novo (role="alert" avisa leitores de tela). */
 export function QueryErrorState({
   title,
   error,

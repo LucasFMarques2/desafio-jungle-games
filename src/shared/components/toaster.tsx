@@ -3,7 +3,6 @@ import { useSyncExternalStore } from 'react'
 import { dismissToast, getToasts, subscribeToasts } from '@/shared/lib/toast'
 import { cn } from '@/shared/lib/utils'
 
-/** Área dos avisos. Fica sempre no DOM para o leitor de tela anunciar o que entrar nela. */
 export function Toaster() {
   const toasts = useSyncExternalStore(subscribeToasts, getToasts, getToasts)
 

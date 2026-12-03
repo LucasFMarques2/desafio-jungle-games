@@ -47,7 +47,6 @@ const dateFormat = new Intl.DateTimeFormat('pt-BR', {
   timeZone: 'UTC',
 })
 
-/** Prévia do blog. Os artigos ainda não existem: "Ler mais" mostra "Em breve". */
 export function BlogSection() {
   return (
     <section aria-labelledby="blog-titulo" className="flex flex-col gap-8 md:gap-10">

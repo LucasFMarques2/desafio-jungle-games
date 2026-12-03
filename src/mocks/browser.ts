@@ -8,15 +8,12 @@ import { realtimeServer } from './realtime/server'
 
 export const worker = setupWorker(...handlers)
 
-/** API usada pelo painel de mocks e pelos testes Playwright (window.__KURIO_MOCKS__). */
 const mockControls = {
   getConfig: getMockConfig,
   setConfig: (patch: Partial<MockConfig>) => setMockConfig(patch),
   resetConfig: resetMockConfig,
   resetDb,
-  /** Vence todas as sessões agora (testa a expiração durante a navegação) */
   expireSessions: expireAllSessions,
-  /** Muda preço/estoque de um NFT (o tempo real da etapa 9 também avisa os clientes) */
   updateNft: updateNftMarket,
   realtime: realtimeServer,
 }
@@ -29,7 +26,6 @@ declare global {
 
 export async function startMockWorker() {
   await worker.start({
-    // Avisa só sobre chamadas à API sem handler; assets, fontes e o Vite passam direto
     onUnhandledRequest(request, print) {
       if (new URL(request.url).pathname.startsWith('/api')) print.warning()
     },

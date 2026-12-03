@@ -1,13 +1,8 @@
 import { isAxiosError, isCancel } from 'axios'
 import { z } from 'zod'
 
-/**
- * Contrato de erro de todas as respostas REST (documentado no ARCHITECTURE.md):
- * { "error": { "code": "...", "message": "...", "fields": { "campo": "mensagem" } } }
- */
 export const apiErrorCodes = [
   'validation_error',
-  /** E-mail ou senha incorretos no login (diferente de sessão expirada) */
   'invalid_credentials',
   'session_invalid',
   'forbidden',
@@ -40,12 +35,10 @@ export const apiErrorBodySchema = z.object({
 
 export type ApiErrorBody = z.infer<typeof apiErrorBodySchema>
 
-/** Erros que não vêm do contrato: falhas de transporte. */
 export type TransportErrorKind = 'network_error' | 'timeout' | 'canceled' | 'unknown'
 
 export type ApiErrorKind = ApiErrorCode | TransportErrorKind
 
-/** Erro normalizado que chega às camadas de estado e interface. */
 export class ApiError extends Error {
   readonly kind: ApiErrorKind
   readonly status: number | null
@@ -65,7 +58,6 @@ export class ApiError extends Error {
     this.fields = params.fields ?? {}
   }
 
-  /** Falhas transitórias podem ser repetidas; erros 4xx do contrato, não. */
   get isRetryable(): boolean {
     return (
       this.kind === 'network_error' ||

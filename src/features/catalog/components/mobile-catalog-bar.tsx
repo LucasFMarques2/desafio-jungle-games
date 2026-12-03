@@ -2,7 +2,6 @@ import { useCatalogSearch, useUpdateCatalogSearch } from '../hooks/use-catalog-s
 import { CatalogSearchForm } from './catalog-search-form'
 import { MobileFiltersSheet } from './mobile-filters-sheet'
 
-/** Busca + botão de filtros do topo no mobile e tablet (no desktop os filtros ficam na lateral). */
 export function MobileCatalogBar() {
   const search = useCatalogSearch()
   const updateSearch = useUpdateCatalogSearch()

@@ -3,13 +3,11 @@ import { formatRating } from '@/shared/lib/format-rating'
 import { cn } from '@/shared/lib/utils'
 
 interface RatingStarsProps {
-  /** Nota de 0 a 5 (aceita casas decimais) */
   value: number
   className?: string
   starClassName?: string
 }
 
-/** Cinco estrelas: as inteiras ficam cheias, como no Figma (4,8 → quatro cheias e uma apagada). */
 export function RatingStars({ value, className, starClassName }: RatingStarsProps) {
   const filled = Math.floor(value)
 

@@ -3,14 +3,12 @@ import { expect, openApp, test } from './fixtures'
 
 const isDesktop = (projectName: string) => projectName === 'desktop-chromium'
 
-/** Adiciona pelo mesmo visitante que o app usa (id salvo no localStorage). */
 async function addToCart(page: Page, nftId: string, quantity = 1) {
   return page.evaluate(
     async ({ nftId, quantity }) => {
       const detail = await (await fetch(`/api/nfts/${nftId}`)).json()
       type Edition = { id: string; available: number }
       const editions = detail.editions as Edition[]
-      // Prefere uma edição com estoque para testar quantidades; senão, qualquer uma disponível
       const edition =
         editions.find((item) => item.available >= 3) ?? editions.find((item) => item.available > 0)
       if (!edition) throw new Error(`Sem edição disponível para ${nftId}`)
@@ -28,7 +26,6 @@ async function addToCart(page: Page, nftId: string, quantity = 1) {
   )
 }
 
-/** Mesmo formato da tela: mínimo 2 e máximo 4 casas, "ETH" no fim. */
 function formatEth(value: string) {
   const [integer, decimals = ''] = value.split('.')
   return `${integer}.${decimals.slice(0, 4).padEnd(2, '0')} ETH`
@@ -95,7 +92,6 @@ test.describe('Carrinho', () => {
     await expect(page.getByRole('button', { name: 'Remover cupom KURIO10' })).toBeVisible()
     await expect(summary(page)).toContainText('10% de desconto')
 
-    // O cupom fica no servidor: continua depois do refresh
     await page.reload()
     await expect(page.locator('#conteudo')).toBeAttached()
     await page.getByRole('button', { name: 'Remover cupom KURIO10' }).click()

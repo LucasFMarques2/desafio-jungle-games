@@ -10,17 +10,15 @@ import {
   type NetworkSlug,
 } from '@/shared/api/contracts/nft'
 
-/**
- * Estado do catálogo na URL (sobrevive a refresh e ao voltar/avançar do navegador).
- * Chaves em português porque aparecem para o usuário: /?busca=ape&colecoes=musica,jogos&pagina=2
- * Valores inválidos na URL caem no padrão em vez de quebrar a página.
- */
 const listParam = z.string().optional().catch(undefined)
 const priceParam = z.number().nonnegative().optional().catch(undefined)
 
 export const catalogSearchSchema = z.object({
   busca: z
-    .preprocess((value) => (typeof value === 'number' ? String(value) : value), z.string().trim().max(80))
+    .preprocess(
+      (value) => (typeof value === 'number' ? String(value) : value),
+      z.string().trim().max(80),
+    )
     .optional()
     .catch(undefined),
   colecoes: listParam,
@@ -34,7 +32,6 @@ export const catalogSearchSchema = z.object({
 
 export type CatalogSearch = z.infer<typeof catalogSearchSchema>
 
-/** Valores padrão: ficam fora da URL para ela continuar curta. */
 export const catalogSearchDefaults = {
   aba: 'todos',
   ordem: 'recentes',
@@ -59,7 +56,6 @@ export function selectedNetworks(search: CatalogSearch): NetworkSlug[] {
   return parseList(search.redes, networkSlugs)
 }
 
-/** Converte o estado da URL na consulta enviada à API (e usada como chave de cache). */
 export function toCatalogQuery(search: CatalogSearch): CatalogQuery {
   return {
     q: search.busca || undefined,

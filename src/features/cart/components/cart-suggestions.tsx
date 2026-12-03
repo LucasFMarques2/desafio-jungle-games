@@ -4,7 +4,6 @@ import { NftCard, NftCardSkeleton } from '@/features/catalog/components/nft-card
 
 const COUNT = 5
 
-/** "Colecionadores também viram": NFTs em alta que ainda não estão no carrinho. */
 export function CartSuggestions({ excludeIds }: { excludeIds: string[] }) {
   const list = useQuery(
     catalogListQueryOptions({

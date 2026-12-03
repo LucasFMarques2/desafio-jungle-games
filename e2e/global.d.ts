@@ -1,4 +1,3 @@
-// Tipos mínimos da API de controle dos mocks exposta pelo app (src/mocks/browser.ts)
 interface Window {
   __KURIO_MOCKS__?: {
     resetDb: () => void

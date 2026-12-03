@@ -6,14 +6,11 @@ interface OrderTotalsProps {
   discountEth: EthAmount
   networkFeeEth: EthAmount
   totalEth: EthAmount
-  /** Rótulo do desconto (descrição do cupom quando há) */
   discountLabel?: string
-  /** Antes de pagar a taxa é estimada; no recibo, é a cobrada */
   feeEstimated?: boolean
   className?: string
 }
 
-/** Valores exatamente como a API cotou (a tela não recalcula). */
 export function OrderTotals({
   subtotalEth,
   discountEth,

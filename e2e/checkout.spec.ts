@@ -1,10 +1,8 @@
 import type { Page } from '@playwright/test'
 import { expect, openApp, test } from './fixtures'
 
-/** Credenciais fictícias do seed (README) */
 const DEMO = { email: 'demo@kurio.dev', password: 'Kurio2026' }
 
-/** Entra pela API, guarda o token como o app faz e põe 1 unidade no carrinho da conta. */
 async function startCheckout(page: Page, { withItem = true } = {}) {
   await openApp(page)
   const added = await page.evaluate(
@@ -34,7 +32,6 @@ async function startCheckout(page: Page, { withItem = true } = {}) {
   return added
 }
 
-/** Escopo do formulário: o rodapé também tem um campo de e-mail (newsletter). */
 const collectorForm = (page: Page) => page.getByRole('form', { name: 'Perfil do colecionador' })
 const confirmButton = (page: Page) => page.getByRole('button', { name: 'Confirmar compra' })
 const review = (page: Page) => page.getByRole('dialog', { name: 'Revise sua compra' })
@@ -79,7 +76,6 @@ test.describe('Pagamento', () => {
     await openReview(page)
     await expect(review(page).getByText('Principal · MetaMask')).toBeVisible()
 
-    // Voltar e editar mantém a carteira conectada
     await review(page).getByRole('button', { name: 'Voltar e editar' }).click()
     await expect(review(page)).toBeHidden()
     await expect(page.getByText('Conectada')).toBeVisible()
@@ -103,7 +99,6 @@ test.describe('Pagamento', () => {
   }) => {
     const added = await startCheckout(page)
     await openReview(page)
-    // O tempo real avisa na hora: a revisão fecha antes de o usuário conseguir pagar o preço antigo
     await page.evaluate(
       ({ nftId, editionId }) =>
         window.__KURIO_MOCKS__?.updateNft(nftId, { editionId, priceEth: '7.77' }),
@@ -117,7 +112,6 @@ test.describe('Pagamento', () => {
     await page.getByRole('button', { name: 'Aceitar novos preços' }).click()
     await expect(page.getByText('7.77 ETH').filter({ visible: true }).first()).toBeVisible()
     await expect(confirmButton(page)).toBeEnabled()
-    // Nova confirmação: a revisão abre de novo já com o preço novo
     await confirmButton(page).click()
     await expect(review(page).getByText('7.77 ETH').first()).toBeVisible()
   })

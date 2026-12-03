@@ -24,7 +24,6 @@ import { apiError } from './responses'
 
 type Body<T> = T | ApiErrorBody
 
-/** Taxa de rede estimada por pedido (o Figma mostra 0.016 ETH) */
 export const NETWORK_FEE_ETH = '0.016'
 
 const SESSION_EXPIRED = 'Sua sessão expirou. Entre de novo.'
@@ -43,7 +42,6 @@ function isExpired(coupon: MockCoupon) {
 
 function couponDiscount(coupon: MockCoupon, subtotal: string): string {
   if (coupon.kind === 'percent') return percentOfEth(subtotal, Number(coupon.value))
-  // Desconto fixo nunca passa do subtotal
   const fixed = String(coupon.value)
   return compareEth(fixed, subtotal) > 0 ? subtotal : fixed
 }
@@ -57,10 +55,6 @@ function issueFor(line: MockCartLine, priceEth: string, available: number): Cart
   return null
 }
 
-/**
- * Cotação completa do carrinho com os dados atuais do catálogo.
- * Preço e estoque nunca ficam congelados: mudanças viram "issues" que o usuário precisa ver.
- */
 export function quoteCart(db: MockDb, owner: string): Cart {
   const lines = db.carts[owner] ?? []
   const items = lines.flatMap((line): CartItem[] => {
@@ -85,7 +79,6 @@ export function quoteCart(db: MockDb, owner: string): Cart {
     ]
   })
 
-  // Itens esgotados não entram no valor do pedido
   const billable = items.filter((item) => item.issue?.kind !== 'sold_out')
   const subtotalEth = sumEth(billable.map((item) => item.lineTotalEth))
 
@@ -124,7 +117,6 @@ export function quoteCart(db: MockDb, owner: string): Cart {
   }
 }
 
-/** Dono do carrinho da requisição, ou null se a sessão expirou (resposta 401). */
 function ownerOf(request: Request): { owner: string; auth: AuthState } | null {
   const auth = authenticate(request)
   if (auth.kind === 'expired') return null
@@ -142,7 +134,6 @@ async function readJson(request: Request) {
 export const cartHandlers = [
   http.get<PathParams, DefaultBodyType, Body<Cart>>('/api/cart', ({ request }) => {
     const who = ownerOf(request)
-    // Token vencido não cai no carrinho de visitante: o app precisa saber que a sessão expirou
     if (!who) return apiError('session_invalid', SESSION_EXPIRED)
     return HttpResponse.json<Cart>(quoteCart(getDb(), who.owner))
   }),
@@ -218,7 +209,6 @@ export const cartHandlers = [
       if (!edition) return apiError('not_found', 'Edição não encontrada.')
 
       const { quantity } = parsed.data
-      // Diminuir sempre pode (é como o usuário resolve "estoque insuficiente"); aumentar respeita o estoque
       if (quantity > line.quantity && quantity > edition.available) {
         return apiError(
           'availability_conflict',
@@ -243,7 +233,6 @@ export const cartHandlers = [
     ({ request, params }) => {
       const who = ownerOf(request)
       if (!who) return apiError('session_invalid', SESSION_EXPIRED)
-      // Idempotente: remover o que já não está lá devolve o carrinho atual
       const cart = updateDb((draft) => {
         draft.carts[who.owner] = (draft.carts[who.owner] ?? []).filter(
           (item) => item.id !== params.itemId,
@@ -296,7 +285,6 @@ export const cartHandlers = [
   http.post<PathParams, DefaultBodyType, Body<Cart>>('/api/cart/acknowledge', ({ request }) => {
     const who = ownerOf(request)
     if (!who) return apiError('session_invalid', SESSION_EXPIRED)
-    // O usuário viu os preços novos: eles passam a ser a referência
     const cart = updateDb((draft) => {
       for (const line of draft.carts[who.owner] ?? []) {
         const edition = draft.nfts

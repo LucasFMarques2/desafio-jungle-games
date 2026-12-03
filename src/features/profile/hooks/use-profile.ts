@@ -11,10 +11,6 @@ export function useProfile() {
   return useQuery({ ...profileQueryOptions(user?.id ?? ''), enabled: user !== null })
 }
 
-/**
- * Toda alteração devolve o perfil atualizado: ele vai para o cache do perfil e para o usuário da
- * sessão (nome e avatar do header mudam na hora, sem nova requisição).
- */
 function useProfileMutation<TVariables>(mutationFn: (variables: TVariables) => Promise<Profile>) {
   const queryClient = useQueryClient()
   return useMutation({

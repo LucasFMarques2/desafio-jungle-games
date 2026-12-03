@@ -5,7 +5,6 @@ import { useFeatured } from '../hooks/use-catalog-queries'
 import { catalogSearchDefaults } from '../model/catalog-search'
 import { HeroCarousel } from './hero-carousel'
 
-/** Topo da Início: chamada da marca + carrossel de NFTs em destaque. */
 export function HeroSection() {
   const featured = useFeatured()
 
@@ -14,7 +13,6 @@ export function HeroSection() {
       aria-labelledby="hero-titulo"
       className="relative isolate overflow-hidden rounded-[30px] p-5 md:overflow-visible md:rounded-none md:p-0"
     >
-      {/* Fundo do card no mobile (gradiente + círculos do Figma) */}
       <div
         aria-hidden="true"
         className="absolute inset-0 -z-10 bg-[linear-gradient(135deg,rgb(210_138_76/0.2),rgb(210_138_76/0.1))] md:hidden"

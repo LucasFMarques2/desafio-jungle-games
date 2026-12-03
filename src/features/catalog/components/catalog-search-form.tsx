@@ -3,14 +3,12 @@ import { SearchIcon } from '@/shared/icons/icons'
 import { cn } from '@/shared/lib/utils'
 
 interface CatalogSearchFormProps {
-  /** Termo atual; o campo é reiniciado pelo `key` quando a URL muda */
   defaultValue?: string
   onSearch: (term: string | undefined) => void
   inputRef?: Ref<HTMLInputElement>
   className?: string
 }
 
-/** Campo de busca por nome/coleção (Enter busca; vazio limpa a busca). */
 export function CatalogSearchForm({
   defaultValue,
   onSearch,

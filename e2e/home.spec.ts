@@ -5,10 +5,8 @@ const isDesktop = (projectName: string) => projectName === 'desktop-chromium'
 
 const grid = (page: Page) => page.getByRole('list', { name: 'NFTs à venda' })
 
-/** Nomes dos cards na ordem do grid (o link do card tem o nome do NFT). */
 const cardLinks = (page: Page) => grid(page).getByRole('link')
 
-/** Pergunta à mesma API (MSW) o que o grid deveria mostrar para a consulta. */
 async function apiNames(page: Page, query = '') {
   return page.evaluate(async (search) => {
     const response = await fetch(`/api/nfts?${search}`)
@@ -63,7 +61,6 @@ test.describe('Início: catálogo', () => {
     )
 
     await page.reload()
-    // Espera o app subir de novo: antes disso o MSW ainda não responde ao fetch do teste
     await expect(page.locator('#conteudo')).toBeAttached()
     await expectGridToMatchApi(page, 'page=2')
 
@@ -172,7 +169,6 @@ test.describe('Início: filtros', () => {
     await expectGridToMatchApi(page, 'collections=fotografia,jogos&networks=ethereum')
 
     await page.reload()
-    // Espera o app subir de novo: antes disso o MSW ainda não responde ao fetch do teste
     await expect(page.locator('#conteudo')).toBeAttached()
     await expect(filters.getByRole('checkbox', { name: /^Fotografia/ })).toBeChecked()
     await expect(filters.getByRole('checkbox', { name: /^Ethereum/ })).toBeChecked()
@@ -213,7 +209,6 @@ test.describe('Início: filtros', () => {
     await expect(page).toHaveURL(/precoMax=2\.5/)
     await expectGridToMatchApi(page, 'minPrice=1&maxPrice=2.5')
 
-    // Os campos voltam formatados a partir da URL
     await expect(min).toHaveValue('1.00')
     await expect(max).toHaveValue('2.50')
   })
@@ -259,7 +254,6 @@ test.describe('Início: carregamento e erros', () => {
     test('mostra o erro e recupera com "Tentar novamente"', async ({ page }) => {
       await openApp(page)
 
-      // Falha transitória: o app tenta de novo sozinho (2x) antes de mostrar o erro
       const error = page.getByRole('alert').filter({ hasText: 'Não foi possível carregar os NFTs' })
       await expect(error).toBeVisible({ timeout: 15_000 })
       await expect(error).toContainText('instável')
@@ -284,17 +278,14 @@ test.describe('Início: carrossel de destaques', () => {
       carousel.getByRole('button', { name: `Mostrar destaque ${index}:` })
     await expect(dot(1)).toHaveAttribute('aria-current', 'true')
 
-    // Rotação automática (6 s por slide)
     await page.mouse.move(0, 0)
     await page.clock.runFor(6_500)
     await expect(dot(2)).toHaveAttribute('aria-current', 'true')
 
-    // Mouse em cima: pausa
     await carousel.hover()
     await page.clock.runFor(13_000)
     await expect(dot(2)).toHaveAttribute('aria-current', 'true')
 
-    // Troca manual
     await dot(3).click()
     await expect(dot(3)).toHaveAttribute('aria-current', 'true')
     await expect(carousel.getByRole('link', { name: 'Ver Neon Vessel #552' })).toBeVisible()
@@ -308,7 +299,6 @@ test.describe('Início: carrossel de destaques', () => {
     await carousel.getByRole('button', { name: 'Pausar rotação automática' }).click()
     await expect(carousel.getByRole('button', { name: 'Retomar rotação automática' })).toBeVisible()
 
-    // Tira o foco do carrossel para garantir que a pausa vem do botão
     await page.locator('body').click({ position: { x: 1, y: 1 } })
     await page.mouse.move(0, 0)
     await page.clock.runFor(13_000)

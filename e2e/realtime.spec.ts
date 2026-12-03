@@ -1,11 +1,9 @@
 import type { Page } from '@playwright/test'
 import { expect, openApp, test } from './fixtures'
 
-/** Credenciais fictícias do seed (README) */
 const DEMO = { email: 'demo@kurio.dev', password: 'Kurio2026' }
 const NFT = 'emerald-ape-042'
 
-/** O detalhe tem o preço duas vezes (layout desktop e mobile): só conta o visível. */
 function price(page: Page, text: string) {
   return page.getByText(text).filter({ visible: true }).first()
 }
@@ -30,7 +28,6 @@ async function login(page: Page) {
   }, DEMO)
 }
 
-/** Evento no formato do contrato, a partir do detalhe atual (para controlar versão e id). */
 async function buildEvent(
   page: Page,
   overrides: { eventId: string; version: number; price: string },
@@ -90,13 +87,11 @@ test.describe('Tempo real', () => {
     )
     await expect(price(page, '3.33 ETH')).toBeVisible()
 
-    // Mesmo id (duplicado) com outro preço: descartado
     const duplicate = await buildEvent(page, {
       eventId: 'evt-1',
       version: version + 6,
       price: '4.44',
     })
-    // Versão antiga com id novo (chegou atrasado): descartado
     const stale = await buildEvent(page, { eventId: 'evt-2', version: version + 2, price: '5.55' })
     await page.evaluate(
       ([first, second]) => {

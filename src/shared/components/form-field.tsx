@@ -10,7 +10,6 @@ import {
 } from 'react'
 import { cn } from '@/shared/lib/utils'
 
-/** Borda, foco (só a borda laranja, como no Figma) e erro iguais em todos os campos. */
 export const fieldControlClass =
   'w-full rounded-[10px] border border-border bg-transparent px-4 text-sm text-foreground transition-colors placeholder:text-brand-secondary focus:border-primary focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60 aria-invalid:border-destructive md:rounded-[4px] md:px-3'
 
@@ -27,7 +26,6 @@ interface FieldShellProps {
   }) => ReactNode
 }
 
-/** Rótulo visível (com * laranja nos obrigatórios), campo e mensagem ligada por aria-describedby. */
 function FieldShell({ label, required, error, hint, className, children }: FieldShellProps) {
   const id = useId()
   const messageId = `${id}-mensagem`
@@ -71,9 +69,7 @@ export function InputField({
   ...props
 }: Common &
   Omit<InputHTMLAttributes<HTMLInputElement>, 'id'> & {
-    /** Conteúdo fixo antes do campo (ex.: sufixo ".eth" do Figma) */
     start?: ReactNode
-    /** Conteúdo dentro do campo, à direita (ex.: mostrar senha) */
     end?: ReactNode
   }) {
   return (
@@ -104,7 +100,6 @@ export function InputField({
   )
 }
 
-/** Senha com rótulo visível e o botão de olho (mostrar/ocultar) do Figma. */
 export function PasswordInputField(props: Omit<ComponentProps<typeof InputField>, 'type' | 'end'>) {
   const [visible, setVisible] = useState(false)
   return (

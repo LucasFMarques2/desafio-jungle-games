@@ -1,8 +1,3 @@
-/**
- * Leitura de QR code com o detector nativo do navegador (BarcodeDetector) quando existe,
- * e jsQR como alternativa (Safari/iOS e Firefox não têm o nativo). O jsQR só é baixado
- * se precisar, então não pesa no carregamento do app.
- */
 export type QrSource = HTMLVideoElement | ImageBitmap
 
 export interface QrDetector {
@@ -18,7 +13,6 @@ interface NativeBarcodeDetectorConstructor {
   getSupportedFormats: () => Promise<string[]>
 }
 
-/** Lado maior da imagem enviada ao jsQR: suficiente para ler e leve para rodar várias vezes por segundo */
 const MAX_DECODE_SIZE = 720
 
 async function createNativeDetector(): Promise<QrDetector | null> {

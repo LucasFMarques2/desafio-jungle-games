@@ -15,7 +15,6 @@ import { DETAIL_TABS_ID, type DetailTab } from '../model/detail-tabs'
 
 const route = getRouteApi('/nft/$nftId')
 
-/** O `key` reinicia o estado da tela (galeria, quantidade, aba) ao ir de um NFT para outro. */
 export function NftDetailPage() {
   const { nftId } = route.useParams()
   return <NftDetailContent key={nftId} nftId={nftId} />

@@ -12,12 +12,7 @@
       "settings": {
         "formFactor": "mobile",
         "locale": "pt-BR",
-        "onlyCategories": [
-          "performance",
-          "accessibility",
-          "best-practices",
-          "seo"
-        ]
+        "onlyCategories": ["performance", "accessibility", "best-practices", "seo"]
       }
     },
     "assert": {

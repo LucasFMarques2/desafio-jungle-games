@@ -4,7 +4,6 @@ import { cn } from '@/shared/lib/utils'
 export interface FilterOption<T extends string> {
   value: T
   label: string
-  /** Quantos NFTs a opção teria com os outros filtros aplicados (undefined enquanto carrega) */
   count?: number
 }
 
@@ -15,7 +14,6 @@ interface FilterCheckboxGroupProps<T extends string> {
   onChange: (values: T[]) => void
 }
 
-/** Grupo de checkboxes da lateral (Coleções, Redes) com o visual do Figma. */
 export function FilterCheckboxGroup<T extends string>({
   legend,
   options,
@@ -28,7 +26,6 @@ export function FilterCheckboxGroup<T extends string>({
     const next = new Set<string>(selected)
     if (checked) next.add(value)
     else next.delete(value)
-    // Mantém a ordem das opções: a URL (e a chave do cache) não depende da ordem dos cliques
     onChange(options.filter((option) => next.has(option.value)).map((option) => option.value))
   }
 

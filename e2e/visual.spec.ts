@@ -1,19 +1,10 @@
 import type { Page } from '@playwright/test'
 import { expect, openApp, test } from './fixtures'
 
-/**
- * Regressão visual das telas principais (desktop 1440 e mobile 390).
- * Primeira execução: `npx playwright test e2e/visual.spec.ts --update-snapshots` gera as referências.
- * Movimento reduzido: o carrossel não gira sozinho e as transições não interferem no print.
- */
 test.use({ contextOptions: { reducedMotion: 'reduce' } })
 
 const DEMO = { email: 'demo@kurio.dev', password: 'Kurio2026' }
 
-/**
- * Fontes carregadas e imagens da área visível decodificadas antes do print.
- * Imagens com loading="lazy" fora da tela nunca carregam sem rolar: ficam de fora.
- */
 async function settle(page: Page) {
   await page.evaluate(async () => {
     await document.fonts.ready
@@ -31,7 +22,6 @@ async function settle(page: Page) {
           }),
       ),
     )
-    // Rede de segurança: nunca trava o teste esperando uma imagem
     await Promise.race([loaded, new Promise((resolve) => setTimeout(resolve, 5_000))])
   })
 }

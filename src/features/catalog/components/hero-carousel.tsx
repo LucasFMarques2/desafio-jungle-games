@@ -9,10 +9,6 @@ interface HeroCarouselProps {
   slides: NftSummary[]
 }
 
-/**
- * Carrossel de NFTs do topo: gira sozinho e também troca pelos indicadores ou arrastando no touch.
- * Cada slide leva para a página do NFT.
- */
 export function HeroCarousel({ slides }: HeroCarouselProps) {
   const carousel = useCarousel({ count: slides.length })
   const current = slides[carousel.index]
@@ -62,7 +58,6 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
           })}
         </div>
 
-        {/* Mobile: miniatura do próximo slide (no Figma, a segunda arte menor) */}
         {upcoming && slides.length > 1 && (
           <button
             type="button"
@@ -125,7 +120,6 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
         </div>
       )}
 
-      {/* Anuncia a troca só quando a pessoa controla o carrossel (girando sozinho seria ruído) */}
       <p aria-live={carousel.isPlaying ? 'off' : 'polite'} className="sr-only">
         {current ? `Destaque ${carousel.index + 1} de ${slides.length}: ${current.name}` : ''}
       </p>

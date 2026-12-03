@@ -9,10 +9,6 @@ interface EditionPickerProps {
   onSelect: (editionId: string) => void
 }
 
-/**
- * Edições como grupo de rádio (setas do teclado trocam a opção).
- * Selo com canto reto, sem arredondamento (comentário #46). Edição esgotada fica desabilitada.
- */
 export function EditionPicker({ editions, selectedId, onSelect }: EditionPickerProps) {
   const name = useId()
 

@@ -1,10 +1,3 @@
-/**
- * Credenciais locais da sessão. Política (ARCHITECTURE.md):
- * - o token vai no header Authorization; numa API real seria um cookie HttpOnly,
- *   mas com MSW no navegador não há servidor para guardá-lo;
- * - o id de visitante identifica o carrinho de quem ainda não entrou.
- * O token persiste no localStorage para a sessão sobreviver a refresh.
- */
 const TOKEN_KEY = 'kurio:session-token'
 const GUEST_ID_KEY = 'kurio:guest-id'
 
@@ -21,12 +14,13 @@ function read(key: string) {
   }
 }
 
-function write(key: string, value: string | null) {
+function write(key: string, value: string | null): boolean {
   try {
     if (value === null) window.localStorage.removeItem(key)
     else window.localStorage.setItem(key, value)
+    return true
   } catch {
-    // Sem armazenamento (modo privado): vale só enquanto a página estiver aberta
+    return false
   }
 }
 
@@ -61,7 +55,6 @@ export function subscribeSessionEvents(listener: Listener) {
   }
 }
 
-// Outra aba entrou ou saiu: esta aba acompanha (sem misturar dados de usuários diferentes)
 if (typeof window !== 'undefined') {
   window.addEventListener('storage', (event) => {
     if (event.key !== TOKEN_KEY) return

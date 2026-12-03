@@ -13,7 +13,6 @@ interface MobileNavDrawerProps {
 
 const itemClass = 'block rounded-md px-3 py-3 text-left text-base w-full'
 
-/** Menu do tablet (768–1023px). O Sheet cuida do foco: prende dentro do drawer e devolve ao fechar. */
 export function MobileNavDrawer({ section }: MobileNavDrawerProps) {
   const [open, setOpen] = useState(false)
   const close = () => setOpen(false)

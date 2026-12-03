@@ -6,10 +6,6 @@ import type {
 } from '@/shared/api/contracts/nft'
 import type { NftUpdatedEvent } from '@/shared/api/contracts/realtime'
 
-/**
- * Aplica o evento a um NFT do cache só se for mais novo (versão maior).
- * Evento atrasado ou repetido com versão antiga nunca desfaz um dado mais recente.
- */
 export function applyToSummary<T extends NftSummary>(nft: T, event: NftUpdatedEvent): T {
   if (nft.id !== event.nftId || event.version <= nft.version) return nft
   return {

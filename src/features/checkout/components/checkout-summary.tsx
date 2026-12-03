@@ -12,7 +12,6 @@ interface CheckoutSummaryProps {
   coupon: CartCoupon | null
 }
 
-/** "Seus NFTs": itens e valores da cotação, com o cupom recolhido em "Aplique aqui" (Figma). */
 export function CheckoutSummary({ quote, isLoading, coupon }: CheckoutSummaryProps) {
   const [showCoupon, setShowCoupon] = useState(false)
 

@@ -27,10 +27,6 @@ interface WalletPickerProps {
   groupRef?: Ref<HTMLFieldSetElement>
 }
 
-/**
- * "Carteira e rede": a rede filtra as carteiras cadastradas e o usuário escolhe uma.
- * A conexão acontece ao confirmar (a carteira aprova ou recusa); conectada, pode desconectar.
- */
 export function WalletPicker({
   wallets,
   isLoading,

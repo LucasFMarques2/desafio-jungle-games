@@ -13,10 +13,6 @@ interface CollectorFormProps {
   disabled?: boolean
 }
 
-/**
- * "Perfil do colecionador" do pagamento. Vem preenchido com a conta; os dados da carteira
- * (rede, endereço, tipo, ENS) saem da carteira cadastrada escolhida ao lado.
- */
 export function CollectorForm({
   ref,
   id,

@@ -17,7 +17,6 @@ const promos: Array<{ title: string; text: string; artwork: ArtworkKey }> = [
   },
 ]
 
-/** Faixa com as duas promoções. "Explorar" leva para todos os NFTs. */
 export function PromoBanners() {
   return (
     <section aria-label="Promoções" className="grid gap-6 lg:grid-cols-2 lg:gap-7">
@@ -26,7 +25,6 @@ export function PromoBanners() {
           key={promo.title}
           className="relative isolate grid grid-cols-[minmax(0,140px)_minmax(0,1fr)] items-center gap-4 overflow-hidden rounded-lg bg-surface-card p-4 sm:grid-cols-[minmax(0,218px)_minmax(0,1fr)] md:gap-6 md:p-4 lg:h-[250px]"
         >
-          {/* Círculos decorativos do canto inferior esquerdo (Figma) */}
           <svg
             aria-hidden="true"
             className="pointer-events-none absolute bottom-0 left-0 -z-10 h-[250px] w-[586px] max-w-none"
@@ -53,7 +51,6 @@ export function PromoBanners() {
             <p className="text-xs leading-5 text-text-secondary md:text-sm md:leading-6">
               {promo.text}
             </p>
-            {/* Margem própria para não colar no texto (comentário #27) */}
             <Link
               to="/"
               search={catalogSearchDefaults}

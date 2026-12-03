@@ -1,10 +1,5 @@
 import { z } from 'zod'
 
-/**
- * Contrato de conta e sessão (documentado no ARCHITECTURE.md).
- * As mesmas regras validam o formulário no app e o corpo no servidor simulado.
- */
-
 export const usernameSchema = z
   .string()
   .trim()
@@ -36,10 +31,8 @@ export const userSchema = z.object({
 })
 export type User = z.infer<typeof userSchema>
 
-/** Resposta de login, cadastro e consulta da sessão. */
 export const sessionSchema = z.object({
   user: userSchema,
-  /** Token enviado em Authorization: Bearer (ver política de sessão no ARCHITECTURE.md) */
   token: z.string(),
   expiresAt: z.iso.datetime(),
 })
@@ -57,8 +50,6 @@ export const registerBodySchema = z.object({
   password: passwordSchema,
 })
 export type RegisterBody = z.infer<typeof registerBodySchema>
-
-/* ---------- Favoritos ---------- */
 
 export const favoritesSchema = z.object({ nftIds: z.array(z.string()) })
 export type Favorites = z.infer<typeof favoritesSchema>

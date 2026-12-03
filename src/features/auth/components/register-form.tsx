@@ -9,7 +9,6 @@ import { TextField } from './text-field'
 
 type Field = 'username' | 'email' | 'password' | 'confirmPassword'
 
-/** Mesmas regras do servidor + confirmação de senha (só existe no formulário). */
 const registerFormSchema = registerBodySchema
   .extend({ confirmPassword: z.string() })
   .refine((data) => data.password === data.confirmPassword, {
@@ -51,8 +50,6 @@ export function RegisterForm({ onSuccess }: { onSuccess: () => void }) {
       {
         onSuccess,
         onError: (error) => {
-          // 409 (e-mail ou usuário em uso) e 422 chegam com a mensagem de cada campo:
-          // o erro fica só no campo (sem aviso geral repetindo a mesma coisa)
           if (isApiError(error) && Object.keys(error.fields).length > 0) {
             setErrors(error.fields as FieldErrors<Field>)
             focusFirstInvalid()

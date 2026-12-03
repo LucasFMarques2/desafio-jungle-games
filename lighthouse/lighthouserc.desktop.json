@@ -12,12 +12,7 @@
       "settings": {
         "preset": "desktop",
         "locale": "pt-BR",
-        "onlyCategories": [
-          "performance",
-          "accessibility",
-          "best-practices",
-          "seo"
-        ]
+        "onlyCategories": ["performance", "accessibility", "best-practices", "seo"]
       }
     },
     "assert": {

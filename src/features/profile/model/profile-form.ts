@@ -28,7 +28,6 @@ export function initialProfileValues(profile: Profile): ProfileValues {
   }
 }
 
-/** Erros da API usam os nomes do contrato; o formulário tem o campo ENS só com o nome. */
 export function apiFieldToFormField(field: string): ProfileField | null {
   if (field === 'ensName') return 'ensLabel'
   const known: ProfileField[] = [

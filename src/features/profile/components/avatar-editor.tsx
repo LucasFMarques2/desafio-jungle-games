@@ -6,7 +6,6 @@ import { showToast } from '@/shared/lib/toast'
 import { useRemoveAvatar, useUpdateAvatar } from '../hooks/use-profile'
 import { AVATAR_TYPES, AvatarFileError, resizeAvatar } from '../lib/resize-avatar'
 
-/** Avatar: "Alterar" abre o seletor de arquivo e já envia; "Remover" volta ao ícone padrão. */
 export function AvatarEditor({ profile }: { profile: Profile }) {
   const inputRef = useRef<HTMLInputElement>(null)
   const labelId = useId()
@@ -19,7 +18,6 @@ export function AvatarEditor({ profile }: { profile: Profile }) {
 
   async function handleFile(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0]
-    // Permite escolher o mesmo arquivo de novo depois de um erro
     event.target.value = ''
     if (!file) return
     setError(null)

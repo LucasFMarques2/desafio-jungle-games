@@ -12,10 +12,6 @@ import { useOrder } from '../hooks/use-order'
 
 const route = getRouteApi('/pedido/$orderId')
 
-/**
- * Pedido: pendente (consulta até terminar), recusado ou confirmado com o recibo.
- * A confirmação só aparece para pedido confirmado; o estado vem sempre da API (refresh seguro).
- */
 export function OrderConfirmationPage() {
   const { orderId } = route.useParams()
   const order = useOrder(orderId)

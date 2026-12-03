@@ -20,11 +20,6 @@ interface ReviewDialogProps {
 
 const timeFormat = new Intl.DateTimeFormat('pt-BR', { hour: '2-digit', minute: '2-digit' })
 
-/**
- * Revisão antes de pagar: itens, valores, carteira e dados do colecionador.
- * Mobile: tela cheia (como o login); desktop: diálogo central com faixa laranja.
- * Durante o envio não fecha (o pedido pode estar sendo criado) e o botão fica bloqueado.
- */
 export function ReviewDialog({
   open,
   onClose,
@@ -109,7 +104,6 @@ export function ReviewDialog({
               </p>
             )}
 
-            {/* Mobile: pagar em cima, voltar embaixo; desktop: lado a lado, pagar à direita */}
             <div className="flex shrink-0 flex-col gap-3 sm:flex-row-reverse sm:justify-start">
               <button
                 type="button"

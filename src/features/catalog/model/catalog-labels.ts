@@ -14,7 +14,6 @@ export const catalogSortLabels: Record<CatalogSort, string> = {
   'nome-desc': 'Nome (Z–A)',
 }
 
-/** Raridades que ganham selo no card (as comuns não têm selo) */
 export const rarityBadgeLabels: Partial<Record<Rarity, string>> = {
   raro: 'Raro',
   lendario: 'Lendário',

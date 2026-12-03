@@ -1,7 +1,6 @@
 import type { WalletProvider, WalletRole } from '@/shared/api/contracts/wallets'
 import type { NetworkSlug } from '@/shared/api/contracts/nft'
 
-/** Carteira cadastrada por um usuário (endereços fictícios). */
 export interface MockWallet {
   id: string
   userId: string
@@ -10,7 +9,6 @@ export interface MockWallet {
   network: NetworkSlug
   address: string
   ensName: string | null
-  /** Ausente em dados antigos = null */
   nickname?: string | null
   createdAt: string
 }

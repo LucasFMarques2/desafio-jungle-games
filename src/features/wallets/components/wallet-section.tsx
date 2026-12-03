@@ -18,11 +18,9 @@ const titles: Record<WalletRole, string> = {
 const linkButton =
   'rounded-sm text-sm font-bold text-text-accent underline-offset-4 hover:underline disabled:cursor-not-allowed disabled:text-text-secondary disabled:no-underline'
 
-/** Uma carteira (principal ou secundária): resumo com "Editar", vazio com "Adicionar", ou o formulário. */
 export function WalletSection({ role, wallet, primary, description }: WalletSectionProps) {
   const headingId = useId()
   const [editing, setEditing] = useState(false)
-  // A secundária só faz sentido depois da principal (é a reserva dela)
   const blocked = role === 'secondary' && !primary
 
   return (

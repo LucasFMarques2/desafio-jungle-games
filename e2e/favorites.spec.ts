@@ -14,7 +14,6 @@ async function login(page: Page, email: string) {
   await expect(dialog).toBeHidden()
 }
 
-/** Coração do Emerald Ape no detalhe: botão "Favoritar" (desktop) ou coração do topo (mobile). */
 function heart(page: Page) {
   return page.getByRole('button', { name: heartName })
 }
@@ -40,7 +39,6 @@ test.describe('Favoritos', () => {
     await expect(page.locator('#conteudo')).toBeAttached()
     await expect(heart(page)).toHaveAttribute('aria-pressed', 'true')
 
-    // Desfavoritar também persiste
     await heart(page).click()
     await expect(heart(page)).toHaveAttribute('aria-pressed', 'false')
     await page.reload()
@@ -53,7 +51,6 @@ test.describe('Favoritos', () => {
     await openApp(page, '/nft/emerald-ape-042')
     await expect(heart(page)).toHaveAttribute('aria-pressed', 'false')
 
-    // Só as mutations (PUT/DELETE /api/favorites/:id) falham; a consulta continua ok
     await page.evaluate(() =>
       window.__KURIO_MOCKS__?.setConfig({
         failure: 'server-error',

@@ -7,12 +7,6 @@ import {
 import { createRandom } from '../utils/random'
 import { CATALOG_REFERENCE_DATE, toNftSummary, type MockNft } from './nfts'
 
-/**
- * Campos do detalhe que não mudam com o tempo (texto, atributos, avaliações...).
- * São derivados do id de forma determinística, então não precisam ficar no banco simulado:
- * preço e estoque (que mudam) continuam vindo do MockNft.
- */
-
 type ArtworkKey = 'emerald-ape' | 'sage-nomad' | 'neon-vessel' | 'golden-beat'
 const ARTWORKS: ArtworkKey[] = ['emerald-ape', 'sage-nomad', 'neon-vessel', 'golden-beat']
 
@@ -37,7 +31,6 @@ const comments = [
 
 const DAY = 24 * 60 * 60 * 1000
 
-/** Hash simples (FNV-1a) para virar semente a partir do id. */
 function hash(text: string) {
   let value = 2166136261
   for (let index = 0; index < text.length; index++) {
@@ -52,10 +45,6 @@ function artworkOf(nft: MockNft): ArtworkKey {
   return ARTWORKS.find((key) => url.includes(`/${key}-`)) ?? 'emerald-ape'
 }
 
-/**
- * Galeria: a mesma arte repetida, como no Figma (demonstração das miniaturas).
- * Um backend real mandaria vistas diferentes; a tela já trata cada imagem de forma independente.
- */
 const GALLERY_SIZE = 4
 
 function galleryOf(nft: MockNft): NftImage[] {
@@ -72,7 +61,6 @@ export function toNftDetail(nft: MockNft): NftDetail {
   const collection = collectionLabels[nft.collection]
   const firstEdition = nft.editions[0]?.label ?? 'Aberta'
 
-  // O item principal do Figma tem os números do layout (4.8 com 19 avaliações)
   const isFigmaItem = nft.id === 'emerald-ape-042'
   const count = isFigmaItem ? 19 : 3 + Math.floor(random() * 38)
   const average = isFigmaItem ? 4.8 : Math.round((3.8 + random() * 1.2) * 10) / 10

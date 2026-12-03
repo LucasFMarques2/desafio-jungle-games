@@ -2,18 +2,12 @@ import { useId, type InputHTMLAttributes, type ReactNode } from 'react'
 import { cn } from '@/shared/lib/utils'
 
 interface TextFieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'id'> {
-  /** Nome do campo para leitores de tela (o Figma usa só o placeholder visível) */
   label: string
   error?: string
   hint?: string
-  /** Conteúdo à direita dentro do campo (ex.: mostrar senha) */
   end?: ReactNode
 }
 
-/**
- * Campo dos formulários de conta: erro abaixo, ligado ao input por aria-describedby.
- * Foco como no Figma: só a borda fica laranja (sem o anel global de foco por fora).
- */
 export function TextField({ label, error, hint, end, className, ...props }: TextFieldProps) {
   const id = useId()
   const messageId = `${id}-mensagem`

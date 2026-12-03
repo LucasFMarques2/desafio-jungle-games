@@ -1,14 +1,7 @@
-/**
- * Cupons do cenário inicial (também listados no README):
- *   KURIO10    10% de desconto no subtotal
- *   LANCAMENTO 0.1 ETH de desconto em pedidos a partir de 1 ETH
- *   BEMVINDO   expirado (testa o erro de cupom expirado)
- */
 export interface MockCoupon {
   code: string
   description: string
   kind: 'percent' | 'fixed'
-  /** percent: 10 = 10% · fixed: valor em ETH (string) */
   value: number | string
   minSubtotalEth: string | null
   expiresAt: string

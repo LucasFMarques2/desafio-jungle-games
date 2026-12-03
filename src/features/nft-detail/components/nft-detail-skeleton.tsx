@@ -1,6 +1,5 @@
 import { Skeleton } from '@/shared/ui/skeleton'
 
-/** Mesmo esqueleto da tela (galeria + painel) para não haver salto de layout ao carregar. */
 export function NftDetailSkeleton() {
   return (
     <div aria-busy="true" className="mx-auto w-full max-w-[1248px] md:px-6 md:pt-8">

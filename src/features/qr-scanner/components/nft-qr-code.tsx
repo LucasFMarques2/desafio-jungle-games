@@ -8,10 +8,6 @@ interface NftQrCodeProps {
   className?: string
 }
 
-/**
- * QR code em SVG (nítido em qualquer tela). Módulos escuros sobre fundo claro e margem própria:
- * é o que os leitores (inclusive a câmera nativa) leem com mais confiança.
- */
 export function NftQrCode({ value, label, size = 112, className }: NftQrCodeProps) {
   const { path, modules } = useMemo(() => {
     const qr = encode(value, { ecc: 'M', border: 2 })

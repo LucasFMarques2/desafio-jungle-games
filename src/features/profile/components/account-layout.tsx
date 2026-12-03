@@ -20,7 +20,6 @@ const LINKS: Array<{ to: '/perfil' | '/carteiras'; label: string; Icon: LucideIc
   { to: '/carteiras', label: 'Carteiras', Icon: WalletIcon },
 ]
 
-/** Itens do Figma fora do escopo desta versão: aparecem esmaecidos, com "em breve". */
 const SOON: Array<{ label: string; Icon: LucideIcon }> = [
   { label: 'Atividade', Icon: ShoppingCartIcon },
   { label: 'Lista de interesse', Icon: HeartIcon },
@@ -29,15 +28,9 @@ const SOON: Array<{ label: string; Icon: LucideIcon }> = [
   { label: 'Suporte', Icon: AlertTriangleIcon },
 ]
 
-/** Item do menu lateral: borda esquerda sempre reservada (o texto não "pula" ao ativar). */
 const sideItem =
   'flex w-full items-center gap-3 border-l-2 px-4 py-2.5 text-left text-sm transition-colors'
 
-/**
- * Área da conta (Perfil e Carteiras).
- * Desktop: menu lateral "Meu perfil" do Figma, fixo ao rolar.
- * Mobile (sem frame no Figma): abas roláveis no topo e "Sair" no fim da página.
- */
 export function AccountLayout({ children }: { children: ReactNode }) {
   const pathname = useRouterState({ select: (state) => state.location.pathname })
   const navigate = useNavigate()
@@ -49,7 +42,6 @@ export function AccountLayout({ children }: { children: ReactNode }) {
 
   return (
     <div className="mx-auto grid w-full max-w-[1248px] gap-6 px-6 pt-6 pb-16 md:grid-cols-[220px_minmax(0,1fr)] md:gap-8 md:pt-8 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-12">
-      {/* Mobile: abas */}
       <nav aria-label="Meu perfil" className="-mx-6 md:hidden">
         <ul className="flex gap-2 overflow-x-auto px-6 pb-1 [scrollbar-width:none]">
           {LINKS.map(({ to, label, Icon }) => {
@@ -75,7 +67,6 @@ export function AccountLayout({ children }: { children: ReactNode }) {
         </ul>
       </nav>
 
-      {/* Desktop: menu lateral */}
       <nav
         aria-label="Meu perfil"
         className="hidden self-start overflow-hidden rounded-[6px] bg-surface-card md:sticky md:top-6 md:block"

@@ -1,12 +1,5 @@
 import { z } from 'zod'
 
-/**
- * O login e o cadastro abrem como diálogo por cima da página atual, controlados pela URL:
- *   ?conta=entrar | ?conta=cadastro
- *   &voltar=/pagamento   → para onde ir depois de entrar (retorno ao fluxo anterior)
- *   &motivo=...          → por que o login foi pedido (aviso no topo do diálogo)
- * Ficam na rota raiz: qualquer página pode abrir o diálogo sem perder o contexto.
- */
 export const authDialogModes = ['entrar', 'cadastro'] as const
 export const authReasons = ['sessao-expirada', 'login-necessario'] as const
 

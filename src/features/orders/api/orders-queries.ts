@@ -1,7 +1,6 @@
 import { queryOptions } from '@tanstack/react-query'
 import { fetchOrder } from './orders-service'
 
-/** Pedido pendente é consultado de novo a cada 1 s até confirmar ou ser recusado. */
 export const ORDER_POLL_MS = 1_000
 
 export const ordersKeys = {

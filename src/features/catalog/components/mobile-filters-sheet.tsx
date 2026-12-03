@@ -15,7 +15,6 @@ import { useCatalogSearch } from '../hooks/use-catalog-search'
 import { countActiveFilters } from '../model/catalog-filters'
 import { CatalogFilters } from './catalog-filters'
 
-/** Painel de filtros do mobile/tablet: as mudanças aplicam na hora, como na lateral do desktop. */
 export function MobileFiltersSheet() {
   const search = useCatalogSearch()
   const total = useCatalogList().data?.total

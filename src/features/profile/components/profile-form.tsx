@@ -27,10 +27,6 @@ function collect(issues: Array<{ path: PropertyKey[]; message: string }>, into: 
   }
 }
 
-/**
- * "Perfil do colecionador" (Figma): dados da conta, ENS, apelido da carteira, avatar e senha.
- * Um único "Salvar": grava os dados e, se a seção de senha foi preenchida, troca a senha.
- */
 export function ProfileForm({ profile }: { profile: Profile }) {
   const formRef = useRef<HTMLFormElement>(null)
   const focusFirstInvalid = useFocusFirstInvalid(formRef)
@@ -68,7 +64,6 @@ export function ProfileForm({ profile }: { profile: Profile }) {
     })
     if (!profileBody.success) collect(profileBody.error.issues, next)
 
-    // A seção de senha é opcional: só vale se algum dos três campos foi preenchido
     const wantsPassword = Boolean(
       values.currentPassword || values.newPassword || values.confirmPassword,
     )
@@ -95,7 +90,6 @@ export function ProfileForm({ profile }: { profile: Profile }) {
           Object.entries(error.fields).map(([key, message]) => ({ path: [key], message })),
           apiErrors,
         )
-      // Com erro de campo, a mensagem fica só no campo
       const hasFieldErrors = Object.keys(apiErrors).length > 0
       return fail(
         apiErrors,

@@ -1,7 +1,6 @@
 import type { Page } from '@playwright/test'
 import { expect, openApp, test } from './fixtures'
 
-/** Credenciais fictícias do seed (README) */
 const DEMO = { email: 'demo@kurio.dev', password: 'Kurio2026' }
 const ANA = { email: 'ana@kurio.dev', password: 'Kurio2026' }
 
@@ -47,7 +46,6 @@ async function api(
   )
 }
 
-/** Login + 1 unidade no carrinho + cotação + carteira principal conectada */
 async function prepareCheckout(page: Page, nftId = 'golden-beat-207') {
   await openApp(page)
   const token = await login(page, DEMO)
@@ -151,12 +149,10 @@ test.describe('API de pagamento e pedidos (MSW)', () => {
     expect(created.status).toBe(201)
     expect(created.body).toMatchObject({ status: 'pending', totalEth: quote.body.totalEth })
 
-    // Clique repetido: mesma chave e mesmo corpo devolvem o mesmo pedido
     const repeated = await api(page, token, '/api/orders', { method: 'POST', body: orderBody, key })
     expect(repeated.status).toBe(200)
     expect(repeated.body.id).toBe(created.body.id)
 
-    // Mesma chave com outro corpo é conflito
     const reused = await api(page, token, '/api/orders', {
       method: 'POST',
       body: { ...orderBody, collector: { ...collector, note: 'outro pedido' } },
@@ -174,7 +170,6 @@ test.describe('API de pagamento e pedidos (MSW)', () => {
     const after = detail.editions.find((item: { id: string }) => item.id === edition.id)
     expect(after.available).toBe(edition.available - 1)
 
-    // Pedido de outra conta não aparece
     const anaToken = await login(page, ANA)
     const foreign = await api(page, anaToken, `/api/orders/${created.body.id}`)
     expect(foreign.status).toBe(404)
@@ -196,7 +191,6 @@ test.describe('API de pagamento e pedidos (MSW)', () => {
     expect(order.status).toBe(409)
     expect(order.body.error.code).toBe('availability_conflict')
 
-    // Com o aviso pendente no carrinho, nem a cotação sai
     const quote = await api(page, token, '/api/checkout/quote', { method: 'POST' })
     expect(quote.status).toBe(409)
   })

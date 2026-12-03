@@ -1,4 +1,3 @@
-/** Gerador pseudoaleatório com semente (mulberry32): mesma semente, mesma sequência. */
 export function createRandom(seed: number) {
   let state = seed >>> 0
   return function next() {

@@ -1,10 +1,8 @@
 import type { Page } from '@playwright/test'
 import { expect, openApp, test } from './fixtures'
 
-/** Credenciais fictícias do seed (README) */
 const DEMO = { email: 'demo@kurio.dev', password: 'Kurio2026' }
 
-/** Compra completa pela API (login, carrinho, cotação, carteira, pedido) com o token salvo como o app faz. */
 async function placeOrder(page: Page) {
   await openApp(page)
   return page.evaluate(async (credentials) => {

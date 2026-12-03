@@ -12,7 +12,6 @@ const primaryLink =
 const secondaryLink =
   'inline-flex h-10 items-center justify-center rounded-[4px] border border-border px-4 text-sm font-bold text-foreground transition-colors hover:border-primary'
 
-/** Pendente: a rede ainda não confirmou. Sobrevive a refresh (o estado vem do servidor). */
 export function OrderPending({ order }: { order: Order }) {
   return (
     <OrderCard label="Pedido em confirmação">
@@ -36,7 +35,6 @@ export function OrderPending({ order }: { order: Order }) {
   )
 }
 
-/** Recusado: nada foi cobrado, o estoque voltou e os itens seguem no carrinho. */
 export function OrderRefused({ order }: { order: Order }) {
   return (
     <OrderCard label="Pagamento recusado">
@@ -61,7 +59,6 @@ export function OrderRefused({ order }: { order: Order }) {
   )
 }
 
-/** Pedido inexistente ou de outra conta (a API responde 404 nos dois casos). */
 export function OrderNotFound() {
   return (
     <OrderCard label="Pedido não encontrado">

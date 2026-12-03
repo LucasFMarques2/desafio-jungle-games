@@ -1,4 +1,3 @@
-/** Hash de senha do servidor simulado: PBKDF2-SHA256 (Web Crypto), sal aleatório por usuário. */
 const ITERATIONS = 100_000
 
 function toHex(buffer: ArrayBuffer | Uint8Array) {
@@ -35,7 +34,6 @@ export function createSalt() {
   return toHex(crypto.getRandomValues(new Uint8Array(16)))
 }
 
-/** Comparação em tempo constante (boa prática, mesmo num mock). */
 export function safeEqual(a: string, b: string) {
   if (a.length !== b.length) return false
   let diff = 0

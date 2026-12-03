@@ -3,10 +3,8 @@ import { NftImage } from '@/shared/components/nft-image'
 import { formatEth } from '@/shared/lib/money/eth'
 import { cn } from '@/shared/lib/utils'
 
-/** Itens de uma cotação ou pedido: arte, nome, token, quantidade e subtotal (pagamento, revisão, recibo). */
 interface OrderLinesProps {
   items: OrderLine[]
-  /** Coluna "Edições" no cabeçalho (recibo do Figma) */
   showQuantityHeader?: boolean
   className?: string
 }

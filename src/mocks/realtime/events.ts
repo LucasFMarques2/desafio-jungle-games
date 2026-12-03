@@ -7,7 +7,6 @@ import type { MockOrder } from '../db/store'
 import type { MockNft } from '../fixtures/nfts'
 import { realtimeServer } from './server'
 
-/** Avisa todos os clientes que preço/estoque de um NFT mudou (com a versão nova). */
 export function publishNftUpdated(nft: MockNft) {
   const event: NftUpdatedEvent = {
     eventId: crypto.randomUUID(),
@@ -25,7 +24,6 @@ export function publishNftUpdated(nft: MockNft) {
   realtimeServer.emit(REALTIME_EVENTS.nftUpdated, event)
 }
 
-/** Avisa só o dono que o pedido mudou de estado. */
 export function publishOrderUpdated(record: MockOrder) {
   const event: OrderUpdatedEvent = {
     eventId: crypto.randomUUID(),

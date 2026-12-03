@@ -1,6 +1,5 @@
 import { expect, openApp, test } from './fixtures'
 
-/** Contrato de GET /api/nfts/:id respondido pelo MSW. */
 test.describe('API do detalhe (MSW)', () => {
   test('devolve o NFT com edições, galeria e avaliações', async ({ page }) => {
     await openApp(page)
@@ -23,7 +22,6 @@ test.describe('API do detalhe (MSW)', () => {
   test('mesmo id, mesmos dados (determinístico entre recargas)', async ({ page }) => {
     await openApp(page)
     const first = await page.evaluate(async () => (await fetch('/api/nfts/golden-beat-207')).json())
-    // Recarrega e espera o app subir de novo: antes disso o MSW ainda não intercepta o fetch
     await page.reload()
     await expect(page.locator('#conteudo')).toBeAttached()
     const second = await page.evaluate(async () =>

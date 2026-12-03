@@ -9,7 +9,6 @@ import { CartSummary, CartSummarySkeleton } from '../components/cart-summary'
 import { useAcknowledgeCart, useCart } from '../hooks/use-cart'
 import { cartColumnsClass } from '../model/cart-layout'
 
-/** Carrinho: itens, cupom, resumo cotado pela API e sugestões. */
 export function CartPage() {
   const router = useRouter()
   const cart = useCart()
@@ -25,7 +24,6 @@ export function CartPage() {
   return (
     <div className="mx-auto flex w-full max-w-[1248px] flex-col gap-16 pt-6 md:gap-24 md:px-6 md:pt-8">
       <div className="flex flex-col gap-6 md:gap-8">
-        {/* Topo do mobile: voltar e título (no desktop o título fica só para leitores de tela) */}
         <div className="relative flex items-center justify-center px-6 md:contents">
           <button
             type="button"
@@ -38,7 +36,6 @@ export function CartPage() {
           <h1 className="text-lg font-bold text-foreground md:sr-only">Carrinho de NFTs</h1>
         </div>
 
-        {/* Desktop: trilha com mais respiro até a tabela (comentário #42) */}
         <nav aria-label="Trilha de navegação" className="hidden md:block">
           <ol className="flex items-center gap-1 text-[15px] leading-4 font-bold text-foreground">
             <li>
@@ -122,7 +119,6 @@ export function CartPage() {
                 </div>
               )}
 
-              {/* Cabeçalho da tabela (desktop) */}
               <div
                 aria-hidden="true"
                 className={`hidden px-3 text-[15px] font-bold text-foreground ${cartColumnsClass}`}
@@ -148,7 +144,6 @@ export function CartPage() {
         )}
       </div>
 
-      {/* Só depois do carrinho: a troca skeleton → conteúdo acima não empurra as sugestões (CLS) */}
       {cart.data && <CartSuggestions excludeIds={cart.data.items.map((item) => item.nftId)} />}
     </div>
   )

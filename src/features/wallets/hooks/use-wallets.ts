@@ -4,19 +4,16 @@ import type { Wallet, WalletBody } from '@/shared/api/contracts/wallets'
 import { walletsKeys, walletsQueryOptions } from '../api/wallets-queries'
 import { connectWallet, createWallet, disconnectWallet, updateWallet } from '../api/wallets-service'
 
-/** Carteiras cadastradas do usuário logado (principal primeiro). */
 export function useWallets() {
   const { user } = useSession()
   return useQuery({ ...walletsQueryOptions(user?.id ?? ''), enabled: user !== null })
 }
 
-/** Principal sempre antes da secundária, como a API devolve. */
 function upsert(list: Wallet[] | undefined, wallet: Wallet) {
   const others = (list ?? []).filter((item) => item.id !== wallet.id)
   return [...others, wallet].sort((a, b) => (a.role === b.role ? 0 : a.role === 'primary' ? -1 : 1))
 }
 
-/** Cadastrar ou editar: a resposta entra direto no cache (pagamento e tela de carteiras). */
 export function useSaveWallet() {
   const queryClient = useQueryClient()
   const { user } = useSession()

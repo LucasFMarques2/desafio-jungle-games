@@ -10,22 +10,15 @@ import {
 } from '../lib/price-input'
 
 interface PriceRangeFilterProps {
-  /** Limites de preço do catálogo (escala do slider); undefined enquanto carrega */
   bounds?: { min: string; max: string }
-  /** Valores aplicados hoje (vindos da URL) */
   min?: number
   max?: number
-  /** undefined em um lado = sem limite daquele lado */
   onApply: (min: number | undefined, max: number | undefined) => void
 }
 
 const thumbClass =
   'size-[18px] rounded-full border-[3px] border-ink bg-primary shadow-[0_0_0_1px_var(--figma-primary)] outline-offset-2 has-focus-visible:outline-2 has-focus-visible:outline-ring data-dragging:scale-110'
 
-/**
- * Faixa de preço: o slider e os campos editam o mesmo rascunho, aplicado com "Aplicar"
- * (ou Enter). Montado com `key` dos valores aplicados: ao limpar filtros, o rascunho reinicia.
- */
 export function PriceRangeFilter({ bounds, min, max, onApply }: PriceRangeFilterProps) {
   const ids = { min: useId(), max: useId(), error: useId(), legend: useId() }
   const lowest = bounds ? floorPrice(Number(bounds.min)) : 0
@@ -57,7 +50,6 @@ export function PriceRangeFilter({ bounds, min, max, onApply }: PriceRangeFilter
     setError(null)
     const parsed = parsePriceInput(text)
     if (parsed === null || Number.isNaN(parsed)) return
-    // O slider acompanha o que está sendo digitado, dentro da escala
     setRange(position === 0 ? [clamp(parsed), range[1]] : [range[0], clamp(parsed)])
   }
 
@@ -75,7 +67,6 @@ export function PriceRangeFilter({ bounds, min, max, onApply }: PriceRangeFilter
       return
     }
     setError(null)
-    // Nos limites do catálogo o filtro não restringe nada: fica fora da URL
     onApply(low <= lowest ? undefined : low, high >= highest ? undefined : high)
   }
 

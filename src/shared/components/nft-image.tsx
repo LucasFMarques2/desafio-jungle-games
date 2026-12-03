@@ -2,16 +2,12 @@ import type { NftImage as NftImageData } from '@/shared/api/contracts/nft'
 
 interface NftImageProps {
   image: NftImageData
-  /** Largura em que a imagem aparece em cada breakpoint (atributo `sizes`) */
   sizes: string
   className?: string
-  /** Imagem principal da tela (LCP): carrega na hora e com prioridade */
   priority?: boolean
-  /** Texto alternativo; "" quando a imagem é decorativa ou o nome já está ao lado */
   alt?: string
 }
 
-/** Arte do NFT com srcset: o navegador escolhe a menor variante que atende a tela. */
 export function NftImage({ image, sizes, className, priority = false, alt }: NftImageProps) {
   const variants = [...image.variants].sort((a, b) => a.width - b.width)
   const fallback = variants.find((variant) => variant.width >= 480) ?? variants.at(-1)

@@ -23,10 +23,6 @@ const copy: Record<AuthDialogMode, { title: string; mobileTitle: string; subtitl
   },
 }
 
-/**
- * Login e cadastro. Desktop/tablet: diálogo centralizado com o fundo desfocado.
- * Mobile: tela cheia com o logo, como no Figma. Aberto por ?conta= em qualquer página.
- */
 export function AuthDialog() {
   const search = useSearch({ strict: false })
   const router = useRouter()
@@ -34,7 +30,6 @@ export function AuthDialog() {
   const { isAuthenticated } = useSession()
 
   const mode = search.conta
-  // Já logado (ex.: refresh com ?conta= na URL): não há o que mostrar
   const isOpen = mode !== undefined && !isAuthenticated
 
   function handleSuccess() {
@@ -67,14 +62,12 @@ export function AuthDialog() {
           </Dialog.Close>
 
           <div className="flex flex-1 flex-col px-7 pt-20 pb-[calc(2.5rem+env(safe-area-inset-bottom))] md:flex-none md:overflow-y-auto md:px-20 md:pt-12 md:pb-10">
-            {/* Topo do mobile: logo grande e título */}
             <div className="mb-10 flex flex-col items-center gap-10 md:hidden">
               <p aria-hidden="true" className="text-4xl font-bold tracking-[3.6px] text-foreground">
                 KURIO
               </p>
             </div>
 
-            {/* Abas do desktop (comentário #36: centralizadas; #35: subtítulo perto do título) */}
             <nav aria-label="Conta" className="mb-3 hidden justify-center md:flex">
               <ul className="flex items-center gap-2 text-xl leading-5">
                 {(['entrar', 'cadastro'] as const).map((item, index) => (
@@ -108,7 +101,6 @@ export function AuthDialog() {
               {current.subtitle}
             </Dialog.Description>
 
-            {/* Só a sessão expirada ganha aviso (explica por que o login apareceu no meio do uso) */}
             {search.motivo === 'sessao-expirada' && (
               <p
                 role="status"
@@ -118,7 +110,6 @@ export function AuthDialog() {
               </p>
             )}
 
-            {/* Campos, botão e social com a mesma largura e alinhamento (comentário #48) */}
             <div className="flex flex-col gap-8">
               {mode === 'cadastro' ? (
                 <RegisterForm onSuccess={handleSuccess} />
@@ -145,7 +136,6 @@ export function AuthDialog() {
             </p>
           </div>
 
-          {/* Faixa laranja do rodapé do modal (Figma) */}
           <div aria-hidden="true" className="hidden h-2.5 shrink-0 bg-primary md:block" />
         </Dialog.Popup>
       </Dialog.Portal>

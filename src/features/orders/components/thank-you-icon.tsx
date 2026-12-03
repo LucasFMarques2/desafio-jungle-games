@@ -1,6 +1,5 @@
 import type { SVGProps } from 'react'
 
-/** Envelope aberto com o cartão "THANK YOU" (desenho próprio no traço do Figma). */
 export function ThankYouIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg

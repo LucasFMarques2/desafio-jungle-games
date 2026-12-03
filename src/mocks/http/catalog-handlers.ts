@@ -16,16 +16,12 @@ import { getMockConfig } from '../config'
 import { getDb } from '../db/store'
 import { CATALOG_REFERENCE_DATE, toNftSummary, type MockNft } from '../fixtures/nfts'
 
-/** Corpo possível das respostas: os dados do contrato ou o erro padrão da API. */
 type Body<T> = T | ApiErrorBody
 
 const NEW_RELEASE_WINDOW_MS = 30 * 24 * 60 * 60 * 1000
 
 function normalize(text: string) {
-  return text
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .toLowerCase()
+  return text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
 }
 
 type Filters = {
@@ -42,11 +38,18 @@ function matches(nft: MockNft, filters: Filters, ignore?: 'collections' | 'netwo
     const haystack = normalize(`${nft.name} ${nft.tokenId} ${collectionLabels[nft.collection]}`)
     if (!haystack.includes(normalize(filters.q))) return false
   }
-  if (filters.tab === 'novos' && Date.parse(nft.listedAt) < CATALOG_REFERENCE_DATE - NEW_RELEASE_WINDOW_MS) {
+  if (
+    filters.tab === 'novos' &&
+    Date.parse(nft.listedAt) < CATALOG_REFERENCE_DATE - NEW_RELEASE_WINDOW_MS
+  ) {
     return false
   }
   if (filters.tab === 'em-alta' && !nft.trending) return false
-  if (ignore !== 'collections' && filters.collections.length && !filters.collections.includes(nft.collection)) {
+  if (
+    ignore !== 'collections' &&
+    filters.collections.length &&
+    !filters.collections.includes(nft.collection)
+  ) {
     return false
   }
   if (ignore !== 'networks' && filters.networks.length && !filters.networks.includes(nft.network)) {
@@ -57,7 +60,11 @@ function matches(nft: MockNft, filters: Filters, ignore?: 'collections' | 'netwo
   return true
 }
 
-function countBy<K extends string>(items: MockNft[], keys: readonly K[], getKey: (nft: MockNft) => K) {
+function countBy<K extends string>(
+  items: MockNft[],
+  keys: readonly K[],
+  getKey: (nft: MockNft) => K,
+) {
   const counts = Object.fromEntries(keys.map((key) => [key, 0])) as Record<K, number>
   for (const item of items) counts[getKey(item)] += 1
   return counts
@@ -113,7 +120,9 @@ export const catalogHandlers = [
     const totalPages = Math.max(1, Math.ceil(total / params.perPage))
     const start = (params.page - 1) * params.perPage
 
-    const prices = getDb().nfts.map((nft) => nft.priceEth).sort(compareEth)
+    const prices = getDb()
+      .nfts.map((nft) => nft.priceEth)
+      .sort(compareEth)
 
     return HttpResponse.json<CatalogResponse>({
       items: filtered.slice(start, start + params.perPage).map(toNftSummary),

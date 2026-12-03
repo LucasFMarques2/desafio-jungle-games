@@ -2,7 +2,6 @@ import { AlertTriangleIcon } from 'lucide-react'
 import type { CartItem } from '@/shared/api/contracts/cart'
 import { formatEth } from '@/shared/lib/money/eth'
 
-/** Aviso de um item cujo preço ou estoque mudou desde que entrou no carrinho. */
 export function CartItemIssue({ item }: { item: CartItem }) {
   if (!item.issue) return null
 

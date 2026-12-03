@@ -10,7 +10,6 @@ const parsed = envSchema.parse(import.meta.env)
 
 export const env = {
   apiUrl: parsed.VITE_API_URL,
-  /** Sem valor definido, o Socket.IO conecta na mesma origem da aplicação */
   socketUrl: parsed.VITE_SOCKET_URL || window.location.origin,
   enableMocks: parsed.VITE_ENABLE_MOCKS === 'true',
 } as const

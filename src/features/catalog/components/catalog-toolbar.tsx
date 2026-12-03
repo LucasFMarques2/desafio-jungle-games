@@ -6,7 +6,6 @@ import { cn } from '@/shared/lib/utils'
 import { useCatalogSearch, useUpdateCatalogSearch } from '../hooks/use-catalog-search'
 import { catalogSortLabels, catalogTabLabels } from '../model/catalog-labels'
 
-/** Abas (Todos / Novos / Em alta) e ordenação do catálogo. Tudo fica na URL. */
 export function CatalogToolbar() {
   const search = useCatalogSearch()
   const updateSearch = useUpdateCatalogSearch()
@@ -14,7 +13,6 @@ export function CatalogToolbar() {
 
   return (
     <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-      {/* Links (e não role="tab"): cada aba é uma URL própria, que pode ser compartilhada */}
       <nav aria-label="Listas do catálogo" className="-mx-3 overflow-x-auto px-3 md:mx-0 md:px-0">
         <ul className="flex gap-6 md:gap-8">
           {catalogTabs.map((tab) => {
@@ -42,7 +40,6 @@ export function CatalogToolbar() {
         </ul>
       </nav>
 
-      {/* Rótulo e valor com a mesma tipografia (comentário #37) */}
       <div className="flex items-center gap-2 text-sm md:text-[15px]">
         <label htmlFor={sortId} className="whitespace-nowrap text-text-secondary">
           Ordenar por:

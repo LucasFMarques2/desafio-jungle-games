@@ -9,7 +9,6 @@ type Body<T> = T | ApiErrorBody
 
 const SESSION_REQUIRED = 'Entre na sua conta para usar os favoritos.'
 
-/** Favoritos exigem login: sem sessão (ou vencida) respondem 401 session_invalid. */
 export const favoritesHandlers = [
   http.get<PathParams, DefaultBodyType, Body<Favorites>>('/api/favorites', ({ request }) => {
     const auth = authenticate(request)
@@ -27,7 +26,6 @@ export const favoritesHandlers = [
       }
       const nftIds = updateDb((db) => {
         const list = (db.favorites[auth.user.id] ??= [])
-        // Idempotente: favoritar duas vezes não duplica
         if (!list.includes(params.nftId)) list.unshift(params.nftId)
         return [...list]
       })

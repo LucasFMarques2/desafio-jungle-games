@@ -32,7 +32,6 @@ async function readJson(request: Request) {
   return request.json().catch(() => null)
 }
 
-/** Usuário logado já como registro editável do banco (null = sem sessão). */
 function currentUser(request: Request) {
   const auth = authenticate(request)
   return auth.kind === 'user' ? auth : null
@@ -143,7 +142,6 @@ export const profileHandlers = [
       const user = db.users.find((item) => item.id === auth.user.id)!
       user.passwordSalt = salt
       user.passwordHash = hash
-      // Por segurança, as outras sessões da conta são encerradas; a atual continua
       db.sessions = db.sessions.filter(
         (session) => session.userId !== user.id || session.token === auth.session.token,
       )

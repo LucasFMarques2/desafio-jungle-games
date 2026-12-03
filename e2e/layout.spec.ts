@@ -42,7 +42,10 @@ test.describe('Layout base', () => {
 
     await bar.getByRole('link', { name: 'Carrinho' }).click()
     await expect(page).toHaveURL(/\/carrinho$/)
-    await expect(bar.getByRole('link', { name: 'Carrinho' })).toHaveAttribute('aria-current', 'page')
+    await expect(bar.getByRole('link', { name: 'Carrinho' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    )
   })
 
   test('link "Pular para o conteúdo" leva o foco ao conteúdo principal', async ({ page }) => {
@@ -78,7 +81,9 @@ test.describe('Layout base', () => {
 
     await input.fill('colecionador@kurio.dev')
     await input.press('Enter')
-    await expect(page.getByText('As inscrições na newsletter ainda não estão abertas.')).toBeVisible()
+    await expect(
+      page.getByText('As inscrições na newsletter ainda não estão abertas.'),
+    ).toBeVisible()
     await expect(input).not.toHaveAttribute('aria-invalid', 'true')
   })
 

@@ -1,10 +1,5 @@
 import type { SVGProps } from 'react'
 
-/**
- * Ícones exportados do Figma, convertidos para componentes.
- * Usam `currentColor`: a cor vem da classe de texto do elemento pai.
- * São decorativos por padrão (aria-hidden); o rótulo acessível fica no botão ou link.
- */
 type IconProps = SVGProps<SVGSVGElement>
 
 function svgProps(props: IconProps): IconProps {
@@ -46,8 +41,6 @@ export function LoginIcon(props: IconProps) {
     </svg>
   )
 }
-
-/* ---------- Redes sociais (quadrado com borda + marca) ---------- */
 
 function SocialFrame({ children, ...props }: IconProps) {
   return (
@@ -113,8 +106,6 @@ export function YoutubeIcon(props: IconProps) {
   )
 }
 
-/* ---------- Barra de navegação do mobile ---------- */
-
 export function HomeIcon(props: IconProps) {
   return (
     <svg
@@ -168,8 +159,6 @@ export function ScanIcon(props: IconProps) {
   )
 }
 
-/* ---------- Início (catálogo) ---------- */
-
 export function FilterIcon(props: IconProps) {
   return (
     <svg
@@ -209,7 +198,6 @@ export function ChevronDownIcon(props: IconProps) {
   )
 }
 
-/** Coração do botão de favoritar do card (contorno) */
 export function FavoriteIcon(props: IconProps) {
   return (
     <svg viewBox="6.5 7.3 15 13.4" width={15} height={14} fill="currentColor" {...svgProps(props)}>

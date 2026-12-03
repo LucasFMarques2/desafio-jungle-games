@@ -25,15 +25,10 @@ interface NftPurchasePanelProps {
 }
 
 function addToCartErrorMessage(error: unknown) {
-  // Erros do contrato (4xx) já chegam com mensagem para o usuário (ex.: estoque insuficiente)
   if (isApiError(error) && error.status !== null && error.status < 500) return error.message
   return 'Não foi possível adicionar ao carrinho. Tente de novo.'
 }
 
-/**
- * Informações, edição, quantidade e compra.
- * No desktop as ações ficam no painel; no mobile, numa barra fixa no rodapé (como no Figma).
- */
 export function NftPurchasePanel({ nft, onShowReviews }: NftPurchasePanelProps) {
   const search = route.useSearch()
   const navigateDetail = route.useNavigate()
@@ -43,7 +38,6 @@ export function NftPurchasePanel({ nft, onShowReviews }: NftPurchasePanelProps) 
 
   const edition = resolveEdition(nft, search.edicao)
   const inCart = useQuantityInCart(nft.id, edition.id)
-  // O limite desconta o que já está no carrinho (o servidor confere de novo ao adicionar)
   const maxQuantity = Math.max(0, edition.available - inCart)
   const [rawQuantity, setQuantity] = useState(1)
   const quantity = Math.min(Math.max(rawQuantity, 1), Math.max(maxQuantity, 1))
@@ -75,7 +69,6 @@ export function NftPurchasePanel({ nft, onShowReviews }: NftPurchasePanelProps) 
           else setAdded(true)
         },
         onError: (error) => {
-          // Estoque mudou: busca o detalhe de novo para mostrar a disponibilidade real
           if (isApiError(error) && error.kind === 'availability_conflict') {
             void queryClient.invalidateQueries({ queryKey: nftDetailKeys.detail(nft.id) })
           }
@@ -108,13 +101,11 @@ export function NftPurchasePanel({ nft, onShowReviews }: NftPurchasePanelProps) 
 
   return (
     <div className="relative z-10 -mt-8 flex flex-col gap-6 rounded-t-[30px] bg-background px-6 pt-8 md:mt-0 md:rounded-none md:bg-transparent md:px-0 md:pt-0 lg:justify-between lg:self-stretch">
-      {/* Título, preço e avaliações */}
       <div className="flex flex-col gap-3">
         <div className="flex items-start justify-between gap-4">
           <h1 className="text-lg leading-7 font-bold text-foreground md:text-[28px] md:leading-9">
             {nft.name}
           </h1>
-          {/* Selo de nota do mobile */}
           <button
             type="button"
             onClick={onShowReviews}
@@ -166,7 +157,6 @@ export function NftPurchasePanel({ nft, onShowReviews }: NftPurchasePanelProps) 
         <p className="text-sm text-text-secondary">{availability}</p>
       </div>
 
-      {/* Ações do desktop/tablet */}
       <div className="hidden flex-col gap-3 md:flex">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <QuantityStepper
@@ -191,7 +181,6 @@ export function NftPurchasePanel({ nft, onShowReviews }: NftPurchasePanelProps) 
             <FavoriteButton nftId={nft.id} nftName={nft.name} variant="labeled" />
           </div>
         </div>
-        {/* Sempre visível: mudar a quantidade não empurra o resto do painel */}
         <p className="text-sm text-text-secondary">
           Total: <strong className="text-foreground">{formatEth(total)}</strong>
         </p>
@@ -218,7 +207,6 @@ export function NftPurchasePanel({ nft, onShowReviews }: NftPurchasePanelProps) 
             <ShareLinks name={nft.name} />
           </div>
         </div>
-        {/* QR do NFT: lido pelo botão central do app no celular (ou pela câmera nativa) */}
         <figure className="hidden shrink-0 flex-col items-center gap-2 md:flex">
           <NftQrCode
             value={buildNftQrValue(nft.id)}
@@ -232,7 +220,6 @@ export function NftPurchasePanel({ nft, onShowReviews }: NftPurchasePanelProps) 
         </figure>
       </div>
 
-      {/* Barra de compra fixa do mobile */}
       <div className="fixed inset-x-0 bottom-0 z-40 flex flex-col gap-3 rounded-t-[30px] bg-surface-card px-6 pt-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] shadow-[0_-10px_15px_rgba(10,6,4,0.45)] md:hidden">
         {feedback}
         <div className="flex items-center justify-between gap-4">

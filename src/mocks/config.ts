@@ -1,9 +1,5 @@
 import { z } from 'zod'
 
-/**
- * Configuração da camada de mocks. Fica no localStorage para valer em todas as abas e sobreviver a refresh.
- * O painel de mocks e os testes Playwright alteram este mesmo objeto, então os cenários são reproduzíveis.
- */
 export const MOCK_CONFIG_STORAGE_KEY = 'kurio:mock-config'
 
 export const latencyModes = ['none', 'fast', 'slow', 'variable', 'out-of-order'] as const
@@ -15,15 +11,11 @@ export const failureModes = [
   'service-unavailable',
 ] as const
 
-/** Cenários de negócio: cada etapa acrescenta os seus (cupom expirado, pagamento recusado...). */
 export const mockScenarios = [
   'default',
   'catalog-empty',
-  /** A carteira recusa o pagamento: o pedido termina "recusado" */
   'payment-refused',
-  /** O usuário recusa a conexão na carteira */
   'wallet-rejected',
-  /** O pedido é criado, mas a resposta se perde (503): o app repete com a mesma Idempotency-Key */
   'order-timeout',
 ] as const
 
@@ -34,9 +26,7 @@ export type FailureMode = (typeof failureModes)[number]
 export const mockConfigSchema = z.object({
   latency: z.enum(latencyModes).catch('fast'),
   failure: z.enum(failureModes).catch('none'),
-  /** Só as rotas que começam com este caminho falham (ex.: "/api/nfts") */
   failurePath: z.string().catch('/api'),
-  /** Semente da latência variável: mesma semente, mesma sequência de atrasos */
   seed: z.number().int().catch(1),
   scenario: z.enum(mockScenarios).catch('default'),
   showPanel: z.boolean().catch(true),
@@ -58,11 +48,12 @@ function load(): MockConfig {
   }
 }
 
-function save(config: MockConfig) {
+function save(config: MockConfig): boolean {
   try {
     window.localStorage.setItem(MOCK_CONFIG_STORAGE_KEY, JSON.stringify(config))
+    return true
   } catch {
-    // Armazenamento indisponível (modo privado): a configuração vale só nesta sessão
+    return false
   }
 }
 

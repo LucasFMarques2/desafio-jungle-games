@@ -33,11 +33,6 @@ import {
 
 const FORM_ID = 'pagamento-form'
 
-/**
- * Pagamento: dados do colecionador, carteira e rede, e o resumo cotado pela API.
- * "Confirmar compra" valida, conecta a carteira, renova a cotação e abre a revisão;
- * o pedido só é criado na revisão (com Idempotency-Key).
- */
 export function CheckoutPage() {
   const router = useRouter()
   const navigate = useNavigate()
@@ -63,10 +58,8 @@ export function CheckoutPage() {
   const [walletError, setWalletError] = useState<string | null>(null)
   const [formError, setFormError] = useState<string | null>(null)
   const [preparing, setPreparing] = useState(false)
-  // A revisão vale para uma cotação: se a cotação mudar (preço/estoque/cupom), ela não reabre sozinha
   const [reviewing, setReviewing] = useState<{ collector: Collector; quoteId: string } | null>(null)
 
-  // Seleção efetiva: rede escolhida (ou a da carteira principal) e a carteira nessa rede
   const walletList = wallets.data ?? []
   const activeNetwork = network ?? walletList[0]?.network ?? null
   const networkWallets = walletList.filter((wallet) => wallet.network === activeNetwork)
@@ -107,7 +100,6 @@ export function CheckoutPage() {
 
     setPreparing(true)
     try {
-      // 1. A carteira aprova a conexão (ou recusa)
       if (connectedWalletId !== selected.id) {
         try {
           await connection.connect(selected.id)
@@ -119,7 +111,6 @@ export function CheckoutPage() {
           return
         }
       }
-      // 2. Cotação renovada: a revisão mostra preço, estoque, cupom e taxa atuais
       const fresh = await quote.refetch()
       if (!fresh.data) {
         void queryClient.invalidateQueries({ queryKey: cartKeys.all })
@@ -153,13 +144,11 @@ export function CheckoutPage() {
         onError: (error) => {
           if (!isApiError(error)) return
           if (error.kind === 'availability_conflict') {
-            // Valores mudaram: fecha a revisão; a confirmação precisa ser feita de novo
             setReviewing(null)
             setFormError(
               'Preço, estoque ou cupom mudaram desde a revisão. Confira o novo resumo e confirme de novo.',
             )
           } else if (error.kind === 'conflict') {
-            // Cotação vencida ou carteira desconectada: reconecta e revisa de novo
             connection.forget()
             setReviewing(null)
             setFormError(error.message)
@@ -177,7 +166,6 @@ export function CheckoutPage() {
 
   return (
     <div className="mx-auto flex w-full max-w-[1248px] flex-col gap-6 px-6 pt-6 pb-16 md:gap-8 md:pt-8">
-      {/* Topo do mobile: voltar e título */}
       <div className="relative flex items-center justify-center md:hidden">
         <button
           type="button"

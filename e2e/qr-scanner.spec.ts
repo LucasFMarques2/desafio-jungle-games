@@ -1,9 +1,5 @@
 import { expect, openApp, test } from './fixtures'
 
-/**
- * Leitor de QR do botão central (mobile). No navegador de teste não há câmera,
- * então o caminho testado é o da alternativa: escolher uma foto do QR code.
- */
 test.describe('Leitor de QR code', () => {
   test.skip(({ isMobile }) => !isMobile, 'O botão central só existe no mobile')
 
@@ -23,7 +19,6 @@ test.describe('Leitor de QR code', () => {
   })
 
   test('foto do QR de um NFT abre o detalhe dele', async ({ page }) => {
-    // O QR aparece no detalhe a partir do tablet: tira uma "foto" dele em tela larga
     await page.setViewportSize({ width: 1280, height: 900 })
     await openApp(page, '/nft/sage-nomad-009')
     const qrImage = await page.getByRole('img', { name: 'QR code do Sage Nomad #009' }).screenshot()
@@ -43,7 +38,6 @@ test.describe('Leitor de QR code', () => {
 
   test('foto sem QR avisa e continua no leitor', async ({ page }) => {
     await openApp(page)
-    // Uma imagem qualquer (a arte de um NFT), sem QR code
     const artwork = await page.request.get('/images/nfts/emerald-ape-240.webp')
 
     await page.getByRole('button', { name: 'Ler QR code de um NFT' }).click()

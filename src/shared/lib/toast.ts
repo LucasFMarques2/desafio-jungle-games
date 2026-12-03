@@ -1,7 +1,3 @@
-/**
- * Avisos curtos ("toasts") de qualquer parte do app, inclusive fora de componentes
- * (ex.: callbacks de mutation). Some sozinho depois de alguns segundos.
- */
 export type ToastTone = 'info' | 'error'
 
 export interface Toast {

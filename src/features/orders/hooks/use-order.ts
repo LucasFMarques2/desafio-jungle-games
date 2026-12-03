@@ -6,11 +6,6 @@ import { catalogKeys } from '@/features/catalog/api/catalog-queries'
 import { nftDetailKeys } from '@/features/nft-detail/api/nft-detail-queries'
 import { orderQueryOptions } from '../api/orders-queries'
 
-/**
- * Pedido do usuário logado. Enquanto pendente, consulta de novo a cada segundo
- * (vale depois de refresh: o estado vem sempre do servidor).
- * Quando termina, carrinho e estoque mudaram no servidor: esses caches são renovados.
- */
 export function useOrder(orderId: string) {
   const { user } = useSession()
   const queryClient = useQueryClient()

@@ -22,9 +22,7 @@ type Body<T> = T | ApiErrorBody
 
 const SESSION_REQUIRED = 'Entre na sua conta para finalizar a compra.'
 
-/** Por quanto tempo a cotação vale */
 export const QUOTE_TTL_MS = 10 * 60 * 1000
-/** Tempo simulado até a rede confirmar (ou a carteira recusar) o pagamento */
 export const SETTLE_DELAY_MS = 1_500
 
 const explorers: Record<NetworkSlug, string> = {
@@ -46,7 +44,6 @@ function randomHex(bytes: number) {
   return Array.from(values, (value) => value.toString(16).padStart(2, '0')).join('')
 }
 
-/** Tudo o que, se mudar, exige nova confirmação: itens, quantidades, preços, cupom e totais. */
 function cartSignature(cart: Cart) {
   return JSON.stringify({
     items: cart.items.map((item) => [item.nftId, item.editionId, item.quantity, item.unitPriceEth]),
@@ -72,7 +69,6 @@ function toOrderLines(cart: Cart): OrderLine[] {
   }))
 }
 
-/** Reserva (-1) ou devolve (+1) estoque. Devolve cópias dos NFTs alterados para o tempo real. */
 function adjustStock(db: MockDb, lines: OrderLine[], direction: 1 | -1): MockNft[] {
   const changed = new Map<string, MockNft>()
   for (const line of lines) {
@@ -97,10 +93,6 @@ function publishSettled({ orders, nfts }: Settled) {
   orders.forEach(publishOrderUpdated)
 }
 
-/**
- * Liquida os pedidos pendentes cujo prazo passou (o "servidor" faria isso em segundo plano).
- * Confirmado: tira do carrinho só as quantidades compradas. Recusado: devolve o estoque reservado.
- */
 function settleDueOrders(db: MockDb): Settled {
   const now = Date.now()
   const settled: Settled = { orders: [], nfts: [] }
@@ -130,14 +122,12 @@ function settleDueOrders(db: MockDb): Settled {
       if (line) line.quantity -= bought.quantity
     }
     db.carts[owner] = lines.filter((item) => item.quantity > 0)
-    // O cupom foi usado neste pedido
     if (order.couponCode && db.cartCoupons[owner] === order.couponCode) delete db.cartCoupons[owner]
     settled.orders.push(structuredClone(record))
   }
   return settled
 }
 
-/** Liquida o que venceu e publica os eventos (chamado pelo timer e pelas consultas). */
 function settleAndPublish() {
   publishSettled(updateDb(settleDueOrders))
 }
@@ -152,7 +142,6 @@ function requestSignature(body: CreateOrderBody) {
 }
 
 export const checkoutHandlers = [
-  /** Revalida o carrinho e congela os valores que o usuário vai revisar e confirmar. */
   http.post<PathParams, DefaultBodyType, Body<Quote>>('/api/checkout/quote', ({ request }) => {
     const auth = authenticate(request)
     if (auth.kind !== 'user') return apiError('session_invalid', SESSION_REQUIRED)
@@ -190,11 +179,6 @@ export const checkoutHandlers = [
     return HttpResponse.json<Quote>(quote, { status: 201 })
   }),
 
-  /**
-   * Cria o pedido. Idempotency-Key obrigatória:
-   * - mesma chave e mesmo corpo → o mesmo pedido (200), sem cobrar de novo;
-   * - mesma chave e corpo diferente → 409 conflict.
-   */
   http.post<PathParams, DefaultBodyType, Body<Order>>('/api/orders', async ({ request }) => {
     const auth = authenticate(request)
     if (auth.kind !== 'user') return apiError('session_invalid', SESSION_REQUIRED)
@@ -249,7 +233,6 @@ export const checkoutHandlers = [
       return apiError('conflict', 'A carteira foi desconectada. Conecte de novo para confirmar.')
     }
 
-    // Revalidação final: preço, estoque, cupom e taxa precisam ser os mesmos que o usuário confirmou
     const current = quoteCart(db, `user:${userId}`)
     if (current.hasIssues || cartSignature(current) !== stored.signature) {
       return apiError(
@@ -262,7 +245,6 @@ export const checkoutHandlers = [
     const now = new Date().toISOString()
     let reserved: MockNft[] = []
     const record = updateDb((draft) => {
-      // Reserva o estoque já na criação: dois pedidos não compram a mesma unidade
       reserved = adjustStock(draft, quote.items, -1)
       draft.quotes = draft.quotes.filter((item) => item.quote.quoteId !== quote.quoteId)
       const created: MockOrder = {
@@ -298,18 +280,14 @@ export const checkoutHandlers = [
       return created
     })
     reserved.forEach(publishNftUpdated)
-    // O "servidor" liquida sozinho depois do prazo e avisa pelo tempo real; se a página
-    // recarregar antes, a próxima consulta liquida do mesmo jeito (o timer é só um atalho)
     window.setTimeout(settleAndPublish, SETTLE_DELAY_MS + 50)
 
-    // O pedido existe, mas a resposta "se perde": o app repete com a mesma chave e recebe o mesmo pedido
     if (getMockConfig().scenario === 'order-timeout') {
       return apiError('transient_failure', 'O servidor demorou para responder. Tentando de novo…')
     }
     return HttpResponse.json<Order>(record.order, { status: 201 })
   }),
 
-  /** Estado do pedido (pendente → confirmado/recusado). Pedido de outra conta = 404. */
   http.get<{ orderId: string }, DefaultBodyType, Body<Order>>(
     '/api/orders/:orderId',
     ({ request, params }) => {

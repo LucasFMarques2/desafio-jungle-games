@@ -35,7 +35,6 @@ export function LoginForm({ onSuccess }: { onSuccess: () => void }) {
     login.mutate(parsed.data, {
       onSuccess,
       onError: (error) => {
-        // Erro de campo fica só no campo; o aviso geral é para o resto (senha errada, rede)
         if (isApiError(error) && Object.keys(error.fields).length > 0) {
           setErrors(error.fields as FieldErrors<Field>)
           focusFirstInvalid()

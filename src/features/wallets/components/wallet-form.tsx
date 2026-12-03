@@ -24,14 +24,12 @@ import {
 interface WalletFormProps {
   role: WalletRole
   wallet: Wallet | null
-  /** Para a secundária: permite copiar rede e tipo da principal ("Igual à carteira principal") */
   primary: Wallet | null
   onDone: () => void
 }
 
 type Errors = FieldErrors<WalletField>
 
-/** Cadastro e edição de carteira com as mesmas regras do servidor (endereço conforme a rede). */
 export function WalletForm({ role, wallet, primary, onDone }: WalletFormProps) {
   const formRef = useRef<HTMLFormElement>(null)
   const focusFirstInvalid = useFocusFirstInvalid(formRef)
@@ -70,7 +68,6 @@ export function WalletForm({ role, wallet, primary, onDone }: WalletFormProps) {
       provider: values.provider || undefined,
       network: values.network || undefined,
       address: values.address,
-      // ENS só existe na Ethereum: em outra rede o campo nem aparece
       ensName: values.network === 'ethereum' && ensLabel ? `${ensLabel}.eth` : undefined,
       nickname: values.nickname,
     })

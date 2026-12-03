@@ -4,7 +4,6 @@ import { TextField } from './text-field'
 
 type PasswordFieldProps = Omit<ComponentProps<typeof TextField>, 'type' | 'end'>
 
-/** Senha com botão de mostrar/ocultar (o ícone de olho do Figma). */
 export function PasswordField(props: PasswordFieldProps) {
   const [visible, setVisible] = useState(false)
 

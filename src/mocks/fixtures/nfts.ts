@@ -9,13 +9,6 @@ import {
 } from '@/shared/api/contracts/nft'
 import { createRandom } from '../utils/random'
 
-/**
- * Catálogo simulado: 36 NFTs (4 páginas de 9), gerados de forma determinística
- * (mesma semente, mesmos dados) a partir das 4 artes do Figma.
- * Os 9 primeiros reproduzem o grid do Figma e são os mais recentes (aparecem na página 1).
- */
-
-/** Data de referência fixa: "Novos lançamentos" e as datas não dependem do relógio da máquina. */
 export const CATALOG_REFERENCE_DATE = Date.parse('2026-12-01T12:00:00.000Z')
 const DAY = 24 * 60 * 60 * 1000
 
@@ -46,11 +39,13 @@ const IMAGE_WIDTHS = [240, 360, 480, 720, 960]
 function imageFor(artwork: ArtworkKey): NftImage {
   return {
     alt: artworkAlt[artwork],
-    variants: IMAGE_WIDTHS.map((width) => ({ url: `/images/nfts/${artwork}-${width}.webp`, width })),
+    variants: IMAGE_WIDTHS.map((width) => ({
+      url: `/images/nfts/${artwork}-${width}.webp`,
+      width,
+    })),
   }
 }
 
-/** Itens que aparecem no grid do Figma, na mesma ordem. */
 const figmaItems: Array<{
   name: string
   number: string
@@ -69,7 +64,17 @@ const figmaItems: Array<{
   { name: 'Golden Signal', number: '160', artwork: 'golden-beat', price: '0.39', previous: null },
 ]
 
-const prefixes = ['Amber', 'Copper', 'Onyx', 'Rustic', 'Velvet', 'Crimson', 'Lunar', 'Jade', 'Solar']
+const prefixes = [
+  'Amber',
+  'Copper',
+  'Onyx',
+  'Rustic',
+  'Velvet',
+  'Crimson',
+  'Lunar',
+  'Jade',
+  'Solar',
+]
 const nouns: Array<{ noun: string; artwork: ArtworkKey }> = [
   { noun: 'Ape', artwork: 'emerald-ape' },
   { noun: 'Drifter', artwork: 'sage-nomad' },
@@ -102,9 +107,13 @@ function rarityFor(roll: number): Rarity {
   return 'comum'
 }
 
-function buildEditions(id: string, basePrice: string, random: () => number, soldOut: boolean): MockEdition[] {
+function buildEditions(
+  id: string,
+  basePrice: string,
+  random: () => number,
+  soldOut: boolean,
+): MockEdition[] {
   const baseCents = Math.round(Number(basePrice) * 100)
-  // A primeira edição é a mais barata e define o preço do card ("a partir de")
   const templates = [
     { label: 'Aberta', supply: null, factor: 1 },
     { label: '1/50', supply: 50, factor: 1.25 },
@@ -165,8 +174,8 @@ export function createNftFixtures(seed = 42): MockNft[] {
     const number = String(100 + Math.floor(random() * 900))
     const data = base(`${prefix} ${noun}`, number, artwork, 6 + index * 4)
     const price = toPrice(2 + Math.floor(random() * 1228))
-    const previous = random() < 0.2 ? toPrice(Math.round(Number(price) * 100 * (1.1 + random() * 0.3))) : null
-    // Dois NFTs esgotados para exercitar "edição indisponível"
+    const previous =
+      random() < 0.2 ? toPrice(Math.round(Number(price) * 100 * (1.1 + random() * 0.3))) : null
     const soldOut = index === 4 || index === 17
     const editions = buildEditions(data.id, price, random, soldOut)
     nfts.push({
@@ -181,7 +190,6 @@ export function createNftFixtures(seed = 42): MockNft[] {
   return nfts
 }
 
-/** Recorta só os campos do contrato público (sem edições e descrição). */
 export function toNftSummary(nft: MockNft): NftSummary {
   return {
     id: nft.id,

@@ -1,11 +1,9 @@
 import type { Page } from '@playwright/test'
 import { expect, openApp, test } from './fixtures'
 
-/** Credenciais fictícias do seed (README) */
 const DEMO = { email: 'demo@kurio.dev', password: 'Kurio2026' }
 const NEW_PASSWORD = 'Kurio2027'
 
-/** PNG 1×1 para o teste de avatar */
 const TINY_PNG = Buffer.from(
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==',
   'base64',
@@ -135,7 +133,6 @@ test.describe('Perfil', () => {
       'aria-current',
       'page',
     )
-    // Só o botão visível no tamanho de tela atual entra na árvore de acessibilidade
     await page.getByRole('button', { name: 'Sair' }).click()
     await expect(page).toHaveURL(/\/(\?.*)?$/)
     const token = await page.evaluate(() => window.localStorage.getItem('kurio:session-token'))

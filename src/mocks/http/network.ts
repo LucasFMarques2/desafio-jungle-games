@@ -3,14 +3,9 @@ import { apiError } from './responses'
 import { getMockConfig, subscribeMockConfig, type LatencyMode, type MockConfig } from '../config'
 import { createRandom } from '../utils/random'
 
-/**
- * Primeiro handler da lista: aplica latência e falhas configuradas a toda chamada /api/*.
- * Quando não há falha, não devolve resposta e o MSW segue para o handler da rota.
- */
 let requestIndex = 0
 let random = createRandom(getMockConfig().seed)
 
-// Nova configuração = sequência recomeça, para o cenário ser reproduzível
 subscribeMockConfig(() => {
   requestIndex = 0
   random = createRandom(getMockConfig().seed)
@@ -27,7 +22,6 @@ function latencyFor(mode: LatencyMode, index: number): number {
     case 'variable':
       return Math.round(100 + random() * 1_400)
     case 'out-of-order':
-      // Requisições pares demoram e as ímpares voltam rápido: a resposta antiga chega depois da nova
       return index % 2 === 0 ? 1_500 : 200
   }
 }
@@ -50,7 +44,6 @@ export const networkHandler = http.all('/api/*', async ({ request }) => {
     case 'offline':
       return HttpResponse.error()
     case 'timeout':
-      // Nunca responde: o timeout do Axios (10 s) encerra a requisição
       await delay('infinite')
       return undefined
     case 'server-error':

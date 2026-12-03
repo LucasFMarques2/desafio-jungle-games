@@ -91,7 +91,6 @@ export const authHandlers = [
     }
     const { email, password } = parsed.data
     const user = getDb().users.find((item) => item.email === email)
-    // Mesma resposta para e-mail inexistente e senha errada (não revela quem tem conta)
     const valid =
       user !== undefined &&
       safeEqual(await hashPassword(password, user.passwordSalt), user.passwordHash)
@@ -112,7 +111,6 @@ export const authHandlers = [
   http.post('/api/auth/logout', ({ request }) => {
     const auth = authenticate(request)
     if (auth.kind === 'user') endSession(auth.session.token)
-    // Sair sempre "funciona": mesmo com sessão já vencida, o app limpa o estado local
     return new HttpResponse(null, { status: 204 })
   }),
 ]
