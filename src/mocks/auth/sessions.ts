@@ -100,4 +100,9 @@ export function mergeGuestCart(db: MockDb, guestOwner: string, userId: string) {
     else userLines.push({ ...guestLine, quantity: Math.min(guestLine.quantity, edition.available) })
   }
   delete db.carts[guestOwner]
+
+  // O cupom do visitante vale para a conta, se ela ainda não tiver um
+  const guestCoupon = db.cartCoupons[guestOwner]
+  if (guestCoupon && !db.cartCoupons[userOwner]) db.cartCoupons[userOwner] = guestCoupon
+  delete db.cartCoupons[guestOwner]
 }

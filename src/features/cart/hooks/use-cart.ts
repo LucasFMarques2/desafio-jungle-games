@@ -1,8 +1,17 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import type { Cart } from '@/shared/api/contracts/cart'
+import { isApiError } from '@/shared/api/errors'
 import { cartKeys, cartQueryOptions } from '../api/cart-queries'
-import { addCartItem } from '../api/cart-service'
+import {
+  acknowledgeCart,
+  addCartItem,
+  applyCoupon,
+  removeCartItem,
+  removeCoupon,
+  updateCartItem,
+} from '../api/cart-service'
 
-/** Carrinho atual (header, detalhe e, na etapa 4, a tela do carrinho). */
+/** Carrinho atual (header, detalhe e a tela do carrinho). */
 export function useCart() {
   return useQuery(cartQueryOptions())
 }
@@ -25,13 +34,49 @@ export function useQuantityInCart(nftId: string, editionId: string | undefined) 
 }
 
 /**
- * Adiciona ao carrinho. A resposta já é o carrinho atualizado: vai direto para o cache,
- * sem uma segunda requisição. Sem retry automático (mutations nunca repetem sozinhas).
+ * Toda alteração devolve o carrinho inteiro já recotado pelo servidor: a resposta vai direto
+ * para o cache (sem segunda requisição). Conflito de estoque (409) busca o carrinho de novo,
+ * porque o estoque real mudou. Mutations nunca repetem sozinhas.
  */
-export function useAddToCart() {
+function useCartMutation<TVariables>(mutationFn: (variables: TVariables) => Promise<Cart>) {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: addCartItem,
+    mutationFn,
     onSuccess: (cart) => queryClient.setQueryData(cartKeys.all, cart),
+    onError: (error) => {
+      if (
+        isApiError(error) &&
+        (error.kind === 'availability_conflict' || error.kind === 'not_found')
+      ) {
+        void queryClient.invalidateQueries({ queryKey: cartKeys.all })
+      }
+    },
   })
+}
+
+export function useAddToCart() {
+  return useCartMutation(addCartItem)
+}
+
+export function useUpdateCartItem() {
+  return useCartMutation(({ itemId, quantity }: { itemId: string; quantity: number }) =>
+    updateCartItem(itemId, { quantity }),
+  )
+}
+
+export function useRemoveCartItem() {
+  return useCartMutation(removeCartItem)
+}
+
+export function useApplyCoupon() {
+  return useCartMutation((code: string) => applyCoupon({ code }))
+}
+
+export function useRemoveCoupon() {
+  return useCartMutation(() => removeCoupon())
+}
+
+/** "Ok, entendi" depois de uma mudança de preço: os preços atuais viram a referência. */
+export function useAcknowledgeCart() {
+  return useCartMutation(() => acknowledgeCart())
 }

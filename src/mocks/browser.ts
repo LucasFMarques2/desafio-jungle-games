@@ -1,6 +1,7 @@
 import { setupWorker } from 'msw/browser'
 import { expireAllSessions } from './auth/sessions'
 import { getMockConfig, resetMockConfig, setMockConfig, type MockConfig } from './config'
+import { updateNftMarket } from './db/market'
 import { resetDb } from './db/store'
 import { handlers } from './handlers'
 import { realtimeServer } from './realtime/server'
@@ -15,6 +16,8 @@ const mockControls = {
   resetDb,
   /** Vence todas as sessões agora (testa a expiração durante a navegação) */
   expireSessions: expireAllSessions,
+  /** Muda preço/estoque de um NFT (o tempo real da etapa 9 também avisa os clientes) */
+  updateNft: updateNftMarket,
   realtime: realtimeServer,
 }
 

@@ -8,8 +8,8 @@ interface QuantityStepperProps {
   min?: number
   /** Nome do grupo para leitores de tela */
   label?: string
-  /** lg: botões altos do detalhe (desktop) · sm: barra de compra do mobile */
-  size?: 'lg' | 'sm'
+  /** lg: botões altos do detalhe (desktop) · sm: barra de compra do mobile · xs: linhas do carrinho */
+  size?: 'lg' | 'sm' | 'xs'
   disabled?: boolean
   className?: string
 }
@@ -17,6 +17,7 @@ interface QuantityStepperProps {
 const buttonSize = {
   lg: 'h-[49.5px] w-[33px] [&_svg]:size-5',
   sm: 'h-[30px] w-5 [&_svg]:size-3.5',
+  xs: 'size-5 [&_svg]:size-3',
 }
 
 /**
@@ -39,7 +40,11 @@ export function QuantityStepper({
   )
 
   return (
-    <div role="group" aria-label={label} className={cn('flex items-center gap-3', className)}>
+    <div
+      role="group"
+      aria-label={label}
+      className={cn('flex items-center', size === 'xs' ? 'gap-2' : 'gap-3', className)}
+    >
       <button
         type="button"
         aria-label="Diminuir quantidade"
@@ -53,7 +58,7 @@ export function QuantityStepper({
         aria-live="polite"
         className={cn(
           'min-w-[2ch] text-center text-foreground tabular-nums',
-          size === 'lg' ? 'text-xl leading-7' : 'text-lg leading-6',
+          size === 'lg' ? 'text-xl leading-7' : size === 'sm' ? 'text-lg leading-6' : 'text-sm',
         )}
       >
         {value}

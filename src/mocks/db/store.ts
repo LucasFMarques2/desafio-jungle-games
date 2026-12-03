@@ -9,7 +9,7 @@ import { createUserFixtures, type MockUser } from '../fixtures/users'
  * Ao mudar o formato, aumente SCHEMA_VERSION: dados antigos são descartados e o seed é recriado.
  */
 export const MOCK_DB_STORAGE_KEY = 'kurio:mock-db'
-const SCHEMA_VERSION = 5
+const SCHEMA_VERSION = 6
 
 /** Linha do carrinho: só as referências; nome, preço e estoque vêm sempre do catálogo atual. */
 export interface MockCartLine {
@@ -17,6 +17,8 @@ export interface MockCartLine {
   nftId: string
   editionId: string
   quantity: number
+  /** Preço que o usuário viu/aceitou por último: se o atual for diferente, o carrinho avisa */
+  priceSeenEth: string
 }
 
 export interface MockSession {
@@ -33,6 +35,8 @@ export interface MockDb {
   sessions: MockSession[]
   /** Carrinhos por dono: "user:<id>" ou "guest:<id do visitante>" */
   carts: Record<string, MockCartLine[]>
+  /** Cupom aplicado por dono do carrinho */
+  cartCoupons: Record<string, string>
   /** Favoritos por id de usuário */
   favorites: Record<string, string[]>
 }
@@ -44,6 +48,7 @@ function createSeedDb(): MockDb {
     users: createUserFixtures(),
     sessions: [],
     carts: {},
+    cartCoupons: {},
     favorites: {},
   }
 }
