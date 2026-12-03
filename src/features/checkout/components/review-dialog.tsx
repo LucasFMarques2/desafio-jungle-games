@@ -22,6 +22,7 @@ const timeFormat = new Intl.DateTimeFormat('pt-BR', { hour: '2-digit', minute: '
 
 /**
  * Revisão antes de pagar: itens, valores, carteira e dados do colecionador.
+ * Mobile: tela cheia (como o login); desktop: diálogo central com faixa laranja.
  * Durante o envio não fecha (o pedido pode estar sendo criado) e o botão fica bloqueado.
  */
 export function ReviewDialog({
@@ -43,7 +44,7 @@ export function ReviewDialog({
     >
       <Dialog.Portal>
         <Dialog.Backdrop className="fixed inset-0 z-50 bg-ink/60 backdrop-blur-md transition-opacity duration-200 data-ending-style:opacity-0 data-starting-style:opacity-0" />
-        <Dialog.Popup className="fixed inset-x-0 bottom-0 z-50 flex max-h-[92dvh] flex-col overflow-hidden rounded-t-[30px] bg-surface-card transition duration-200 data-ending-style:opacity-0 data-starting-style:opacity-0 md:inset-auto md:top-1/2 md:left-1/2 md:max-h-[calc(100dvh-2rem)] md:w-[540px] md:-translate-x-1/2 md:-translate-y-1/2 md:rounded-[8px] md:border md:border-border md:shadow-2xl md:data-ending-style:scale-95 md:data-starting-style:scale-95">
+        <Dialog.Popup className="fixed inset-0 z-50 flex flex-col overflow-hidden bg-ink transition duration-200 data-ending-style:opacity-0 data-starting-style:opacity-0 md:inset-auto md:top-1/2 md:left-1/2 md:max-h-[calc(100dvh-2rem)] md:w-[540px] md:-translate-x-1/2 md:-translate-y-1/2 md:rounded-[8px] md:border md:border-border md:bg-surface-card md:shadow-2xl md:data-ending-style:scale-95 md:data-starting-style:scale-95">
           <Dialog.Close
             aria-label="Fechar"
             disabled={isSubmitting}
@@ -52,7 +53,7 @@ export function ReviewDialog({
             <XIcon aria-hidden="true" className="size-5" />
           </Dialog.Close>
 
-          <div className="flex flex-col gap-6 overflow-y-auto px-6 pt-8 pb-[calc(1.5rem+env(safe-area-inset-bottom))] md:px-8">
+          <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto px-6 [&>*]:shrink-0 pt-14 md:flex-none md:pt-8 pb-[calc(1.5rem+env(safe-area-inset-bottom))] md:px-8">
             <div className="flex flex-col gap-1 pr-8">
               <Dialog.Title className="text-lg font-bold text-foreground">
                 Revise sua compra
@@ -108,15 +109,8 @@ export function ReviewDialog({
               </p>
             )}
 
-            <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
-              <button
-                type="button"
-                onClick={onClose}
-                disabled={isSubmitting}
-                className="h-[50px] rounded-full border border-border px-5 text-sm font-bold text-foreground transition-colors hover:border-primary disabled:opacity-50 md:h-10 md:rounded-[6px]"
-              >
-                Voltar e editar
-              </button>
+            {/* Mobile: pagar em cima, voltar embaixo; desktop: lado a lado, pagar à direita */}
+            <div className="flex shrink-0 flex-col gap-3 sm:flex-row-reverse sm:justify-start">
               <button
                 type="button"
                 onClick={onConfirm}
@@ -127,6 +121,14 @@ export function ReviewDialog({
                 {isSubmitting
                   ? 'Confirmando pagamento…'
                   : `${error ? 'Tentar de novo' : 'Pagar'} ${formatEth(quote.totalEth)}`}
+              </button>
+              <button
+                type="button"
+                onClick={onClose}
+                disabled={isSubmitting}
+                className="h-[50px] rounded-full border border-border px-5 text-sm font-bold text-foreground transition-colors hover:border-primary disabled:opacity-50 md:h-10 md:rounded-[6px]"
+              >
+                Voltar e editar
               </button>
             </div>
           </div>

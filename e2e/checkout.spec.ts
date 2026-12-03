@@ -34,6 +34,8 @@ async function startCheckout(page: Page, { withItem = true } = {}) {
   return added
 }
 
+/** Escopo do formulário: o rodapé também tem um campo de e-mail (newsletter). */
+const collectorForm = (page: Page) => page.getByRole('form', { name: 'Perfil do colecionador' })
 const confirmButton = (page: Page) => page.getByRole('button', { name: 'Confirmar compra' })
 const review = (page: Page) => page.getByRole('dialog', { name: 'Revise sua compra' })
 
@@ -51,10 +53,12 @@ test.describe('Pagamento', () => {
 
   test('vem preenchido com a conta e valida antes de revisar', async ({ page }) => {
     await startCheckout(page)
-    await expect(page.getByLabel('Nome de exibição')).toHaveValue('Colecionador Demo')
-    await expect(page.getByLabel('E-mail')).toHaveValue('demo@kurio.dev')
+    await expect(collectorForm(page).getByLabel('Nome de exibição')).toHaveValue(
+      'Colecionador Demo',
+    )
+    await expect(collectorForm(page).getByLabel('E-mail')).toHaveValue('demo@kurio.dev')
 
-    const username = page.getByLabel('Nome de usuário')
+    const username = collectorForm(page).getByLabel('Nome de usuário')
     await username.fill('')
     await confirmButton(page).click()
     await expect(username).toHaveAttribute('aria-invalid', 'true')
@@ -65,7 +69,7 @@ test.describe('Pagamento', () => {
   test('a rede filtra as carteiras cadastradas', async ({ page }) => {
     await startCheckout(page)
     await expect(page.getByRole('radio', { name: /MetaMask/ })).toBeChecked()
-    await page.getByLabel('Rede').selectOption('polygon')
+    await page.getByRole('combobox', { name: /^Rede/ }).selectOption('polygon')
     await expect(page.getByRole('radio', { name: /Coinbase Wallet/ })).toBeChecked()
     await expect(page.getByRole('radio', { name: /MetaMask/ })).toHaveCount(0)
   })

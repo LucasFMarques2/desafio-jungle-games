@@ -4,15 +4,23 @@ import { formatEth } from '@/shared/lib/money/eth'
 import { cn } from '@/shared/lib/utils'
 
 /** Itens de uma cotação ou pedido: arte, nome, token, quantidade e subtotal (pagamento, revisão, recibo). */
-export function OrderLines({ items, className }: { items: OrderLine[]; className?: string }) {
+interface OrderLinesProps {
+  items: OrderLine[]
+  /** Coluna "Edições" no cabeçalho (recibo do Figma) */
+  showQuantityHeader?: boolean
+  className?: string
+}
+
+export function OrderLines({ items, showQuantityHeader = false, className }: OrderLinesProps) {
   return (
     <div className={cn('flex flex-col gap-2', className)}>
       <div
         aria-hidden="true"
-        className="flex justify-between text-xs font-bold text-foreground md:text-sm"
+        className="flex items-center gap-3 pr-3 text-xs font-bold text-foreground md:text-sm"
       >
-        <span>NFTs</span>
-        <span>Subtotal</span>
+        <span className="flex-1">NFTs</span>
+        {showQuantityHeader && <span>Edições</span>}
+        <span className="w-[88px] text-right">Subtotal</span>
       </div>
       <ul className="flex flex-col gap-2">
         {items.map((item) => (
