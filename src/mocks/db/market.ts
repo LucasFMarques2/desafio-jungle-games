@@ -1,3 +1,4 @@
+import { publishNftUpdated } from '../realtime/events'
 import { updateDb } from './store'
 
 export interface MarketPatch {
@@ -10,10 +11,10 @@ export interface MarketPatch {
 /**
  * Muda preço e/ou estoque de um NFT como o "mercado" faria.
  * Mantém o resumo do catálogo coerente (preço da primeira edição, soma do estoque) e sobe a versão,
- * que o tempo real (etapa 9) usa para ignorar eventos antigos.
+ * que o tempo real usa para ignorar eventos antigos, e publica "nft.updated".
  */
 export function updateNftMarket(nftId: string, patch: MarketPatch) {
-  return updateDb((db) => {
+  const result = updateDb((db) => {
     const nft = db.nfts.find((item) => item.id === nftId)
     if (!nft) return null
     const edition = patch.editionId
@@ -31,6 +32,10 @@ export function updateNftMarket(nftId: string, patch: MarketPatch) {
     }
     nft.available = nft.editions.reduce((total, item) => total + item.available, 0)
     nft.version += 1
-    return { nftId, editionId: edition.id, version: nft.version }
+    // Cópia: o evento sai depois de gravar, com o estado final
+    return { nftId, editionId: edition.id, version: nft.version, nft: structuredClone(nft) }
   })
+  if (!result) return null
+  publishNftUpdated(result.nft)
+  return { nftId: result.nftId, editionId: result.editionId, version: result.version }
 }

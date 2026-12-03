@@ -63,7 +63,8 @@ export function CheckoutPage() {
   const [walletError, setWalletError] = useState<string | null>(null)
   const [formError, setFormError] = useState<string | null>(null)
   const [preparing, setPreparing] = useState(false)
-  const [reviewing, setReviewing] = useState<Collector | null>(null)
+  // A revisão vale para uma cotação: se a cotação mudar (preço/estoque/cupom), ela não reabre sozinha
+  const [reviewing, setReviewing] = useState<{ collector: Collector; quoteId: string } | null>(null)
 
   // Seleção efetiva: rede escolhida (ou a da carteira principal) e a carteira nessa rede
   const walletList = wallets.data ?? []
@@ -130,7 +131,7 @@ export function CheckoutPage() {
         return
       }
       placeOrder.reset()
-      setReviewing(parsed.data)
+      setReviewing({ collector: parsed.data, quoteId: fresh.data.quoteId })
     } finally {
       setPreparing(false)
     }
@@ -144,7 +145,7 @@ export function CheckoutPage() {
         walletId: selected.id,
         walletSessionId: connection.session.id,
         network: selected.network,
-        collector: reviewing,
+        collector: reviewing.collector,
       },
       {
         onSuccess: (order) =>
@@ -345,13 +346,13 @@ export function CheckoutPage() {
         </div>
       )}
 
-      {reviewing && selected && quote.data && (
+      {reviewing && selected && quote.data?.quoteId === reviewing.quoteId && (
         <ReviewDialog
           open
           onClose={() => setReviewing(null)}
           quote={quote.data}
           wallet={selected}
-          collector={reviewing}
+          collector={reviewing.collector}
           onConfirm={confirm}
           isSubmitting={placeOrder.isPending}
           error={placeOrder.isError ? placeOrder.error.message : null}

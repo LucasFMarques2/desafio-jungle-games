@@ -98,23 +98,28 @@ test.describe('Pagamento', () => {
     expect(orders[0]).not.toBe('')
   })
 
-  test('mudança de preço depois da revisão exige nova confirmação', async ({ page }) => {
+  test('mudança de preço durante a revisão fecha a revisão e exige nova confirmação', async ({
+    page,
+  }) => {
     const added = await startCheckout(page)
     await openReview(page)
+    // O tempo real avisa na hora: a revisão fecha antes de o usuário conseguir pagar o preço antigo
     await page.evaluate(
       ({ nftId, editionId }) =>
         window.__KURIO_MOCKS__?.updateNft(nftId, { editionId, priceEth: '7.77' }),
       added!,
     )
-    await review(page)
-      .getByRole('button', { name: /^Pagar/ })
-      .click()
 
     await expect(review(page)).toBeHidden()
-    await expect(page.getByText(/mudaram desde a revisão/)).toBeVisible()
+    await expect(page.getByText(/mudaram de preço ou estoque/)).toBeVisible()
+    await expect(confirmButton(page)).toBeDisabled()
+
     await page.getByRole('button', { name: 'Aceitar novos preços' }).click()
-    await expect(page.getByText('7.77 ETH').first()).toBeVisible()
-    await expect(page).toHaveURL(/\/pagamento$/)
+    await expect(page.getByText('7.77 ETH').filter({ visible: true }).first()).toBeVisible()
+    await expect(confirmButton(page)).toBeEnabled()
+    // Nova confirmação: a revisão abre de novo já com o preço novo
+    await confirmButton(page).click()
+    await expect(review(page).getByText('7.77 ETH').first()).toBeVisible()
   })
 })
 

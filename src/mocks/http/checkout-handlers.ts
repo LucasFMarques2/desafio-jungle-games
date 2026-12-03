@@ -13,6 +13,8 @@ import type { ApiErrorBody } from '@/shared/api/errors'
 import { authenticate } from '../auth/sessions'
 import { getMockConfig } from '../config'
 import { getDb, updateDb, type MockDb, type MockOrder } from '../db/store'
+import type { MockNft } from '../fixtures/nfts'
+import { publishNftUpdated, publishOrderUpdated } from '../realtime/events'
 import { quoteCart } from './cart-handlers'
 import { apiError } from './responses'
 
@@ -70,7 +72,9 @@ function toOrderLines(cart: Cart): OrderLine[] {
   }))
 }
 
-function adjustStock(db: MockDb, lines: OrderLine[], direction: 1 | -1) {
+/** Reserva (-1) ou devolve (+1) estoque. Devolve cópias dos NFTs alterados para o tempo real. */
+function adjustStock(db: MockDb, lines: OrderLine[], direction: 1 | -1): MockNft[] {
+  const changed = new Map<string, MockNft>()
   for (const line of lines) {
     const nft = db.nfts.find((item) => item.id === line.nftId)
     const edition = nft?.editions.find((item) => item.id === line.editionId)
@@ -78,15 +82,28 @@ function adjustStock(db: MockDb, lines: OrderLine[], direction: 1 | -1) {
     edition.available = Math.max(0, edition.available + direction * line.quantity)
     nft.available = nft.editions.reduce((total, item) => total + item.available, 0)
     nft.version += 1
+    changed.set(nft.id, nft)
   }
+  return [...changed.values()].map((nft) => structuredClone(nft))
+}
+
+interface Settled {
+  orders: MockOrder[]
+  nfts: MockNft[]
+}
+
+function publishSettled({ orders, nfts }: Settled) {
+  nfts.forEach(publishNftUpdated)
+  orders.forEach(publishOrderUpdated)
 }
 
 /**
  * Liquida os pedidos pendentes cujo prazo passou (o "servidor" faria isso em segundo plano).
  * Confirmado: tira do carrinho só as quantidades compradas. Recusado: devolve o estoque reservado.
  */
-function settleDueOrders(db: MockDb) {
+function settleDueOrders(db: MockDb): Settled {
   const now = Date.now()
+  const settled: Settled = { orders: [], nfts: [] }
   for (const record of db.orders) {
     if (record.order.status !== 'pending' || record.settleAt > now) continue
     const { order } = record
@@ -95,7 +112,8 @@ function settleDueOrders(db: MockDb) {
     if (record.outcome === 'refused') {
       order.status = 'refused'
       order.failureReason = 'O pagamento foi recusado na carteira. Nenhum valor foi cobrado.'
-      adjustStock(db, order.items, 1)
+      settled.nfts.push(...adjustStock(db, order.items, 1))
+      settled.orders.push(structuredClone(record))
       continue
     }
 
@@ -114,14 +132,19 @@ function settleDueOrders(db: MockDb) {
     db.carts[owner] = lines.filter((item) => item.quantity > 0)
     // O cupom foi usado neste pedido
     if (order.couponCode && db.cartCoupons[owner] === order.couponCode) delete db.cartCoupons[owner]
+    settled.orders.push(structuredClone(record))
   }
+  return settled
+}
+
+/** Liquida o que venceu e publica os eventos (chamado pelo timer e pelas consultas). */
+function settleAndPublish() {
+  publishSettled(updateDb(settleDueOrders))
 }
 
 function findOrder(userId: string, predicate: (record: MockOrder) => boolean) {
-  return updateDb((db) => {
-    settleDueOrders(db)
-    return db.orders.find((record) => record.userId === userId && predicate(record)) ?? null
-  })
+  settleAndPublish()
+  return getDb().orders.find((record) => record.userId === userId && predicate(record)) ?? null
 }
 
 function requestSignature(body: CreateOrderBody) {
@@ -237,9 +260,10 @@ export const checkoutHandlers = [
 
     const { quote } = stored
     const now = new Date().toISOString()
+    let reserved: MockNft[] = []
     const record = updateDb((draft) => {
       // Reserva o estoque já na criação: dois pedidos não compram a mesma unidade
-      adjustStock(draft, quote.items, -1)
+      reserved = adjustStock(draft, quote.items, -1)
       draft.quotes = draft.quotes.filter((item) => item.quote.quoteId !== quote.quoteId)
       const created: MockOrder = {
         userId,
@@ -273,6 +297,10 @@ export const checkoutHandlers = [
       draft.orders.push(created)
       return created
     })
+    reserved.forEach(publishNftUpdated)
+    // O "servidor" liquida sozinho depois do prazo e avisa pelo tempo real; se a página
+    // recarregar antes, a próxima consulta liquida do mesmo jeito (o timer é só um atalho)
+    window.setTimeout(settleAndPublish, SETTLE_DELAY_MS + 50)
 
     // O pedido existe, mas a resposta "se perde": o app repete com a mesma chave e recebe o mesmo pedido
     if (getMockConfig().scenario === 'order-timeout') {

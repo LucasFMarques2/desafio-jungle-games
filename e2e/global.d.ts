@@ -12,6 +12,7 @@ interface Window {
       connectedClients: number
       disconnectAll: () => void
       emit: (event: string, payload: unknown) => void
+      clientsForUser: (userId: string | null) => number
     }
   }
 }
