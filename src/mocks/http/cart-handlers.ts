@@ -3,13 +3,14 @@ import { addCartItemBodySchema, type Cart, type CartItem } from '@/shared/api/co
 import type { ApiErrorBody } from '@/shared/api/errors'
 import { multiplyEth, sumEth } from '@/shared/lib/money/eth'
 import { apiError } from './responses'
-import { getDb, updateDb, type MockDb } from '../db/store'
+import { authenticate, cartOwner } from '../auth/sessions'
+import { getDb, updateDb, type MockCartLine, type MockDb } from '../db/store'
 
 type Body<T> = T | ApiErrorBody
 
 /** Monta o carrinho com os dados atuais do catálogo (preço e estoque nunca ficam congelados). */
-function toCart(db: MockDb): Cart {
-  const items = db.cart.flatMap((line): CartItem[] => {
+function toCart(db: MockDb, lines: MockCartLine[]): Cart {
+  const items = lines.flatMap((line): CartItem[] => {
     const nft = db.nfts.find((item) => item.id === line.nftId)
     const edition = nft?.editions.find((item) => item.id === line.editionId)
     if (!nft || !edition) return []
@@ -40,9 +41,14 @@ function units(count: number) {
 }
 
 export const cartHandlers = [
-  http.get<PathParams, DefaultBodyType, Body<Cart>>('/api/cart', () =>
-    HttpResponse.json<Cart>(toCart(getDb())),
-  ),
+  http.get<PathParams, DefaultBodyType, Body<Cart>>('/api/cart', ({ request }) => {
+    const auth = authenticate(request)
+    // Token vencido não cai no carrinho de visitante: o app precisa saber que a sessão expirou
+    if (auth.kind === 'expired')
+      return apiError('session_invalid', 'Sua sessão expirou. Entre de novo.')
+    const db = getDb()
+    return HttpResponse.json<Cart>(toCart(db, db.carts[cartOwner(request, auth)] ?? []))
+  }),
 
   http.post<PathParams, DefaultBodyType, Body<Cart>>('/api/cart/items', async ({ request }) => {
     const parsed = addCartItemBodySchema.safeParse(await request.json().catch(() => null))
@@ -53,6 +59,11 @@ export const cartHandlers = [
       return apiError('validation_error', 'Dados do item inválidos.', fields)
     }
 
+    const auth = authenticate(request)
+    if (auth.kind === 'expired')
+      return apiError('session_invalid', 'Sua sessão expirou. Entre de novo.')
+    const owner = cartOwner(request, auth)
+
     const { nftId, editionId, quantity } = parsed.data
     const db = getDb()
     const nft = db.nfts.find((item) => item.id === nftId)
@@ -61,7 +72,7 @@ export const cartHandlers = [
     if (!edition) return apiError('not_found', 'Edição não encontrada.')
 
     const lineId = `${nftId}:${editionId}`
-    const inCart = db.cart.find((line) => line.id === lineId)?.quantity ?? 0
+    const inCart = db.carts[owner]?.find((line) => line.id === lineId)?.quantity ?? 0
 
     if (edition.available === 0) {
       return apiError('availability_conflict', 'Esta edição esgotou.', { editionId })
@@ -76,10 +87,11 @@ export const cartHandlers = [
     }
 
     const cart = updateDb((draft) => {
-      const line = draft.cart.find((item) => item.id === lineId)
+      const lines = (draft.carts[owner] ??= [])
+      const line = lines.find((item) => item.id === lineId)
       if (line) line.quantity += quantity
-      else draft.cart.push({ id: lineId, nftId, editionId, quantity })
-      return toCart(draft)
+      else lines.push({ id: lineId, nftId, editionId, quantity })
+      return toCart(draft, lines)
     })
     return HttpResponse.json<Cart>(cart, { status: 201 })
   }),

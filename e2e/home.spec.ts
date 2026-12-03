@@ -63,6 +63,8 @@ test.describe('Início: catálogo', () => {
     )
 
     await page.reload()
+    // Espera o app subir de novo: antes disso o MSW ainda não responde ao fetch do teste
+    await expect(page.locator('#conteudo')).toBeAttached()
     await expectGridToMatchApi(page, 'page=2')
 
     await page.goBack()
@@ -170,6 +172,8 @@ test.describe('Início: filtros', () => {
     await expectGridToMatchApi(page, 'collections=fotografia,jogos&networks=ethereum')
 
     await page.reload()
+    // Espera o app subir de novo: antes disso o MSW ainda não responde ao fetch do teste
+    await expect(page.locator('#conteudo')).toBeAttached()
     await expect(filters.getByRole('checkbox', { name: /^Fotografia/ })).toBeChecked()
     await expect(filters.getByRole('checkbox', { name: /^Ethereum/ })).toBeChecked()
     await expectGridToMatchApi(page, 'collections=fotografia,jogos&networks=ethereum')

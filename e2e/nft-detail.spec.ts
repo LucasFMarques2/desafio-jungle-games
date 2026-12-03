@@ -129,7 +129,11 @@ test.describe('Detalhe do NFT', () => {
       const edition = detail.editions.find((item: { available: number }) => item.available > 0)
       await fetch('/api/cart/items', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        // Mesmo visitante: o carrinho é identificado pelo id que o app salvou
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Guest-Id': window.localStorage.getItem('kurio:guest-id') ?? '',
+        },
         body: JSON.stringify({
           nftId: detail.id,
           editionId: edition.id,

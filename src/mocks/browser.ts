@@ -1,4 +1,5 @@
 import { setupWorker } from 'msw/browser'
+import { expireAllSessions } from './auth/sessions'
 import { getMockConfig, resetMockConfig, setMockConfig, type MockConfig } from './config'
 import { resetDb } from './db/store'
 import { handlers } from './handlers'
@@ -12,6 +13,8 @@ const mockControls = {
   setConfig: (patch: Partial<MockConfig>) => setMockConfig(patch),
   resetConfig: resetMockConfig,
   resetDb,
+  /** Vence todas as sessões agora (testa a expiração durante a navegação) */
+  expireSessions: expireAllSessions,
   realtime: realtimeServer,
 }
 

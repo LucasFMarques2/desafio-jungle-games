@@ -5,6 +5,7 @@ import { MobileTabBar } from './layout/mobile-tab-bar'
 import { SiteFooter } from './layout/site-footer'
 import { SiteHeader } from './layout/site-header'
 import { RealtimeConnection } from './realtime-connection'
+import { SessionSync } from './session-sync'
 
 export function RootLayout() {
   return (
@@ -27,6 +28,7 @@ export function RootLayout() {
 
       <MobileTabBar />
       <RealtimeConnection />
+      <SessionSync />
       <Devtools />
     </TooltipProvider>
   )

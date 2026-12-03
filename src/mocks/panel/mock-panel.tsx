@@ -21,6 +21,7 @@ import {
   type LatencyMode,
   type MockScenario,
 } from '../config'
+import { expireAllSessions } from '../auth/sessions'
 import { resetDb } from '../db/store'
 import { realtimeServer } from '../realtime/server'
 
@@ -162,13 +163,25 @@ export function MockPanel() {
           <div className="flex flex-col gap-2 border-t border-border pt-4">
             <p className="text-sm">
               Tempo real:{' '}
-              <span className={socketStatus === 'connected' ? 'text-text-accent' : 'text-destructive'}>
+              <span
+                className={socketStatus === 'connected' ? 'text-text-accent' : 'text-destructive'}
+              >
                 {socketStatus === 'connected' ? 'conectado' : 'desconectado'}
               </span>
             </p>
             <Button variant="outline" onClick={() => realtimeServer.disconnectAll()}>
               Derrubar conexão
             </Button>
+          </div>
+
+          <div className="flex flex-col gap-2 border-t border-border pt-4">
+            <p className="text-sm">Sessão</p>
+            <Button variant="outline" onClick={expireAllSessions}>
+              Expirar sessão agora
+            </Button>
+            <p className="text-xs text-muted-foreground">
+              A próxima ação que precisa de login trata a sessão como expirada.
+            </p>
           </div>
 
           <div className="flex flex-col gap-2 border-t border-border pt-4">

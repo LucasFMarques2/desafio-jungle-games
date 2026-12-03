@@ -7,6 +7,8 @@ import { z } from 'zod'
  */
 export const apiErrorCodes = [
   'validation_error',
+  /** E-mail ou senha incorretos no login (diferente de sessão expirada) */
+  'invalid_credentials',
   'session_invalid',
   'forbidden',
   'not_found',
@@ -19,6 +21,7 @@ export type ApiErrorCode = (typeof apiErrorCodes)[number]
 
 export const apiErrorStatus: Record<ApiErrorCode, number> = {
   validation_error: 422,
+  invalid_credentials: 401,
   session_invalid: 401,
   forbidden: 403,
   not_found: 404,
@@ -104,7 +107,13 @@ export function toApiError(error: unknown): ApiError {
     const parsed = apiErrorBodySchema.safeParse(error.response.data)
     if (parsed.success) {
       const { code, message, fields } = parsed.data.error
-      return new ApiError({ kind: code, message, fields, status: error.response.status, cause: error })
+      return new ApiError({
+        kind: code,
+        message,
+        fields,
+        status: error.response.status,
+        cause: error,
+      })
     }
 
     return new ApiError({
@@ -115,5 +124,9 @@ export function toApiError(error: unknown): ApiError {
     })
   }
 
-  return new ApiError({ kind: 'unknown', message: 'Algo deu errado. Tente novamente.', cause: error })
+  return new ApiError({
+    kind: 'unknown',
+    message: 'Algo deu errado. Tente novamente.',
+    cause: error,
+  })
 }
