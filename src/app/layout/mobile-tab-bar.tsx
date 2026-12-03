@@ -48,7 +48,11 @@ export function MobileTabBar() {
               <TabLink to="/" label="Início" active={pathname === '/'} Icon={HomeIcon} />
             </li>
             <li>
-              <ComingSoon label="Favoritos" className={cn(itemClass, 'text-text-secondary')}>
+              <ComingSoon
+                label="Favoritos"
+                iconOnly
+                className={cn(itemClass, 'text-text-secondary')}
+              >
                 <HeartIcon />
               </ComingSoon>
             </li>

@@ -178,6 +178,8 @@ export function CheckoutPage() {
         <h1 className="text-lg font-bold text-foreground">Pagamento</h1>
       </div>
 
+      <h1 className="sr-only hidden md:block">Pagamento</h1>
+
       <nav aria-label="Trilha de navegação" className="hidden md:block">
         <ol className="flex items-center gap-1 text-[15px] leading-4 font-bold text-foreground">
           <li>

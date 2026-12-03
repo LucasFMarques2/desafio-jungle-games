@@ -149,7 +149,7 @@ export function SiteFooter() {
               <ul className="flex items-center gap-2.5">
                 {socials.map(({ label, Icon }) => (
                   <li key={label}>
-                    <ComingSoon label={label} className="block text-primary">
+                    <ComingSoon label={label} iconOnly className="block text-primary">
                       <Icon />
                     </ComingSoon>
                   </li>

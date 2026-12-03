@@ -14,10 +14,7 @@ export function UserMenu({ user }: { user: User }) {
 
   return (
     <Menu.Root>
-      <Menu.Trigger
-        aria-label={`Conta de ${user.displayName}`}
-        className="flex h-[35px] max-w-[180px] items-center gap-2 rounded-[6px] border border-border-soft pr-2 pl-1 text-sm text-foreground transition-colors hover:border-primary data-popup-open:border-primary"
-      >
+      <Menu.Trigger className="flex h-[35px] max-w-[180px] items-center gap-2 rounded-[6px] border border-border-soft pr-2 pl-1 text-sm text-foreground transition-colors hover:border-primary data-popup-open:border-primary">
         {user.avatarUrl ? (
           <img
             src={user.avatarUrl}
@@ -32,7 +29,10 @@ export function UserMenu({ user }: { user: User }) {
             {initial}
           </span>
         )}
-        <span className="truncate">{user.displayName}</span>
+        <span className="truncate">
+          <span className="sr-only">Conta de </span>
+          {user.displayName}
+        </span>
         <ChevronDownIcon aria-hidden="true" className="size-4 shrink-0" />
       </Menu.Trigger>
       <Menu.Portal>
