@@ -1,8 +1,7 @@
 import { Link } from '@tanstack/react-router'
+import { FavoriteButton } from '@/features/favorites/components/favorite-button'
 import type { NftSummary } from '@/shared/api/contracts/nft'
-import { ComingSoon } from '@/shared/components/coming-soon'
 import { NftImage } from '@/shared/components/nft-image'
-import { FavoriteIcon } from '@/shared/icons/icons'
 import { formatEth } from '@/shared/lib/money/eth'
 import { Skeleton } from '@/shared/ui/skeleton'
 import { rarityBadgeLabels } from '../model/catalog-labels'
@@ -68,14 +67,13 @@ export function NftCard({ nft, priority = false }: NftCardProps) {
         </p>
       </div>
 
-      {/* Favoritos entram com o login (etapa 3) */}
+      {/* Coração do mobile (o card do desktop no Figma não tem) */}
       <div className="absolute top-3 right-3 z-10 md:hidden">
-        <ComingSoon
-          label={`Favoritar ${nft.name}`}
-          className="grid size-7 place-items-center rounded-full border border-border bg-[#2f1d15] text-primary"
-        >
-          <FavoriteIcon />
-        </ComingSoon>
+        <FavoriteButton
+          nftId={nft.id}
+          nftName={nft.name}
+          className="size-7 rounded-full border border-border bg-[#2f1d15]"
+        />
       </div>
     </article>
   )

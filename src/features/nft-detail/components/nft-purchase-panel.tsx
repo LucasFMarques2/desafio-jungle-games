@@ -2,14 +2,14 @@ import { useQueryClient } from '@tanstack/react-query'
 import { getRouteApi, Link, useNavigate } from '@tanstack/react-router'
 import { useState } from 'react'
 import { useAddToCart, useQuantityInCart } from '@/features/cart/hooks/use-cart'
+import { FavoriteButton } from '@/features/favorites/components/favorite-button'
 import { NftQrCode } from '@/features/qr-scanner/components/nft-qr-code'
 import { buildNftQrValue } from '@/features/qr-scanner/model/nft-qr'
 import { collectionLabels, type NftDetail } from '@/shared/api/contracts/nft'
 import { isApiError } from '@/shared/api/errors'
-import { ComingSoon } from '@/shared/components/coming-soon'
 import { QuantityStepper } from '@/shared/components/quantity-stepper'
 import { RatingStars } from '@/shared/components/rating-stars'
-import { ShopIcon, FavoriteIcon } from '@/shared/icons/icons'
+import { ShopIcon } from '@/shared/icons/icons'
 import { formatRating } from '@/shared/lib/format-rating'
 import { formatEth, isSameEth, multiplyEth } from '@/shared/lib/money/eth'
 import { nftDetailKeys } from '../api/nft-detail-queries'
@@ -188,14 +188,7 @@ export function NftPurchasePanel({ nft, onShowReviews }: NftPurchasePanelProps) 
                   ? 'Esgotado'
                   : 'Comprar'}
             </button>
-            {/* Favoritos exigem login (etapa 3) */}
-            <ComingSoon
-              label={`Favoritar ${nft.name}`}
-              className="flex h-10 w-[130px] items-center justify-center gap-2 rounded-[6px] border border-primary text-sm leading-5 font-medium text-text-accent"
-            >
-              <FavoriteIcon className="size-5" />
-              Favoritar
-            </ComingSoon>
+            <FavoriteButton nftId={nft.id} nftName={nft.name} variant="labeled" />
           </div>
         </div>
         {/* Sempre visível: mudar a quantidade não empurra o resto do painel */}

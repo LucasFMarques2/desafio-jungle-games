@@ -3,7 +3,7 @@ import { z } from 'zod'
 import { registerBodySchema } from '@/shared/api/contracts/auth'
 import { isApiError } from '@/shared/api/errors'
 import { useRegister } from '../hooks/use-auth'
-import { focusFirstInvalid, zodFieldErrors, type FieldErrors } from '../lib/form-errors'
+import { useFocusFirstInvalid, zodFieldErrors, type FieldErrors } from '../lib/form-errors'
 import { PasswordField } from './password-field'
 import { TextField } from './text-field'
 
@@ -19,6 +19,7 @@ const registerFormSchema = registerBodySchema
 
 export function RegisterForm({ onSuccess }: { onSuccess: () => void }) {
   const formRef = useRef<HTMLFormElement>(null)
+  const focusFirstInvalid = useFocusFirstInvalid(formRef)
   const register = useRegister()
   const [values, setValues] = useState({
     username: '',
@@ -40,7 +41,7 @@ export function RegisterForm({ onSuccess }: { onSuccess: () => void }) {
     const parsed = registerFormSchema.safeParse(values)
     if (!parsed.success) {
       setErrors(zodFieldErrors<Field>(parsed.error))
-      focusFirstInvalid(formRef.current)
+      focusFirstInvalid()
       return
     }
     setErrors({})
@@ -53,7 +54,7 @@ export function RegisterForm({ onSuccess }: { onSuccess: () => void }) {
           // 409 (e-mail ou usuário em uso) e 422 chegam com a mensagem de cada campo
           if (isApiError(error) && Object.keys(error.fields).length > 0) {
             setErrors(error.fields as FieldErrors<Field>)
-            focusFirstInvalid(formRef.current)
+            focusFirstInvalid()
           }
           setFormError(
             isApiError(error) ? error.message : 'Não foi possível criar a conta. Tente de novo.',

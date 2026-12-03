@@ -5,7 +5,7 @@ import { cn } from '@/shared/lib/utils'
 import { useAuthDialog } from '../hooks/use-auth-dialog'
 import { useSession } from '../hooks/use-auth'
 import { safeRedirect } from '../lib/auth-href'
-import { authReasonMessages, type AuthDialogMode } from '../model/auth-search'
+import { SESSION_EXPIRED_MESSAGE, type AuthDialogMode } from '../model/auth-search'
 import { LoginForm } from './login-form'
 import { RegisterForm } from './register-form'
 import { SocialLogin } from './social-login'
@@ -108,12 +108,13 @@ export function AuthDialog() {
               {current.subtitle}
             </Dialog.Description>
 
-            {search.motivo && (
+            {/* Só a sessão expirada ganha aviso (explica por que o login apareceu no meio do uso) */}
+            {search.motivo === 'sessao-expirada' && (
               <p
                 role="status"
                 className="mb-5 rounded-[6px] border border-primary/50 bg-primary/10 px-3 py-2 text-center text-sm text-text-accent"
               >
-                {authReasonMessages[search.motivo]}
+                {SESSION_EXPIRED_MESSAGE}
               </p>
             )}
 

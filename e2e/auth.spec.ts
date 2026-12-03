@@ -22,7 +22,7 @@ async function openLogin(page: Page, projectName: string) {
   } else {
     await page
       .getByRole('navigation', { name: 'Navegação principal' })
-      .getByRole('link', { name: 'Perfil' })
+      .getByRole('link', { name: 'Minha conta' })
       .click()
   }
   await expect(authDialog(page)).toBeVisible()
@@ -85,7 +85,7 @@ test.describe('Login e cadastro', () => {
       // Logado, o perfil abre direto (sem pedir login)
       await page
         .getByRole('navigation', { name: 'Navegação principal' })
-        .getByRole('link', { name: 'Perfil' })
+        .getByRole('link', { name: 'Minha conta' })
         .click()
       await expect(page).toHaveURL(/\/perfil$/)
       await expect(authDialog(page)).toBeHidden()
@@ -119,9 +119,7 @@ test.describe('Login e cadastro', () => {
     await openApp(page, '/perfil')
 
     await expect(page).toHaveURL(/conta=entrar/)
-    await expect(authDialog(page).getByRole('status')).toHaveText(
-      'Entre na sua conta para continuar.',
-    )
+    await expect(authDialog(page)).toBeVisible()
 
     await fillLogin(page, demo.email, demo.password)
     await expect(page).toHaveURL(/\/perfil$/)
@@ -134,7 +132,13 @@ test.describe('Login e cadastro', () => {
     await fillLogin(page, demo.email, demo.password)
     await expect(authDialog(page)).toBeHidden()
 
+    // Espera a página terminar de carregar os dados da conta antes de vencer a sessão:
+    // senão a própria busca dos favoritos já descobre a expiração (antes do clique em comprar)
+    const favoritesLoaded = page.waitForResponse((response) =>
+      response.url().endsWith('/api/favorites'),
+    )
     await openApp(page, '/nft/emerald-ape-042')
+    await favoritesLoaded
     await page.evaluate(() => window.__KURIO_MOCKS__?.expireSessions())
 
     const buy = isDesktop(testInfo.project.name) ? 'Comprar' : 'Comprar NFT'

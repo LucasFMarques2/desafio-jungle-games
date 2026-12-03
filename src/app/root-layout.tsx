@@ -1,5 +1,6 @@
 import { Outlet } from '@tanstack/react-router'
 import { AuthDialog } from '@/features/auth/components/auth-dialog'
+import { Toaster } from '@/shared/components/toaster'
 import { TooltipProvider } from '@/shared/ui/tooltip'
 import { Devtools } from './devtools'
 import { MobileTabBar } from './layout/mobile-tab-bar'
@@ -29,6 +30,7 @@ export function RootLayout() {
 
       <MobileTabBar />
       <AuthDialog />
+      <Toaster />
       <RealtimeConnection />
       <SessionSync />
       <Devtools />

@@ -10,7 +10,10 @@ interface TextFieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'id
   end?: ReactNode
 }
 
-/** Campo dos formulários de conta: erro abaixo, ligado ao input por aria-describedby. */
+/**
+ * Campo dos formulários de conta: erro abaixo, ligado ao input por aria-describedby.
+ * Foco como no Figma: só a borda fica laranja (sem o anel global de foco por fora).
+ */
 export function TextField({ label, error, hint, end, className, ...props }: TextFieldProps) {
   const id = useId()
   const messageId = `${id}-mensagem`
@@ -27,7 +30,7 @@ export function TextField({ label, error, hint, end, className, ...props }: Text
           aria-invalid={error ? true : undefined}
           aria-describedby={message ? messageId : undefined}
           className={cn(
-            'h-[50px] w-full rounded-[10px] border border-border bg-transparent px-4 text-sm text-foreground transition-colors placeholder:text-brand-secondary focus-visible:border-primary aria-invalid:border-destructive md:h-10 md:rounded-[6px]',
+            'h-[50px] w-full rounded-[10px] border border-border bg-transparent px-4 text-sm text-foreground transition-colors placeholder:text-brand-secondary focus:border-primary focus-visible:outline-none aria-invalid:border-destructive md:h-10 md:rounded-[6px]',
             end ? 'pr-12' : undefined,
             className,
           )}

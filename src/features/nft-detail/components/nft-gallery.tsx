@@ -1,11 +1,10 @@
 import { useRouter } from '@tanstack/react-router'
 import { ArrowLeftIcon, ZoomInIcon } from 'lucide-react'
 import { useState } from 'react'
+import { FavoriteButton } from '@/features/favorites/components/favorite-button'
 import type { NftDetail } from '@/shared/api/contracts/nft'
-import { ComingSoon } from '@/shared/components/coming-soon'
 import { NftImage } from '@/shared/components/nft-image'
 import { useCarousel } from '@/shared/hooks/use-carousel'
-import { FavoriteIcon } from '@/shared/icons/icons'
 import { cn } from '@/shared/lib/utils'
 import { ImageZoomDialog } from './image-zoom-dialog'
 
@@ -42,12 +41,11 @@ export function NftGallery({ nft }: NftGalleryProps) {
         >
           <ArrowLeftIcon aria-hidden="true" className="size-5" />
         </button>
-        <ComingSoon
-          label={`Favoritar ${nft.name}`}
-          className="grid size-[35px] place-items-center rounded-full bg-ink/70 text-primary"
-        >
-          <FavoriteIcon />
-        </ComingSoon>
+        <FavoriteButton
+          nftId={nft.id}
+          nftName={nft.name}
+          className="size-[35px] rounded-full bg-ink/70"
+        />
       </div>
 
       <div className="flex gap-7 md:items-center">

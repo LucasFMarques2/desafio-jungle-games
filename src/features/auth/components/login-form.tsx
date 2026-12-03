@@ -3,7 +3,7 @@ import { loginBodySchema } from '@/shared/api/contracts/auth'
 import { isApiError } from '@/shared/api/errors'
 import { ComingSoon } from '@/shared/components/coming-soon'
 import { useLogin } from '../hooks/use-auth'
-import { focusFirstInvalid, zodFieldErrors, type FieldErrors } from '../lib/form-errors'
+import { useFocusFirstInvalid, zodFieldErrors, type FieldErrors } from '../lib/form-errors'
 import { PasswordField } from './password-field'
 import { TextField } from './text-field'
 
@@ -11,6 +11,7 @@ type Field = 'email' | 'password'
 
 export function LoginForm({ onSuccess }: { onSuccess: () => void }) {
   const formRef = useRef<HTMLFormElement>(null)
+  const focusFirstInvalid = useFocusFirstInvalid(formRef)
   const login = useLogin()
   const [values, setValues] = useState({ email: '', password: '' })
   const [errors, setErrors] = useState<FieldErrors<Field>>({})
@@ -27,7 +28,7 @@ export function LoginForm({ onSuccess }: { onSuccess: () => void }) {
     const parsed = loginBodySchema.safeParse(values)
     if (!parsed.success) {
       setErrors(zodFieldErrors<Field>(parsed.error))
-      focusFirstInvalid(formRef.current)
+      focusFirstInvalid()
       return
     }
     setErrors({})
@@ -36,7 +37,7 @@ export function LoginForm({ onSuccess }: { onSuccess: () => void }) {
       onError: (error) => {
         if (isApiError(error) && Object.keys(error.fields).length > 0) {
           setErrors(error.fields as FieldErrors<Field>)
-          focusFirstInvalid(formRef.current)
+          focusFirstInvalid()
         }
         setFormError(isApiError(error) ? error.message : 'Não foi possível entrar. Tente de novo.')
       },

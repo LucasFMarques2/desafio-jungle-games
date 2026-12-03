@@ -21,7 +21,5 @@ export const authSearchSchema = z.object({
 
 export const AUTH_SEARCH_KEYS = ['conta', 'voltar', 'motivo'] as const
 
-export const authReasonMessages: Record<AuthReason, string> = {
-  'sessao-expirada': 'Sua sessão expirou. Entre de novo para continuar de onde parou.',
-  'login-necessario': 'Entre na sua conta para continuar.',
-}
+export const SESSION_EXPIRED_MESSAGE =
+  'Sua sessão expirou. Entre de novo para continuar de onde parou.'
