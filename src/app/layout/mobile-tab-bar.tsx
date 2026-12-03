@@ -37,6 +37,9 @@ function TabLink({
 export function MobileTabBar() {
   const pathname = useRouterState({ select: (state) => state.location.pathname })
 
+  // No detalhe do NFT o Figma troca a barra pela barra de compra (fixa no rodapé da tela)
+  if (pathname.startsWith('/nft/')) return null
+
   return (
     <nav
       aria-label="Navegação principal"

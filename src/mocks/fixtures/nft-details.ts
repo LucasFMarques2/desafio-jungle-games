@@ -15,20 +15,12 @@ import { CATALOG_REFERENCE_DATE, toNftSummary, type MockNft } from './nfts'
 
 type ArtworkKey = 'emerald-ape' | 'sage-nomad' | 'neon-vessel' | 'golden-beat'
 const ARTWORKS: ArtworkKey[] = ['emerald-ape', 'sage-nomad', 'neon-vessel', 'golden-beat']
-const IMAGE_WIDTHS = [240, 360, 480, 720, 960]
 
 const artworkTraits: Record<ArtworkKey, string[]> = {
   'emerald-ape': ['Óculos', 'Esmeralda'],
   'sage-nomad': ['Chapéu bucket', 'Moletom roxo'],
   'neon-vessel': ['Blazer', 'Gola alta'],
   'golden-beat': ['Fones de ouvido', 'Dourado'],
-}
-
-const artworkAlt: Record<ArtworkKey, string> = {
-  'emerald-ape': 'Macaco de óculos escuros redondos e jaqueta college verde',
-  'sage-nomad': 'Gorila de chapéu bucket verde e moletom roxo',
-  'neon-vessel': 'Gorila de cabelo preto, blazer bege e blusa de gola alta verde',
-  'golden-beat': 'Macaco dourado com fones de ouvido verdes e jaqueta clara',
 }
 
 const rarityTrait = { comum: 'Comum', raro: 'Raro', lendario: 'Lendário' } as const
@@ -60,20 +52,17 @@ function artworkOf(nft: MockNft): ArtworkKey {
   return ARTWORKS.find((key) => url.includes(`/${key}-`)) ?? 'emerald-ape'
 }
 
-function imageFor(key: ArtworkKey, alt: string): NftImage {
-  return {
-    alt,
-    variants: IMAGE_WIDTHS.map((width) => ({ url: `/images/nfts/${key}-${width}.webp`, width })),
-  }
-}
+/**
+ * Galeria: a mesma arte repetida, como no Figma (demonstração das miniaturas).
+ * Um backend real mandaria vistas diferentes; a tela já trata cada imagem de forma independente.
+ */
+const GALLERY_SIZE = 4
 
-/** Galeria: arte principal + variações da coleção (as outras artes do mesmo ensaio). */
-function galleryOf(nft: MockNft, artwork: ArtworkKey): NftImage[] {
-  const others = ARTWORKS.filter((key) => key !== artwork)
-  return [
-    nft.image,
-    ...others.map((key) => imageFor(key, `Variação da coleção: ${artworkAlt[key].toLowerCase()}`)),
-  ]
+function galleryOf(nft: MockNft): NftImage[] {
+  return Array.from({ length: GALLERY_SIZE }, (_, index) => ({
+    ...nft.image,
+    alt: index === 0 ? nft.image.alt : `${nft.image.alt} (vista ${index + 1})`,
+  }))
 }
 
 export function toNftDetail(nft: MockNft): NftDetail {
@@ -109,7 +98,7 @@ export function toNftDetail(nft: MockNft): NftDetail {
     creator: { name: creator },
     royaltyPercent: 5,
     contract: { address: `0x${address}`, standard: 'ERC-721' },
-    gallery: galleryOf(nft, artwork),
+    gallery: galleryOf(nft),
     editions: nft.editions.map((edition) => ({ ...edition })),
     rating: { average, count },
     reviews,

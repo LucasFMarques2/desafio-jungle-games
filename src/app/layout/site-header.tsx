@@ -1,5 +1,6 @@
 import { Link, useRouterState } from '@tanstack/react-router'
 import { ComingSoon } from '@/shared/components/coming-soon'
+import { useCartCount } from '@/features/cart/hooks/use-cart'
 import { HeaderSearch } from '@/features/catalog/components/header-search'
 import { LoginIcon } from '@/shared/icons/icons'
 import { cn } from '@/shared/lib/utils'
@@ -18,8 +19,7 @@ const activeNavItemClass =
 export function SiteHeader() {
   const pathname = useRouterState({ select: (state) => state.location.pathname })
   const section = getNavSection(pathname)
-  // Integração com carrinho e sessão entra nas etapas 3 e 4
-  const cartCount = 0
+  const cartCount = useCartCount()
 
   return (
     <header className="hidden md:block">

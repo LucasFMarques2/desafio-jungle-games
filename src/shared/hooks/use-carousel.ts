@@ -12,6 +12,8 @@ interface UseCarouselOptions {
   count: number
   /** Tempo de cada slide na rotação automática */
   intervalMs?: number
+  /** false = só troca manual (ex.: galeria do detalhe) */
+  autoplay?: boolean
 }
 
 /** Distância mínima (px) para um arraste contar como troca de slide */
@@ -24,7 +26,7 @@ const SWIPE_THRESHOLD = 40
  * - não gira sozinho para quem pediu menos movimento no sistema;
  * - aceita troca manual (indicadores e arraste no touch).
  */
-export function useCarousel({ count, intervalMs = 6000 }: UseCarouselOptions) {
+export function useCarousel({ count, intervalMs = 6000, autoplay = true }: UseCarouselOptions) {
   const reducedMotion = usePrefersReducedMotion()
   const [rawIndex, setIndex] = useState(0)
   const [pausedByUser, setPausedByUser] = useState(false)
@@ -32,7 +34,7 @@ export function useCarousel({ count, intervalMs = 6000 }: UseCarouselOptions) {
   const [focusWithin, setFocusWithin] = useState(false)
 
   const index = count > 0 ? rawIndex % count : 0
-  const canAutoplay = count > 1 && !reducedMotion
+  const canAutoplay = autoplay && count > 1 && !reducedMotion
   const isPlaying = canAutoplay && !pausedByUser && !hovering && !focusWithin
 
   // O timer recomeça a cada troca (automática ou manual): o slide escolhido fica o tempo todo na tela

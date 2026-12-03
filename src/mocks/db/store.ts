@@ -8,17 +8,28 @@ import { createNftFixtures, type MockNft } from '../fixtures/nfts'
  * Ao mudar o formato, aumente SCHEMA_VERSION: dados antigos são descartados e o seed é recriado.
  */
 export const MOCK_DB_STORAGE_KEY = 'kurio:mock-db'
-const SCHEMA_VERSION = 2
+const SCHEMA_VERSION = 3
+
+/** Linha do carrinho: só as referências; nome, preço e estoque vêm sempre do catálogo atual. */
+export interface MockCartLine {
+  id: string
+  nftId: string
+  editionId: string
+  quantity: number
+}
 
 export interface MockDb {
   schemaVersion: number
   nfts: MockNft[]
+  /** Carrinho do visitante (a etapa 3 separa por usuário e mescla ao entrar) */
+  cart: MockCartLine[]
 }
 
 function createSeedDb(): MockDb {
   return {
     schemaVersion: SCHEMA_VERSION,
     nfts: createNftFixtures(),
+    cart: [],
   }
 }
 

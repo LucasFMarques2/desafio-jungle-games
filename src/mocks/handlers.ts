@@ -1,4 +1,5 @@
 import { http, HttpResponse } from 'msw'
+import { cartHandlers } from './http/cart-handlers'
 import { catalogHandlers } from './http/catalog-handlers'
 import { networkHandler } from './http/network'
 import { nftDetailHandlers } from './http/nft-detail-handlers'
@@ -14,5 +15,6 @@ export const handlers = [
   ...catalogHandlers,
   // Depois do catálogo: /api/nfts/featured precisa casar antes de /api/nfts/:id
   ...nftDetailHandlers,
+  ...cartHandlers,
   ...realtimeHandlers,
 ]
