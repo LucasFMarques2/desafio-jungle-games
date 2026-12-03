@@ -1,25 +1,27 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useRef } from 'react'
 import { useSession } from '@/features/auth/hooks/use-auth'
 import { cartKeys } from '@/features/cart/api/cart-queries'
 import { ordersKeys } from '@/features/orders/api/orders-queries'
+import type { Cart } from '@/shared/api/contracts/cart'
 import type { CreateOrderBody } from '@/shared/api/contracts/checkout'
 import { isApiError } from '@/shared/api/errors'
-import { createOrder, createQuote } from '../api/checkout-service'
+import { cartSignature, checkoutKeys, quoteQueryOptions } from '../api/checkout-queries'
+import { createOrder } from '../api/checkout-service'
 
 /** Repetições automáticas só para falhas transitórias (timeout, 5xx), sempre com a mesma chave. */
 const MAX_RETRIES = 2
 
-/** Gera a cotação que o usuário revisa antes de confirmar. Conflito = o carrinho mudou. */
-export function useCreateQuote() {
-  const queryClient = useQueryClient()
-  return useMutation({
-    mutationFn: createQuote,
-    onError: (error) => {
-      if (isApiError(error) && error.kind === 'availability_conflict') {
-        void queryClient.invalidateQueries({ queryKey: cartKeys.all })
-      }
-    },
+/**
+ * Cotação do carrinho atual. Só existe com carrinho pronto para pagar (com itens e sem avisos):
+ * passe `null` enquanto não estiver.
+ */
+export function useCheckoutQuote(cart: Cart | null) {
+  const { user } = useSession()
+  const signature = cart ? cartSignature(cart) : ''
+  return useQuery({
+    ...quoteQueryOptions(user?.id ?? '', signature),
+    enabled: cart !== null && user !== null,
   })
 }
 
@@ -52,10 +54,12 @@ export function usePlaceOrder() {
       attempt.current = null
     },
     onError: (error) => {
-      // Conflito de valores: o usuário precisa revisar; a próxima confirmação é outra tentativa
-      if (isApiError(error) && !error.isRetryable) attempt.current = null
-      if (isApiError(error) && error.kind === 'availability_conflict') {
+      if (!isApiError(error) || error.isRetryable) return
+      // Conflito ou dado inválido: depois de revisar, a próxima confirmação é outra tentativa
+      attempt.current = null
+      if (error.kind === 'availability_conflict' || error.kind === 'conflict') {
         void queryClient.invalidateQueries({ queryKey: cartKeys.all })
+        void queryClient.invalidateQueries({ queryKey: checkoutKeys.all })
       }
     },
   })
