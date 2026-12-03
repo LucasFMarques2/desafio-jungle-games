@@ -37,6 +37,8 @@ export const walletSchema = z.object({
   network: z.enum(networkSlugs),
   address: z.string(),
   ensName: z.string().nullable(),
+  /** Apelido opcional ("Cofre principal") */
+  nickname: z.string().nullable(),
   createdAt: z.iso.datetime(),
 })
 export type Wallet = z.infer<typeof walletSchema>
@@ -54,6 +56,12 @@ export const walletBodySchema = z
       .string()
       .trim()
       .toLowerCase()
+      .optional()
+      .transform((value) => (value ? value : undefined)),
+    nickname: z
+      .string()
+      .trim()
+      .max(32, 'Use no máximo 32 caracteres.')
       .optional()
       .transform((value) => (value ? value : undefined)),
   })

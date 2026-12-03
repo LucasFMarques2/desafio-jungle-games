@@ -10,6 +10,8 @@ export interface MockWallet {
   network: NetworkSlug
   address: string
   ensName: string | null
+  /** Ausente em dados antigos = null */
+  nickname?: string | null
   createdAt: string
 }
 
@@ -23,6 +25,7 @@ export function createWalletFixtures(): MockWallet[] {
       network: 'ethereum',
       address: '0xA91F3c5D7e2B4a6F8c1D9e0B2a4C6e8F1a3BE82C',
       ensName: 'colecionador.eth',
+      nickname: 'Cofre principal',
       createdAt: '2026-10-01T12:05:00.000Z',
     },
     {

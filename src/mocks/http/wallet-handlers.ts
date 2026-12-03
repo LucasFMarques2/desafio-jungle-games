@@ -19,6 +19,7 @@ export function toPublicWallet(wallet: MockWallet): Wallet {
     network: wallet.network,
     address: wallet.address,
     ensName: wallet.ensName,
+    nickname: wallet.nickname ?? null,
     createdAt: wallet.createdAt,
   }
 }
@@ -37,6 +38,22 @@ function fieldErrors(issues: Array<{ path: PropertyKey[]; message: string }>) {
 
 async function readJson(request: Request) {
   return request.json().catch(() => null)
+}
+
+/** Principal e secundária precisam ser contas diferentes (mesma rede + mesmo endereço = 409). */
+function sameAccount(userId: string, exceptId: string | null, network: string, address: string) {
+  const taken = getDb().wallets.some(
+    (item) =>
+      item.userId === userId &&
+      item.id !== exceptId &&
+      item.network === network &&
+      item.address.toLowerCase() === address.toLowerCase(),
+  )
+  return taken
+    ? apiError('conflict', 'Esta carteira já está cadastrada.', {
+        address: 'A carteira secundária precisa ser diferente da principal.',
+      })
+    : null
 }
 
 /**
@@ -64,10 +81,12 @@ export const walletHandlers = [
         fieldErrors(parsed.error.issues),
       )
     }
-    const { role, provider, network, address, ensName } = parsed.data
+    const { role, provider, network, address, ensName, nickname } = parsed.data
     if (getDb().wallets.some((item) => item.userId === auth.user.id && item.role === role)) {
       return apiError('conflict', 'Você já tem uma carteira com esse papel. Edite a existente.')
     }
+    const duplicate = sameAccount(auth.user.id, null, network, address)
+    if (duplicate) return duplicate
     const wallet = updateDb((db) => {
       const created: MockWallet = {
         id: `w-${crypto.randomUUID()}`,
@@ -77,6 +96,7 @@ export const walletHandlers = [
         network,
         address,
         ensName: ensName ?? null,
+        nickname: nickname ?? null,
         createdAt: new Date().toISOString(),
       }
       db.wallets.push(created)
@@ -104,7 +124,9 @@ export const walletHandlers = [
         (item) => item.id === params.walletId && item.userId === auth.user.id,
       )
       if (!wallet) return apiError('not_found', 'Carteira não encontrada.')
-      const { role, provider, network, address, ensName } = parsed.data
+      const { role, provider, network, address, ensName, nickname } = parsed.data
+      const duplicate = sameAccount(auth.user.id, wallet.id, network, address)
+      if (duplicate) return duplicate
       if (
         role !== wallet.role &&
         db.wallets.some((item) => item.userId === auth.user.id && item.role === role)
@@ -114,7 +136,14 @@ export const walletHandlers = [
       const updated = updateDb((draft) => {
         const target = draft.wallets.find((item) => item.id === wallet.id)!
         const changedAccount = target.address !== address || target.network !== network
-        Object.assign(target, { role, provider, network, address, ensName: ensName ?? null })
+        Object.assign(target, {
+          role,
+          provider,
+          network,
+          address,
+          ensName: ensName ?? null,
+          nickname: nickname ?? null,
+        })
         // Trocar endereço ou rede derruba a conexão: é outra conta na carteira
         if (changedAccount) {
           draft.walletSessions = draft.walletSessions.filter((item) => item.walletId !== target.id)
