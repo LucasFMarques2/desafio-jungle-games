@@ -10,6 +10,10 @@ export interface MockUser {
   email: string
   displayName: string
   avatarUrl: string | null
+  /** Nome ENS completo ("colecionador.eth"); ausente em contas antigas = null */
+  ensName?: string | null
+  /** Apelido da carteira principal no perfil */
+  walletNickname?: string | null
   createdAt: string
   passwordHash: string
   passwordSalt: string
@@ -25,6 +29,8 @@ export function createUserFixtures(): MockUser[] {
       email: DEMO_USER_EMAIL,
       displayName: 'Colecionador Demo',
       avatarUrl: null,
+      ensName: 'colecionador.eth',
+      walletNickname: 'Cofre principal',
       createdAt: '2026-10-01T12:00:00.000Z',
       // PBKDF2-SHA256, 100.000 iterações, de "Kurio2026"
       passwordHash: '5b64808b6cd144e4089a88bfe2aa71cd69d13d18443f7e476e9d13f754b7960c',

@@ -51,10 +51,12 @@ export function RegisterForm({ onSuccess }: { onSuccess: () => void }) {
       {
         onSuccess,
         onError: (error) => {
-          // 409 (e-mail ou usuário em uso) e 422 chegam com a mensagem de cada campo
+          // 409 (e-mail ou usuário em uso) e 422 chegam com a mensagem de cada campo:
+          // o erro fica só no campo (sem aviso geral repetindo a mesma coisa)
           if (isApiError(error) && Object.keys(error.fields).length > 0) {
             setErrors(error.fields as FieldErrors<Field>)
             focusFirstInvalid()
+            return
           }
           setFormError(
             isApiError(error) ? error.message : 'Não foi possível criar a conta. Tente de novo.',

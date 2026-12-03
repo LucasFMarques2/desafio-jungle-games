@@ -11,7 +11,7 @@ import { createWalletFixtures, type MockWallet } from '../fixtures/wallets'
  * Ao mudar o formato, aumente SCHEMA_VERSION: dados antigos são descartados e o seed é recriado.
  */
 export const MOCK_DB_STORAGE_KEY = 'kurio:mock-db'
-const SCHEMA_VERSION = 7
+const SCHEMA_VERSION = 8
 
 /** Linha do carrinho: só as referências; nome, preço e estoque vêm sempre do catálogo atual. */
 export interface MockCartLine {

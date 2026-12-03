@@ -1,6 +1,8 @@
-import { ChevronDownIcon } from 'lucide-react'
+import { ChevronDownIcon, EyeIcon, EyeOffIcon } from 'lucide-react'
 import {
   useId,
+  useState,
+  type ComponentProps,
   type InputHTMLAttributes,
   type ReactNode,
   type SelectHTMLAttributes,
@@ -64,8 +66,16 @@ export function InputField({
   hint,
   wrapperClassName,
   className,
+  start,
+  end,
   ...props
-}: Common & Omit<InputHTMLAttributes<HTMLInputElement>, 'id'>) {
+}: Common &
+  Omit<InputHTMLAttributes<HTMLInputElement>, 'id'> & {
+    /** Conteúdo fixo antes do campo (ex.: sufixo ".eth" do Figma) */
+    start?: ReactNode
+    /** Conteúdo dentro do campo, à direita (ex.: mostrar senha) */
+    end?: ReactNode
+  }) {
   return (
     <FieldShell
       label={label}
@@ -75,16 +85,52 @@ export function InputField({
       className={wrapperClassName}
     >
       {({ id, describedBy, invalid }) => (
-        <input
-          id={id}
-          required={required}
-          aria-invalid={invalid || undefined}
-          aria-describedby={describedBy}
-          className={cn(fieldControlClass, 'h-[50px] md:h-10', className)}
-          {...props}
-        />
+        <div className="flex gap-2">
+          {start}
+          <div className="relative min-w-0 flex-1">
+            <input
+              id={id}
+              required={required}
+              aria-invalid={invalid || undefined}
+              aria-describedby={describedBy}
+              className={cn(fieldControlClass, 'h-[50px] md:h-10', end && 'pr-11', className)}
+              {...props}
+            />
+            {end && <div className="absolute inset-y-0 right-1.5 flex items-center">{end}</div>}
+          </div>
+        </div>
       )}
     </FieldShell>
+  )
+}
+
+/** Senha com rótulo visível e o botão de olho (mostrar/ocultar) do Figma. */
+export function PasswordInputField(props: Omit<ComponentProps<typeof InputField>, 'type' | 'end'>) {
+  const [visible, setVisible] = useState(false)
+  return (
+    <InputField
+      {...props}
+      type={visible ? 'text' : 'password'}
+      end={
+        <button
+          type="button"
+          onClick={() => setVisible((value) => !value)}
+          aria-label={
+            visible
+              ? `Ocultar ${props.label.toLowerCase()}`
+              : `Mostrar ${props.label.toLowerCase()}`
+          }
+          aria-pressed={visible}
+          className="grid size-8 place-items-center rounded-sm text-brand-secondary transition-colors hover:text-text-accent"
+        >
+          {visible ? (
+            <EyeOffIcon aria-hidden="true" className="size-[18px]" />
+          ) : (
+            <EyeIcon aria-hidden="true" className="size-[18px]" />
+          )}
+        </button>
+      }
+    />
   )
 }
 

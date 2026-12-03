@@ -19,12 +19,20 @@ export function UserMenu({ user }: { user: User }) {
         aria-label={`Conta de ${user.displayName}`}
         className="flex h-[35px] max-w-[180px] items-center gap-2 rounded-[6px] border border-border-soft pr-2 pl-1 text-sm text-foreground transition-colors hover:border-primary data-popup-open:border-primary"
       >
-        <span
-          aria-hidden="true"
-          className="grid size-[27px] shrink-0 place-items-center rounded-[4px] bg-primary text-sm font-bold text-ink"
-        >
-          {initial}
-        </span>
+        {user.avatarUrl ? (
+          <img
+            src={user.avatarUrl}
+            alt=""
+            className="size-[27px] shrink-0 rounded-[4px] object-cover"
+          />
+        ) : (
+          <span
+            aria-hidden="true"
+            className="grid size-[27px] shrink-0 place-items-center rounded-[4px] bg-primary text-sm font-bold text-ink"
+          >
+            {initial}
+          </span>
+        )}
         <span className="truncate">{user.displayName}</span>
         <ChevronDownIcon aria-hidden="true" className="size-4 shrink-0" />
       </Menu.Trigger>
