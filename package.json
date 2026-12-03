@@ -13,7 +13,10 @@
     "format:check": "prettier --check .",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
-    "test:e2e:report": "playwright show-report"
+    "test:e2e:report": "playwright show-report",
+    "lighthouse:mobile": "lhci autorun --config=lighthouse/lighthouserc.mobile.json",
+    "lighthouse:desktop": "lhci autorun --config=lighthouse/lighthouserc.desktop.json",
+    "lighthouse": "npm run build && npm run lighthouse:mobile && npm run lighthouse:desktop"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -36,6 +39,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@lhci/cli": "^0.16.1",
     "@mswjs/socket.io-binding": "^0.2.0",
     "@playwright/test": "^1.65.2",
     "@tailwindcss/vite": "^4.3.5",

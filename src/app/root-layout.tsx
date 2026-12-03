@@ -22,7 +22,9 @@ export function RootLayout() {
       {/* pb no mobile: espaço para a barra inferior fixa não cobrir o fim da página */}
       <div className="flex min-h-dvh flex-col pb-[calc(136px+env(safe-area-inset-bottom))] md:pb-0">
         <SiteHeader />
-        <main id="conteudo" tabIndex={-1} className="flex-1 focus:outline-none">
+        {/* min-h-dvh: o rodapé começa abaixo da dobra; quando o conteúdo carrega e cresce,
+            ele se move fora da tela (não conta como layout shift/CLS) */}
+        <main id="conteudo" tabIndex={-1} className="min-h-dvh flex-1 focus:outline-none">
           <Outlet />
         </main>
         <SiteFooter />

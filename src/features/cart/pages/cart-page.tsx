@@ -148,7 +148,8 @@ export function CartPage() {
         )}
       </div>
 
-      <CartSuggestions excludeIds={cart.data?.items.map((item) => item.nftId) ?? []} />
+      {/* Só depois do carrinho: a troca skeleton → conteúdo acima não empurra as sugestões (CLS) */}
+      {cart.data && <CartSuggestions excludeIds={cart.data.items.map((item) => item.nftId)} />}
     </div>
   )
 }

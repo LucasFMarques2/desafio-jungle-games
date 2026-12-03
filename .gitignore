@@ -16,6 +16,9 @@ dist-ssr
 # Downloads brutos do Figma (temporários)
 .figma-assets/
 
+# Lighthouse CI (temporários; os relatórios finais ficam em lighthouse/reports)
+.lighthouseci/
+
 # Playwright
 playwright-report/
 test-results/

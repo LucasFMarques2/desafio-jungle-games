@@ -3,6 +3,20 @@
 @import 'shadcn/tailwind.css';
 @import '@fontsource-variable/roboto-mono';
 
+/*
+ * Fonte de reserva com as mesmas medidas da Roboto Mono (largura 0,6 em, ascendente e
+ * descendente iguais). Enquanto a fonte baixa, o texto já ocupa o mesmo espaço:
+ * a troca não empurra o layout (CLS).
+ */
+@font-face {
+  font-family: 'Roboto Mono Fallback';
+  src: local('Courier New'), local('Liberation Mono'), local('DejaVu Sans Mono'), local('Menlo');
+  ascent-override: 104.8%;
+  descent-override: 27.1%;
+  line-gap-override: 0%;
+  size-adjust: 100%;
+}
+
 /* App só tem tema escuro: a classe .dark fica fixa no <html> (index.html) */
 @custom-variant dark (&:is(.dark *));
 
@@ -49,7 +63,8 @@
 
 @theme inline {
   /* Tipografia: Roboto Mono em todo o layout */
-  --font-sans: 'Roboto Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --font-sans:
+    'Roboto Mono Variable', 'Roboto Mono Fallback', ui-monospace, 'SFMono-Regular', Menlo, monospace;
   --font-heading: var(--font-sans);
   --font-mono: var(--font-sans);
 

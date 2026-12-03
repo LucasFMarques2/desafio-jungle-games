@@ -1,0 +1,110 @@
+[
+  {
+    "url": "http://localhost:4173/",
+    "isRepresentativeRun": false,
+    "htmlPath": "C:\\Users\\Lucas\\Documents\\desafio-jungle-games\\lighthouse\\reports\\mobile\\-2026_12_03_17_22_15.report.html",
+    "jsonPath": "C:\\Users\\Lucas\\Documents\\desafio-jungle-games\\lighthouse\\reports\\mobile\\-2026_12_03_17_22_15.report.json",
+    "summary": {
+      "performance": 0.83,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 0.92
+    }
+  },
+  {
+    "url": "http://localhost:4173/",
+    "isRepresentativeRun": false,
+    "htmlPath": "C:\\Users\\Lucas\\Documents\\desafio-jungle-games\\lighthouse\\reports\\mobile\\-2026_12_03_17_22_41.report.html",
+    "jsonPath": "C:\\Users\\Lucas\\Documents\\desafio-jungle-games\\lighthouse\\reports\\mobile\\-2026_12_03_17_22_41.report.json",
+    "summary": {
+      "performance": 0.84,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 0.92
+    }
+  },
+  {
+    "url": "http://localhost:4173/nft/emerald-ape-042",
+    "isRepresentativeRun": false,
+    "htmlPath": "C:\\Users\\Lucas\\Documents\\desafio-jungle-games\\lighthouse\\reports\\mobile\\nft_emerald_ape_042-2026_12_03_17_22_54.report.html",
+    "jsonPath": "C:\\Users\\Lucas\\Documents\\desafio-jungle-games\\lighthouse\\reports\\mobile\\nft_emerald_ape_042-2026_12_03_17_22_54.report.json",
+    "summary": {
+      "performance": 0.75,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 0.92
+    }
+  },
+  {
+    "url": "http://localhost:4173/nft/emerald-ape-042",
+    "isRepresentativeRun": false,
+    "htmlPath": "C:\\Users\\Lucas\\Documents\\desafio-jungle-games\\lighthouse\\reports\\mobile\\nft_emerald_ape_042-2026_12_03_17_23_07.report.html",
+    "jsonPath": "C:\\Users\\Lucas\\Documents\\desafio-jungle-games\\lighthouse\\reports\\mobile\\nft_emerald_ape_042-2026_12_03_17_23_07.report.json",
+    "summary": {
+      "performance": 0.63,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 0.92
+    }
+  },
+  {
+    "url": "http://localhost:4173/carrinho",
+    "isRepresentativeRun": false,
+    "htmlPath": "C:\\Users\\Lucas\\Documents\\desafio-jungle-games\\lighthouse\\reports\\mobile\\carrinho-2026_12_03_17_23_35.report.html",
+    "jsonPath": "C:\\Users\\Lucas\\Documents\\desafio-jungle-games\\lighthouse\\reports\\mobile\\carrinho-2026_12_03_17_23_35.report.json",
+    "summary": {
+      "performance": 0.7,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 0.92
+    }
+  },
+  {
+    "url": "http://localhost:4173/carrinho",
+    "isRepresentativeRun": false,
+    "htmlPath": "C:\\Users\\Lucas\\Documents\\desafio-jungle-games\\lighthouse\\reports\\mobile\\carrinho-2026_12_03_17_23_47.report.html",
+    "jsonPath": "C:\\Users\\Lucas\\Documents\\desafio-jungle-games\\lighthouse\\reports\\mobile\\carrinho-2026_12_03_17_23_47.report.json",
+    "summary": {
+      "performance": 0.69,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 0.92
+    }
+  },
+  {
+    "url": "http://localhost:4173/",
+    "isRepresentativeRun": true,
+    "htmlPath": "C:\\Users\\Lucas\\Documents\\desafio-jungle-games\\lighthouse\\reports\\mobile\\-2026_12_03_17_22_28.report.html",
+    "jsonPath": "C:\\Users\\Lucas\\Documents\\desafio-jungle-games\\lighthouse\\reports\\mobile\\-2026_12_03_17_22_28.report.json",
+    "summary": {
+      "performance": 0.76,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 0.92
+    }
+  },
+  {
+    "url": "http://localhost:4173/nft/emerald-ape-042",
+    "isRepresentativeRun": true,
+    "htmlPath": "C:\\Users\\Lucas\\Documents\\desafio-jungle-games\\lighthouse\\reports\\mobile\\nft_emerald_ape_042-2026_12_03_17_23_22.report.html",
+    "jsonPath": "C:\\Users\\Lucas\\Documents\\desafio-jungle-games\\lighthouse\\reports\\mobile\\nft_emerald_ape_042-2026_12_03_17_23_22.report.json",
+    "summary": {
+      "performance": 0.83,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 0.92
+    }
+  },
+  {
+    "url": "http://localhost:4173/carrinho",
+    "isRepresentativeRun": true,
+    "htmlPath": "C:\\Users\\Lucas\\Documents\\desafio-jungle-games\\lighthouse\\reports\\mobile\\carrinho-2026_12_03_17_23_59.report.html",
+    "jsonPath": "C:\\Users\\Lucas\\Documents\\desafio-jungle-games\\lighthouse\\reports\\mobile\\carrinho-2026_12_03_17_23_59.report.json",
+    "summary": {
+      "performance": 0.72,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 0.92
+    }
+  }
+]
