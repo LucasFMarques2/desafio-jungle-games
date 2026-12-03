@@ -29,7 +29,7 @@ function NftDetailContent({ nftId }: { nftId: string }) {
   useEffect(() => {
     if (!name) return
     const previous = document.title
-    document.title = `${name} — GreenMint`
+    document.title = `${name} — Kurio`
     return () => {
       document.title = previous
     }

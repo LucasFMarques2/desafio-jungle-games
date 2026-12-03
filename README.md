@@ -4,6 +4,8 @@ Desafio de frontend: marketplace de NFTs com catálogo, detalhe, carrinho, login
 
 O backend é simulado no próprio navegador com **MSW** (REST + Socket.IO), com contratos tipados, cenários de falha e um painel de controle. Não há servidor para subir.
 
+**Demo:** https://desafio-jungle-games.vercel.app
+
 As decisões técnicas, os contratos e os desvios do Figma estão em [ARCHITECTURE.md](./ARCHITECTURE.md).
 
 ## Stack
@@ -120,7 +122,9 @@ A configuração fica em `lighthouse/lighthouserc.{mobile,desktop}.json`: 3 medi
 O `vercel.json` já configura o build (`npm run build` → `dist`) e o fallback de rotas para o `index.html` (refresh em qualquer rota funciona). Os mocks e o tempo real rodam no navegador, então o deploy é estático:
 
 1. Importe o repositório na Vercel (framework: Vite).
-2. Defina `VITE_ENABLE_MOCKS=true` (padrão) e publique.
+2. Publique. Nenhuma variável de ambiente é necessária: `VITE_ENABLE_MOCKS` já é `true` por padrão.
+
+Cada push na `main` gera um novo deploy de produção em https://desafio-jungle-games.vercel.app.
 
 ## Estrutura
 
