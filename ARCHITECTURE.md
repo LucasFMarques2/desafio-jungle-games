@@ -152,7 +152,16 @@ Regras no cliente (`features/realtime`):
 - Itens "em breve" continuam focáveis (`aria-disabled` + tooltip) para o aviso chegar a quem usa teclado.
 - Animações respeitam `prefers-reduced-motion`.
 
-## 10. Desvios do Figma
+## 10. Performance (Lighthouse)
+
+Medição versionada em `lighthouse/` (3 execuções por página, mobile e desktop, relatórios HTML/JSON).
+
+- **CLS**: abaixo de 0,1 nos dois perfis. Três cuidados: fonte de reserva com as mesmas medidas da Roboto Mono (a troca de fonte não empurra o texto), a fonte é pedida logo no início do carregamento, e o conteúdo principal tem pelo menos a altura da tela (o rodapé se move fora da área visível quando os dados chegam). As sugestões do carrinho só aparecem depois do carrinho.
+- **LCP no desktop**: cerca de 1 s.
+- **LCP no mobile (cerca de 4 s, com a rede e a CPU limitadas pelo Lighthouse)**: o maior elemento é a arte de um NFT, que só existe depois desta cadeia: o MSW sobe, o app carrega, a rota carrega, a API simulada responde e a imagem baixa. Boa parte disso é o custo de rodar o backend **dentro do navegador**; com uma API real, as duas primeiras etapas somem do caminho. A alternativa avaliada (renderizar o app em paralelo ao MSW e segurar as chamadas até ele subir) reduziria cerca de 1 s, mas mexe na inicialização e em todos os testes; ficou documentada como próximo passo.
+- As imagens têm `srcset`/`sizes`, a do LCP usa `fetchpriority="high"` e `loading="eager"`, e as rotas são divididas em chunks (o leitor de QR carrega o `jsqr` só quando é aberto).
+
+## 11. Desvios do Figma
 
 | Tela           | Desvio                                                                                                                                       | Motivo                                                                  |
 | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
@@ -167,6 +176,6 @@ Regras no cliente (`features/realtime`):
 | Carteiras      | Sem nome de exibição, nome do perfil, e-mail e código de indicação no formulário de carteira; "Igual à carteira principal" copia rede e tipo | Esses dados são da conta (ficam no Perfil)                              |
 | Mobile         | Confirmação, Perfil e Carteiras desenhados a partir do desktop (sem frame no Figma)                                                          | Telas inexistentes no Figma                                             |
 
-## 11. Extra: QR Code
+## 12. Extra: QR Code
 
 O detalhe mostra um QR com o link do NFT e o mobile tem um leitor (botão central da barra). A leitura usa `BarcodeDetector` quando o navegador tem e cai para `jsqr` (carregado só quando necessário).
